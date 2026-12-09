@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head>
-<meta name="app-version" content="1"><meta charset="utf-8">
+<meta name="app-version" content="2"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PEP 1 · Estudio</title>
 <meta name="theme-color" content="#f5f6fa">
@@ -1930,7 +1930,7 @@ function sync(){var cur=BASE[TI]||null,id=P.cur;if(id)cur=id;
  for(var m in P.MSA)delete P.MSA[m];
  var at=-1;TRK.forEach(function(_,i){if(key(i)===cur)at=i});
  if(at<0){AUD.pause();AUD.removeAttribute("src");at=0}
- TI=at;P.cur=key(TI);$("mt").textContent=TRK[TI];P.art()}
+ TI=at;P.cur=key(TI);saveAud();$("mt").textContent=TRK[TI];P.art()}
 var lt=window.loadT;window.loadT=function(){var r=lt.apply(this,arguments);P.cur=key(TI);return r};
 var er=AUD.onerror;AUD.onerror=function(){if(TI>=BASE.length){alert("No se pudo reproducir ese archivo. Prueba con un MP3.");return}if(er)er.apply(this,arguments)};
 function say(t){var m=$("mymsg");if(m)m.textContent=t}
