@@ -1,0 +1,1 @@
+este es un proyecto para ayudar a los que están estudiando por ahora es experimental y no he mejorado muchas cosas pero tengo pensado mucho a futuro este el el enlace por is no pueden usar el HTML de realeses sobre todo para los de Apple que no pueden abrir el archivo https://francovinetfire-source.github.io/Repaso-para-las-pep-ingenieria-comercial-/
