@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8">
+<html lang="es"><head>
+<meta name="app-version" content="1"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PEP 1 · Estudio</title>
 <meta name="theme-color" content="#f5f6fa">
@@ -2048,10 +2049,28 @@ window.openProf=function(){var r=op.apply(this,arguments);try{
  var b=document.createElement("button");b.className="btn";b.textContent="🔗 Copiar enlace de la app";
  var m=document.createElement("small");m.className="mg";m.style.cssText="display:block;margin-top:8px;word-break:break-all;border:0;padding:0";
  b.onclick=function(){
-  if(!/^https?:$/.test(location.protocol)){m.textContent="Esta copia es un archivo descargado y todavía no tiene enlace. Súbela a internet, ábrela desde ahí y vuelve a tocar este botón.";return}
-  var u=location.origin+location.pathname,ok=function(){m.textContent="✅ Enlace copiado: "+u},
+  var u="https://francovinetfire-source.github.io/Repaso-para-las-pep-ingenieria-comercial-/",ok=function(){m.textContent="✅ Enlace copiado: "+u},
   no=function(){var t=document.createElement("textarea");t.value=u;document.body.appendChild(t);t.select();var d=false;try{d=document.execCommand("copy")}catch(e){}t.remove();if(d)ok();else m.textContent="Mantén presionado para copiarlo: "+u};
   if(navigator.clipboard)navigator.clipboard.writeText(u).then(ok,no);else no()};
  c.appendChild(b);c.appendChild(m);var ref=document.getElementById("mycard");v.insertBefore(c,ref)}catch(e){}return r}})();
+</script>
+<script>
+/* ===== ACTUALIZACIONES ===== */
+(function(){try{
+var LINK="https://francovinetfire-source.github.io/Repaso-para-las-pep-ingenieria-comercial-/";
+var MIA=+document.querySelector('meta[name="app-version"]').content;
+/* lee solo el comienzo del archivo publicado, no los 9 MB completos */
+function remota(){return fetch(LINK+"?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;var rd=r.body.getReader(),d=new TextDecoder(),t="";
+ return (function leer(){return rd.read().then(function(x){if(!x.done)t+=d.decode(x.value,{stream:true});var m=t.match(/name="app-version" content="(\d+)"/);
+  if(m||x.done||t.length>200000){rd.cancel().catch(function(){});if(m)return +m[1];throw 0}return leer()})})()})}
+function aviso(n){if(document.getElementById("upd"))return;var d=document.createElement("div");d.id="upd";d.className="card";d.style.cssText="position:fixed;left:10px;right:10px;top:70px;z-index:70";
+ d.innerHTML='<b>🆕 Hay una versión nueva</b><br><small>Si usas un archivo descargado, primero guarda una copia de tu progreso desde Mi perfil.</small><button class="btn">Actualizar</button><button class="btn s">Después</button>';
+ var b=d.querySelectorAll("button");b[0].onclick=function(){location.href=LINK+"?v="+n};b[1].onclick=function(){d.remove()};document.body.appendChild(d)}
+remota().then(function(n){if(n>MIA)aviso(n)}).catch(function(){});
+var op=window.openProf;window.openProf=function(){var r=op.apply(this,arguments);try{
+ var c=document.getElementById("lnkcard"),b=document.createElement("button"),m=document.createElement("small");b.className="btn s";b.textContent="🔄 Buscar actualización";m.style.display="block";m.textContent="Tu versión: "+MIA;
+ b.onclick=function(){m.textContent="Buscando…";remota().then(function(n){if(n>MIA){m.textContent="Hay una versión nueva: "+n;aviso(n)}else m.textContent="✅ Tienes la última versión ("+MIA+")."}).catch(function(){m.textContent="No se pudo revisar. Comprueba tu internet."})};
+ c.append(b,m)}catch(e){}return r};
+}catch(e){}})();
 </script>
 </body></html>
