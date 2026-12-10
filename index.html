@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head>
-<meta name="app-version" content="0.3.5"><meta charset="utf-8">
+<meta name="app-version" content="0.3.6"><meta charset="utf-8">
 <script>
 /* ===== ARRANQUE: si es un archivo descargado y ya bajó una versión más nueva, abre esa ===== */
 (function(){try{
@@ -1231,10 +1231,15 @@ function clientIn(t,m){
 (function(){
   var ua=navigator.userAgent||"",msg="";
   var inApp=/FBAN|FBAV|Instagram|Line\/|MicroMessenger|Snapchat|TikTok|GSA\/|Messenger|\bwv\b/.test(ua);
-  if(location.protocol==="file:")msg="📁 Abriste la app como archivo descargado. En iPhone el visor de Archivos o de WhatsApp puede bloquear las salas. Ábrela desde un enlace en Safari o Chrome.";
+  var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  try{if(localStorage.getItem("pep1_hide_env")===location.protocol)return}catch(e){}
+  if(location.protocol==="content:")msg="📦 Abriste la app desde otra app (por ejemplo RAR o un visor). Así se puede perder tu progreso y no se buscan actualizaciones. Guarda el archivo en Descargas y ábrelo desde ahí.";
+  else if(location.protocol==="file:"&&ios)msg="📁 Abriste la app como archivo descargado. En iPhone el visor de Archivos o de WhatsApp puede bloquear las salas. Ábrela desde un enlace en Safari o Chrome.";
   else if(inApp)msg="📱 Estás en el navegador interno de otra app. Toca ⋯ o compartir y elige «Abrir en Safari/Chrome» para usar las salas.";
   if(!msg)return;
   var d=document.createElement("div");d.style.cssText="background:#fff3cd;color:#5c4400;border:1px solid #e0b100;border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:14px";d.textContent=msg;
+  var x=document.createElement("button");x.textContent="✕";x.setAttribute("aria-label","Cerrar aviso");x.style.cssText="float:right;border:0;background:none;color:inherit;font:inherit;font-size:16px;padding:0 0 4px 10px;cursor:pointer";
+  x.onclick=function(){d.remove();try{localStorage.setItem("pep1_hide_env",location.protocol)}catch(e){}};d.insertBefore(x,d.firstChild);
   var m=document.querySelector("main");m.insertBefore(d,m.firstChild);
 })();
 function resetNet(){
@@ -2147,6 +2152,21 @@ var op=window.openProf;window.openProf=function(){var r=op.apply(this,arguments)
  b.onclick=function(){m.textContent="Buscando…";revisar().then(function(n){if(vc(n,MIA)>0)m.textContent="Hay una versión nueva: "+n;else m.textContent="✅ Tienes la última versión ("+MIA+").";}).catch(function(){m.textContent="No se pudo revisar. Comprueba tu internet."})};
  c.append(b,m);
  if(!EN_LINK){var q=document.createElement("button");q.className="btn";q.textContent="📲 Pasar mi progreso al enlace";q.onclick=function(){location.href=LINK+viaje()};c.append(q)}}catch(e){}return r};
+}catch(e){}})();
+</script>
+<script>
+/* ===== 0.3.6: sala online plegada mientras no estés en una sala ===== */
+(function(){try{
+var st=document.createElement("style");st.textContent='.rm.min>:not(b){display:none}.rm>b:first-child{cursor:pointer;display:block}.rm.min>b:first-child::after{content:" · jugar con amigos ▾";font-weight:400;color:var(--mut);font-size:14px}.rm:not(.min)>b:first-child::after{content:" ▴";color:var(--mut)}';document.head.appendChild(st);
+var abierta=false,r=document.getElementById("room");if(!r)return;
+function enSala(){try{return typeof ME!=="undefined"&&!!ME}catch(e){return false}}
+function aplicar(){var c=r.querySelector(".card.rm");if(!c)return;var b=c.querySelector("b");
+ if(enSala()){c.classList.remove("min");if(b)b.onclick=null;return}
+ c.classList.toggle("min",!abierta);
+ if(b)b.onclick=function(){abierta=!abierta;c.classList.toggle("min",!abierta)}}
+new MutationObserver(aplicar).observe(r,{childList:true});aplicar();
+/* número de versión al pie del inicio */
+var v=document.querySelector('meta[name="app-version"]').content,p=document.createElement("p");p.style.cssText="text-align:center;color:var(--mut);font-size:13px;margin:24px 0 0";p.textContent="Versión "+v;document.getElementById("home").appendChild(p);
 }catch(e){}})();
 </script>
 </body></html>
