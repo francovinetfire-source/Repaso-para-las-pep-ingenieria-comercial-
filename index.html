@@ -1,6 +1,23 @@
 <!DOCTYPE html>
 <html lang="es"><head>
-<meta name="app-version" content="2"><meta charset="utf-8">
+<meta name="app-version" content="3"><meta charset="utf-8">
+<script>
+/* ===== ARRANQUE: si es un archivo descargado y ya bajó una versión más nueva, abre esa ===== */
+(function(){try{
+ if(location.hostname==="francovinetfire-source.github.io")return;
+ var mia=+document.querySelector('meta[name="app-version"]').content,g=+localStorage.getItem("pep1_app_v")||0;
+ if(!(g>mia))return;
+ window.stop();
+ var fallo=function(){try{localStorage.removeItem("pep1_app_v")}catch(e){}location.reload()};
+ var q=indexedDB.open("pep1_app",1);
+ q.onupgradeneeded=function(){q.result.createObjectStore("html")};
+ q.onerror=fallo;
+ q.onsuccess=function(){try{var db=q.result,r=db.transaction("html").objectStore("html").get("app");
+  r.onerror=fallo;
+  r.onsuccess=function(){var x=r.result;if(!x||x.v!==g||typeof x.h!=="string")return fallo();
+   db.close();document.open();document.write(x.h);document.close()}}catch(e){fallo()}};
+}catch(e){}})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PEP 1 · Estudio</title>
 <meta name="theme-color" content="#f5f6fa">
@@ -2058,19 +2075,49 @@ window.openProf=function(){var r=op.apply(this,arguments);try{
 /* ===== ACTUALIZACIONES ===== */
 (function(){try{
 var LINK="https://francovinetfire-source.github.io/Repaso-para-las-pep-ingenieria-comercial-/";
+var EN_LINK=location.hostname==="francovinetfire-source.github.io";
+var OK=/^(pep1_(prof|prog|aud|theme|ts|resume|saved)|best_[a-z0-9_]+)$/;
+/* recibe el progreso que viene desde un archivo descargado */
+if(/^https?:$/.test(location.protocol)&&location.hash.indexOf("#mig=")===0){try{
+ var d=JSON.parse(decodeURIComponent(location.hash.slice(5)));history.replaceState(null,"",location.pathname+location.search);
+ var tiene=false;try{tiene=!!JSON.parse(localStorage.getItem("pep1_prof")||"{}").set}catch(e){}
+ if(!tiene||confirm("¿Reemplazar el progreso de este enlace por el de tu archivo?")){window.__rst=1;for(var k in d)if(OK.test(k)&&typeof d[k]==="string")localStorage.setItem(k,d[k]);location.reload();return}
+}catch(e){alert("No se pudo pasar el progreso. Usa la copia de seguridad.")}}
 var MIA=+document.querySelector('meta[name="app-version"]').content;
 /* lee solo el comienzo del archivo publicado, no los 9 MB completos */
 function remota(){return fetch(LINK+"?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;var rd=r.body.getReader(),d=new TextDecoder(),t="";
  return (function leer(){return rd.read().then(function(x){if(!x.done)t+=d.decode(x.value,{stream:true});var m=t.match(/name="app-version" content="(\d+)"/);
   if(m||x.done||t.length>200000){rd.cancel().catch(function(){});if(m)return +m[1];throw 0}return leer()})})()})}
-function aviso(n){if(document.getElementById("upd"))return;var d=document.createElement("div");d.id="upd";d.className="card";d.style.cssText="position:fixed;left:10px;right:10px;top:70px;z-index:70";
- d.innerHTML='<b>🆕 Hay una versión nueva</b><br><small>Si usas un archivo descargado, primero guarda una copia de tu progreso desde Mi perfil.</small><button class="btn">Actualizar</button><button class="btn s">Después</button>';
- var b=d.querySelectorAll("button");b[0].onclick=function(){location.href=LINK+"?v="+n};b[1].onclick=function(){d.remove()};document.body.appendChild(d)}
-remota().then(function(n){if(n>MIA)aviso(n)}).catch(function(){});
+/* archivo descargado: baja la versión nueva completa y la guarda aquí mismo (tu progreso y tus canciones no se mueven) */
+var bajando=null;
+function bajar(n){if(bajando)return bajando;
+ bajando=fetch(LINK+"?v="+n+"&t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
+  if(t.indexOf('name="app-version" content="'+n+'"')<0||t.length<100000||t.lastIndexOf("</html>")<t.length-3000)throw 0;
+  return new Promise(function(ok,no){var q=indexedDB.open("pep1_app",1);
+   q.onupgradeneeded=function(){q.result.createObjectStore("html")};q.onerror=no;
+   q.onsuccess=function(){var db=q.result,tr=db.transaction("html","readwrite");tr.objectStore("html").put({v:n,h:t},"app");
+    tr.oncomplete=function(){db.close();try{localStorage.setItem("pep1_app_v",n)}catch(e){no(e);return}ok(n)};tr.onerror=tr.onabort=function(){db.close();no(tr.error)}}})
+ });
+ bajando.catch(function(){bajando=null});return bajando}
+function viaje(){if(/^https?:$/.test(location.protocol))return "";var d={},hay=false;
+ try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(OK.test(k)){d[k]=localStorage.getItem(k);hay=true}}}catch(e){}
+ return hay?"#mig="+encodeURIComponent(JSON.stringify(d)):""}
+/* listo=true: la versión nueva ya está guardada y solo falta recargar */
+function aviso(n,listo){var o=document.getElementById("upd");if(o)o.remove();var d=document.createElement("div");d.id="upd";d.className="card";d.style.cssText="position:fixed;left:10px;right:10px;top:70px;z-index:70";
+ var txt=(EN_LINK||listo)?"Tu progreso se mantiene.":"Si usas un archivo descargado, primero guarda una copia de tu progreso desde Mi perfil.";
+ d.innerHTML='<b>🆕 Hay una versión nueva ('+n+')</b><br><small>'+txt+'</small><button class="btn">Actualizar</button><button class="btn s">Después</button>';
+ var b=d.querySelectorAll("button");
+ b[0].onclick=function(){if(EN_LINK)location.href=LINK+"?v="+n;else if(listo)location.reload();else location.href=LINK+"?v="+n+viaje()};
+ b[1].onclick=function(){d.remove()};document.body.appendChild(d)}
+function revisar(){return remota().then(function(n){if(!(n>MIA))return n;
+ if(EN_LINK){aviso(n);return n}
+ return bajar(n).then(function(){aviso(n,true);return n},function(){aviso(n,false);return n})})}
+revisar().catch(function(){});
 var op=window.openProf;window.openProf=function(){var r=op.apply(this,arguments);try{
  var c=document.getElementById("lnkcard"),b=document.createElement("button"),m=document.createElement("small");b.className="btn s";b.textContent="🔄 Buscar actualización";m.style.display="block";m.textContent="Tu versión: "+MIA;
- b.onclick=function(){m.textContent="Buscando…";remota().then(function(n){if(n>MIA){m.textContent="Hay una versión nueva: "+n;aviso(n)}else m.textContent="✅ Tienes la última versión ("+MIA+")."}).catch(function(){m.textContent="No se pudo revisar. Comprueba tu internet."})};
- c.append(b,m)}catch(e){}return r};
+ b.onclick=function(){m.textContent="Buscando…";revisar().then(function(n){if(n>MIA)m.textContent="Hay una versión nueva: "+n;else m.textContent="✅ Tienes la última versión ("+MIA+").";}).catch(function(){m.textContent="No se pudo revisar. Comprueba tu internet."})};
+ c.append(b,m);
+ if(!EN_LINK){var q=document.createElement("button");q.className="btn";q.textContent="📲 Pasar mi progreso al enlace";q.onclick=function(){location.href=LINK+viaje()};c.append(q)}}catch(e){}return r};
 }catch(e){}})();
 </script>
 </body></html>
