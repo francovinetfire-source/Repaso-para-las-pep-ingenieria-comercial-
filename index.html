@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head>
-<meta name="app-version" content="0.3.7"><meta charset="utf-8">
+<meta name="app-version" content="0.3.8"><meta charset="utf-8">
 <script>
 /* ===== ARRANQUE: si es un archivo descargado y ya bajó una versión más nueva, abre esa ===== */
 (function(){try{
@@ -587,7 +587,7 @@ let REVC={};
 function cardOf(b){
   if(SUBJ==="teo")return{g:b.g,t:b.n,def:b.d,body:"<i>Ejemplo:</i> "+esc(b.c.replace(/^~/,""))};
   const q=b.mk();
-  if(q.en)return{g:b.g,t:q.it.n,def:q.def,body:"<i>Ejemplo:</i> "+esc(q.s)+"<br><b>Respuesta:</b> "+esc(q.ans)+"<br>"+esc(q.ex)};
+  if(q.en){const es=ENG_ES[EB.indexOf(b)];return{g:b.g,t:q.it.n,def:q.def,body:"<i>Ejemplo:</i> "+esc(q.s)+"<br><b>Respuesta:</b> "+esc(q.ans)+"<br>"+esc(q.ex)+(es?"<br><br>🇨🇱 <b>En español:</b> "+esc(es[0])+"<br>💬 <b>Por qué:</b> "+esc(es[1]):"")}}
   if(q.w==="m"){const r=q.o.find(o=>o.ok);return{g:b.g,t:q.q,def:q.def,body:"<i>Idea clave:</i> "+esc(q.exp)+"<br><i>Respuesta:</i> "+esc(r.t)}}
   return{g:b.g,t:q.it.n,def:q.def,body:"<i>Ejemplo resuelto paso a paso:</i> "+esc(q.q)+"<br><b>Resultado:</b> "+esc(q.ans)+"<br>"+esc(q.ex)}}
 const revCards=()=>REVC[SUBJ]||(REVC[SUBJ]=bank(SUBJ).map(cardOf)),subKs=()=>SUBJ==="eng"?EK:SUBJ==="alg"?AK:SUBJ==="mic"?MK:SUBJ==="mat"?CK:TK;
@@ -628,12 +628,12 @@ const guiaT=g=>{const G=GUIA[g];return G?`<div class="card"><h3>📝 Cierre del 
 function revShow(){const v=$("rf").value,cs=revCards();let ls;
   if(v==="*")ls=cs.map((c,i)=>i);else if(v.indexOf(":")>0)ls=[+v.split(":")[1]];else ls=cs.map((c,i)=>c.g===v?i:-1).filter(i=>i>=0);
   let h="",last="";
-  ls.forEach(i=>{const c=cs[i];if(c.g!==last){last=c.g;h+=`<h2>${esc(L[c.g])}</h2><small>📖 ${esc(S[c.g])}</small><button class="btn s" onclick="quizTema('${c.g}')">🧠 Practicar este tema</button>${SUBJ==="teo"?"":guiaH(c.g)}`}
+  ls.forEach(i=>{const c=cs[i];if(c.g!==last){last=c.g;h+=`<h2>${esc(L[c.g])}</h2><small>📖 ${esc(S[c.g])}</small><button class="btn s" onclick="quizTema('${c.g}')">🧠 Practicar este tema</button>${SUBJ==="eng"?conH(c.g):""}${SUBJ==="teo"?"":guiaH(c.g)}`}
     h+=`<div class="card"><b>${esc(c.t)}</b><div class="sec"><b>📘 Definición y regla</b><br>${esc(c.def)}</div><div class="sec">${c.body}</div>${window.mgHost?mgHost(c):""}</div>`});
   $("rc").innerHTML=h+resumen();if(window.mgInit)mgInit($("rc"));window.scrollTo(0,0)}
 const hide3=()=>{["home","mode","rev","app","prof"].forEach(i=>$(i).style.display="none");if($("pchip"))chipUpdate()};
 function openSubj(s){setSubj(s||"teo");hide3();$("mttl").textContent=$("ttl").textContent;$("mode").style.display="block"}
-function openQuiz(){if(typeof ME==="undefined"||!ME)start();hide3();$("app").style.display="block";AV=PROF.i;if(typeof ME!=="undefined"&&!ME&&typeof renderRoom==="function")renderRoom()}
+function openQuiz(){if(typeof ME==="undefined"||!ME)start();hide3();$("app").style.display="block";AV=miAv();if(typeof ME!=="undefined"&&!ME&&typeof renderRoom==="function")renderRoom()}
 function openRev(v){revFill();hide3();$("rttl").textContent="📖 Repaso · "+$("ttl").textContent.replace(/^\S+\s/,"").replace(" · PEP 1","");$("rev").style.display="block";if(v)$("rf").value=v;revShow()}
 function quizTema(g){f.value=g;openQuiz()}
 const noRoom=()=>typeof ME==="undefined"||!ME;
@@ -791,6 +791,12 @@ const enOk=(q,t)=>{const n=enz(t);return q.acc.some(a=>a.slice(0,3)==="re:"?new 
 const EB=[];
 EL.split("\n").forEach(l=>{const p=l.split("|");if(p[4]&&p[4].startsWith("re:"))p.splice(4,p.length-6,p.slice(4,-2).join("|"));const g=p[0],s=p[2],ans=p[3],acc=p[4]?p[4].split(";;"):[ans];
  EB.push({g,mk:()=>({en:1,it:{n:s.length>46?s.slice(0,46)+"…":s,g},ins:INS[p[1]],s,ans,acc,ex:p[5],def:p[6],rd:p[7]==="R"})})});
+/* ===== 0.3.9: inglés en el repaso, traducido y explicado ===== */
+const ENG_ES=[["Soy estudiante en la universidad.","Con I siempre va am."],["Mi papá es periodista.","«Mi papá» equivale a él (he), por eso is."],["Mis deportes favoritos son el tenis y el fútbol.","Son varios deportes (they), por eso are."],["Él es soltero. → Él no está casado.","isn't niega el verbo be."],["Soy estudiante. → No soy estudiante.","Con I se dice I'm not."],["Karen es mi hermana. Su apellido (de ella) es Walters.","Her porque la dueña es una mujer."],["Somos de Dallas. Nuestro apellido es Walters.","Our corresponde a we (nosotros)."],["¿Eres brasileño?","Para preguntar, are va antes de you."],["¿Cómo te llamas? Me llamo Ana.","My name is sirve para presentarse."],["¿Cuántos años tienes? Tengo 20 años.","En inglés la edad se dice con be (soy 20 años), no con have."],["¿De dónde eres? Soy de Chile.","from indica el origen."],["Mi mamá se ducha en la mañana.","Es una rutina y «mi mamá» es ella (she): takes."],["Ella ve tele todas las noches.","watch termina en -ch, así que suma -es."],["Él va al trabajo en bus.","go suma -es con he."],["Mi hermano arregla computadores.","fix termina en -x, así que suma -es."],["Ella toma un desayuno grande.","have cambia a has con he, she, it."],["Giovanni cocina. → Giovanni no cocina.","Giovanni es él (he): doesn't."],["En India hombres y mujeres comen juntos. → … no comen juntos.","El sujeto es plural: don't."],["India tiene un idioma oficial. → India no tiene un idioma oficial.","India es it: doesn't, y el verbo vuelve a have."],["Siempre me levanto temprano.","always va antes del verbo."],["Me despierto a las 7:30.","at se usa con las horas."],["Me despierto tarde los domingos.","on se usa con los días."],["Tenemos clases de inglés dos veces a la semana.","twice significa dos veces."],["Muchos italianos trabajan en ciudades, pero millones trabajan en el campo.","Muchos italianos son they: verbo base."],["Giovanni Rossi es viticultor (hace vino) en un pueblo pequeño de la Toscana.","Es una sola persona (he): is."],["Él vive con su esposa, Elena, y sus dos hijos.","Con he el verbo suma -s."],["Ellos no viven en una ciudad grande; prefieren la tranquilidad del campo.","Con they se niega con don't."],["Cada mañana, Giovanni y Elena se levantan a las 5:30.","Son dos personas (they): sin -s."],["Ellos no toman un desayuno grande.","Con they: don't have."],["Giovanni no cocina; su esposa sí.","Con he: doesn't, y cook sin -s. «does» evita repetir «cooks»."],["En las tardes, los niños a menudo ayudan con pequeñas tareas en la granja.","Los niños son they: help sin -s."],["En la noche, la familia Rossi se reúne de nuevo para una cena liviana.","La familia se toma como un solo grupo (it): gets."],["Los Rossi son una familia feliz.","Los Rossi son they: are."],["Giovanni Rossi vive en una ciudad grande. (Falso)","El texto dice que vive en un pueblo pequeño."],["La familia Rossi come harto al almuerzo. (Verdadero)","El texto dice que el almuerzo es la comida más grande."],["Giovanni y Elena empiezan a trabajar en los viñedos a las 9:00. (Falso)","Empiezan a las 7:00."],["Los niños Rossi ayudan con pequeñas tareas en la granja. (Verdadero)","El texto dice que suelen ayudar en las tardes."],["Giovanni normalmente cocina la cena para su familia. (Falso)","El texto dice que cocina su esposa."],["Ella va al colegio de lunes a viernes. → ¿Cuándo va ella al colegio?","When pregunta por el momento y does va porque es ella."],["Ellos son de España. → ¿De dónde son?","Se pregunta con be, sin do ni does."],["Juego videojuegos en mi tiempo libre. → ¿Qué haces en tu tiempo libre?","What pregunta por la actividad. El primer do es auxiliar y el segundo significa hacer."],["Tengo 12 años. → ¿Cuántos años tienes?","How old pregunta la edad y va con be."],["Vivo en Santiago. → ¿Dónde vives?","Where pregunta por un lugar."],["Sí. Hoy hace mucho frío. → ¿Hace frío hoy?","La respuesta usa be (it is), así que la pregunta empieza con Is."],["Mi mamá trabaja en un hospital. → ¿Dónde trabaja tu mamá?","Where pregunta el lugar y does va porque es ella."],["Me acuesto a las 9 de la noche. → ¿A qué hora te acuestas?","What time pregunta la hora."],["Él juega tenis los sábados. → ¿Juega tenis los sábados?","Does va porque es él, y play queda sin -s."],["No. No me gusta la música en inglés. → ¿Te gusta la música en inglés?","La respuesta «No, I don't» indica que la pregunta empieza con Do."],["Soy bueno dibujando.","good at dice que algo se te da bien."],["Mi mejor amigo es malo para recordar nombres.","bad at dice que algo se le da mal."],["¿Sabes usar Excel? (¿eres capaz?)","able siempre va con to."],["Ella es capaz de aprender idiomas nuevos con facilidad.","capable siempre va con of."],["No soy muy bueno cocinando.","not very good at es una forma suave de decir que te cuesta."],["Él es capaz de resolver problemas difíciles.","able to y el verbo base."],["Ellos son capaces de trabajar bajo presión.","capable of y el verbo en -ing."],["¿Tu compañero es bueno tocando un instrumento?","Pregunta con be: Is va al principio."],["Soy bueno en música.","good at y un sustantivo."],["No sé jugar fútbol.","can't dice que no tienes esa habilidad."],["Puedo hablar chino.","able to expresa una habilidad, como can."],["No soy capaz de estudiar de noche.","not capable of y el verbo en -ing."],["Soy pésimo en matemáticas.","awful at es más fuerte que bad at."],["¿Sabes cocinar?","Can va antes de you para preguntar por una habilidad."],["¿Eres bueno para el fútbol?","Pregunta con be: Are va antes de you."],["¿Sabes usar Photoshop?","Are you able to pregunta si eres capaz."],["¿Tu amigo es capaz de correr una maratón?","capable of pregunta por su capacidad."],["¿En qué eres malo?","At queda al final de la pregunta."],["¿Qué sabes hacer bien?","What pregunta la cosa y can la habilidad."],["¿Sabes nadar? No.","La respuesta corta repite can en negativo."],["¿Sabes usar bien el computador? Sí.","La respuesta corta repite el verbo be."]];
+const ENG_CON={"E1":[["am · is · are","soy, eres, es, somos, son (verbo be: ser o estar)","Para decir quién es alguien, su edad, de dónde es, su trabajo o cómo está. Cambia según el sujeto: I am; he, she, it is; you, we, they are.","I am a student.","Soy estudiante."],["isn't · aren't · I'm not","no es, no son, no soy","Es el negativo de be: se agrega not para decir que algo no es así.","He isn't married.","Él no está casado."],["Are you…? · Is he…?","¿Eres…? · ¿Es él…?","Para preguntar con be: el verbo va antes del sujeto. No se usa do ni does.","Are you Brazilian?","¿Eres brasileño?"],["my · your · his · her","mi · tu · su (de él) · su (de ella)","Para decir de quién es algo. Depende del dueño, no de la cosa.","Her last name is Walters.","El apellido de ella es Walters."],["its · our · their","su (de una cosa o animal) · nuestro · su (de ellos)","Igual que los anteriores: van antes de un sustantivo y no cambian en plural.","Our last name is Walters.","Nuestro apellido es Walters."]],"E2":[["Present Simple","presente simple","Para hábitos, rutinas y cosas que siempre son verdad. Con he, she, it el verbo lleva -s o -es.","She watches TV every night.","Ella ve tele todas las noches."],["don't · doesn't","no (para negar un verbo)","don't con I, you, we, they; doesn't con he, she, it. El verbo queda sin -s porque doesn't ya la lleva.","Giovanni doesn't cook.","Giovanni no cocina."],["always · usually · often","siempre · normalmente · a menudo","Para decir cada cuánto haces algo. Van antes del verbo principal.","I always get up early.","Siempre me levanto temprano."],["sometimes · hardly ever · never","a veces · casi nunca · nunca","Misma posición. Con never y hardly ever el verbo va en afirmativo, porque ya tienen sentido negativo.","I never smoke.","Nunca fumo."],["at · on · in","a las · el (día) · en o por","at para la hora, on para el día, in para la parte del día, el mes o el año.","I wake up at 7:30.","Me despierto a las 7:30."],["once · twice · three times a week","una vez · dos veces · tres veces a la semana","Para decir cuántas veces pasa algo. Van al final de la frase.","We have English twice a week.","Tenemos inglés dos veces a la semana."]],"E3":[["get up · go to bed","levantarse · acostarse","Para contar tu rutina diaria.","They get up at 5:30 a.m.","Ellos se levantan a las 5:30."],["live · work · help · get together","vivir · trabajar · ayudar · reunirse","Son los verbos del texto de la familia Rossi. Recuerda la -s con he, she, it.","He lives with his wife.","Él vive con su esposa."],["True · False","verdadero · falso","Para decir si una frase coincide con lo que dice el texto.","Lunch is the biggest meal: True.","El almuerzo es la comida más grande: verdadero."]],"E4":[["do · does","no se traducen: son auxiliares para preguntar","El inglés necesita este auxiliar antes del sujeto para formar la pregunta. does se usa con he, she, it.","Does she work?","¿Ella trabaja?"],["Where · When · What time","dónde · cuándo · a qué hora","Para pedir un lugar, un momento o una hora exacta.","Where do you live?","¿Dónde vives?"],["What · How old · How often","qué · cuántos años · cada cuánto","What pregunta por una cosa o actividad, How old por la edad y How often por la frecuencia.","How old are you?","¿Cuántos años tienes?"],["Yes, I do. · No, I don't.","Sí. · No.","Respuesta corta: se repite el auxiliar de la pregunta en vez de la frase completa.","Do you like pop? No, I don't.","¿Te gusta el pop? No."]],"E5":[["can","poder o saber (hacer algo)","Para hablar de habilidades, cosas posibles o pedir permiso. Va con el verbo base, sin to y sin -s.","I can swim.","Sé nadar."],["can't (cannot)","no poder o no saber","Para decir que no tienes una habilidad o que algo no es posible. Es el negativo de can.","I can't play soccer.","No sé jugar fútbol."],["Can you…?","¿Puedes…? · ¿Sabes…?","Para preguntar por una habilidad o pedir un favor: can va antes del sujeto.","Can you cook?","¿Sabes cocinar?"],["be good at","ser bueno en","Para decir que algo se te da bien. Después de at va un sustantivo o un verbo en -ing.","I'm good at drawing.","Soy bueno dibujando."],["be bad at · be awful at","ser malo en · ser pésimo en","Lo contrario de good at. awful y terrible son más fuertes que bad.","I'm awful at math.","Soy pésimo en matemáticas."],["be able to","ser capaz de, poder","Significa casi lo mismo que can, un poco más formal. Sirve cuando can no se puede usar, por ejemplo en futuro (I will be able to).","I am able to speak Chinese.","Puedo hablar chino."],["be capable of","tener la capacidad de","Habla de la capacidad o el potencial de alguien. Es formal y después de of va el verbo en -ing.","She is capable of learning fast.","Ella es capaz de aprender rápido."]]};
+const conH=g=>{const c=ENG_CON[g];return c?`<div class="card"><h3>🔤 Conceptos clave en español</h3>${c.map(x=>`<div class="sec"><b>${esc(x[0])}</b> = ${esc(x[1])}<br><b>Por qué se usa:</b> ${esc(x[2])}<br><i>${esc(x[3])}</i> → ${esc(x[4])}</div>`).join("")}</div>`:""};
+const ENG_REG={"I am · you/we/they are · he/she/it is.":"I = yo soy o estoy (am) · you, we, they = are · he, she, it = is.","he / she / it + is.":"Con él, ella o una cosa (he, she, it) se usa is.","you / we / they + are.":"Con tú, nosotros o ellos (you, we, they) se usa are.","isn't = is not · aren't = are not · I'm not (never “amn't”).":"isn't = is not (no es) · aren't = are not (no son) · I'm not = no soy (nunca «amn't»).","“am not” has no short form.":"«am not» no tiene forma corta.","my · your · his · her · its · our · their.":"mi · tu · su (de él) · su (de ella) · su (de cosa o animal) · nuestro · su (de ellos).","Am I…? Are you…? Is he/she/it…? Are we/they…?":"¿Soy…? ¿Eres…? ¿Es él, ella…? ¿Somos o son…? El verbo be va al principio.","My name is … / I’m …":"Mi nombre es… · Soy…","I am 20 years old.":"Tengo 20 años.","I am from + country.":"Soy de + país.","Third person singular: +s.":"En tercera persona del singular (él, ella, eso) el verbo lleva -s.","watch → watches · wash → washes · guess → guesses · fix → fixes · go → goes.":"Mira → watches · lava → washes · adivina → guesses · arregla → fixes · va → goes.","watch → watches · go → goes · have → has.":"watch → watches (mira) · go → goes (va) · have → has (tiene).","watch → watches · fix → fixes.":"watch → watches (mira) · fix → fixes (arregla).","have → has.":"have → has (tiene).","I / you / we / they → don't; he / she / it → doesn't.":"Yo, tú, nosotros, ellos → don't; él, ella, eso → doesn't.","don't + verb · doesn't + verb (no -s).":"don't + verbo · doesn't + verbo (sin -s).","doesn't + base verb.":"doesn't + verbo en su forma base.","always 100% · usually · often · sometimes · hardly ever · never 0%.":"siempre 100% · normalmente · a menudo · a veces · casi nunca · nunca 0%.","at + hour · on + day · in + morning.":"at + hora · on + día · in + la mañana.","every day / week / month / year · once · twice · 3 times a week.":"cada día, semana, mes o año · una vez · dos veces · 3 veces a la semana.","I / you / we / they: base verb.":"Con yo, tú, nosotros, ellos: verbo en su forma base.","be: am / is / are.":"El verbo be (ser o estar): am, is, are.","he / she / it + verb-s.":"Con él, ella, eso: verbo con -s.","don't / doesn't + base verb.":"don't o doesn't + verbo en su forma base.","True / False: compare with the text.":"Verdadero o falso: compara con el texto.","Question: Do / Does + subject + base verb?":"Pregunta: Do o Does + sujeto + verbo base.","Be questions: verb before subject.":"Preguntas con be: el verbo va antes del sujeto.","Wh-word + do/does + subject + base verb?":"Palabra Wh + do o does + sujeto + verbo base.","How old are you? I am … years old.":"¿Cuántos años tienes? Tengo … años.","Where → place.":"Where (dónde) → lugar.","Be questions: Is / Are + subject.":"Preguntas con be: Is o Are + sujeto.","Third person: does + base verb.":"En tercera persona: does + verbo base.","What time → hour.":"What time (a qué hora) → hora.","Do / Does + subject + base verb?":"Do o Does + sujeto + verbo base.","Yes/No questions: Do / Does + subject + verb?":"Preguntas de sí o no: Do o Does + sujeto + verbo.","good / bad / awful / terrible at + noun or -ing. able to + verb. capable of + -ing.":"bueno, malo o pésimo en (at) + sustantivo o -ing. able to + verbo. capable of + -ing.","good / bad / awful / terrible at.":"bueno, malo o pésimo en: siempre con at.","able to + base verb.":"able to (capaz de) + verbo base.","capable of + verb-ing.":"capable of (capaz de) + verbo en -ing.","good / bad at.":"bueno o malo en: siempre con at.","be good / bad at + noun / -ing.":"ser bueno o malo en + sustantivo o -ing.","can / can’t + base verb.":"can (poder, saber) o can't (no poder) + verbo base.","I am able to + verb.":"Soy capaz de + verbo.","I am (not) capable of + -ing.":"(No) soy capaz de + verbo en -ing.","be awful / terrible at + noun / -ing.":"ser pésimo en + sustantivo o -ing.","Question with can: Can + subject + verb.":"Pregunta con can: Can + sujeto + verbo.","Be question: Are + you + good at + noun.":"Pregunta con be: Are + you + good at + sustantivo.","Are + you + able to + verb.":"Are + you + able to + verbo (¿eres capaz de…?).","Is + subject + capable of + -ing.":"Is + sujeto + capable of + -ing (¿es capaz de…?).","The preposition stays at the end: What are you bad at?":"La preposición queda al final: ¿En qué eres malo?","What + can + you + do + well?":"¿Qué sabes hacer bien?","A short answer only repeats the verb: No, I can’t. (You can also say “No, I can’t swim”, but the short form is enough here).":"La respuesta corta solo repite el auxiliar: No, I can't (No, no sé). También se puede decir «No, I can't swim», pero basta la forma corta.","Short answer repeats the verb be: Yes, I am.":"La respuesta corta repite el verbo be: Yes, I am (Sí)."};
+const dos=(en,es)=>"🇬🇧 "+esc(en)+(es?"<br>🇨🇱 "+esc(es):"");
 function showE(q){
   $("n").textContent="Pregunta "+(i+1)+" de "+Q.length;
   $("c").innerHTML=`<div class="card"><span class="tag">${L[q.it.g]}</span> <span class="tag">📖 ${S[q.it.g]}</span><div class="q"><b>${esc(q.ins[0])}</b><br><small>🇨🇱 ${esc(q.ins[1])}</small></div>${q.rd?`<details><summary>📄 Ver texto / Show text</summary><div class="sec">${RT}</div></details>`:""}<div class="q">${esc(q.s)}</div><textarea id="ai" class="ta" rows="2" placeholder="Escribe tu respuesta / Write your answer…" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><button class="btn" id="ck">Comprobar ✔</button><button class="btn s" id="sk">No sé</button><div id="fb"></div></div>`;
@@ -802,8 +808,10 @@ function finE(q,good,t){
   $("ck").style.display=$("sk").style.display="none";$("ai").disabled=true;
   if(good)sc++;else bad.push(q);if(typeof report==="function"&&REPORT)report(i,good);
   $("s").textContent="✅ "+sc+" · ❌ "+bad.length;
-  let h=good?secB("✅ ¡Correcto!","Tu respuesta: "+esc(t))+secB("Por qué está bien",esc(q.ex)):secB("❌ Incorrecto","Tu respuesta: "+esc(t))+secB("Respuesta correcta",esc(q.ans))+secB("Por qué",esc(q.ex));
-  h+=secB("📘 Regla",esc(q.def))+(good?"":secB("🎯 Qué reforzar",`El tema “${esc(L[q.it.g])}”.`)+rbtn(q.it.g,q.it.g));
+  const es=ENG_ES[EB.findIndex(b=>b.mk().s===q.s)]||[],otra=enz(t)!==enz(q.ans);
+  const sig=es[0]?secB("🇨🇱 Qué significa",(good&&otra?"Respuesta modelo: <b>"+esc(q.ans)+"</b><br>":"")+esc(es[0])):"";
+  let h=good?secB("✅ ¡Correcto!","Tu respuesta: "+esc(t))+sig+secB("Por qué está bien",dos(q.ex,es[1])):secB("❌ Incorrecto","Tu respuesta: "+esc(t))+secB("Respuesta correcta",esc(q.ans))+sig+secB("Por qué",dos(q.ex,es[1]));
+  h+=secB("📘 Regla",dos(q.def,ENG_REG[q.def]))+(good?"":secB("🎯 Qué reforzar",`El tema “${esc(L[q.it.g])}”.`)+rbtn(q.it.g,q.it.g));
   if(SEED!=null)h+="<small>🏆 Los puntos de esta pregunta se asignan cuando todos en la sala la respondan.</small>";
   $("fb").innerHTML=`<div class="fb ${good?"ok":"ko"}">${h}</div><button class="btn" id="nx">${i+1<Q.length?"Siguiente →":"Ver resultado"}</button>`;
   $("nx").onclick=()=>{i++;show()};$("fb").scrollIntoView({behavior:"smooth",block:"nearest"});
@@ -826,7 +834,7 @@ const RE=new RegExp(String.raw`(?<![\w²³)\]ˣ^])(`+P+")/("+P+String.raw`)(?![\
 const UN=/^(h|s|mes|meses|semana|semanas|año|años|dia|día|hora|horas|unidad|unidades|persona|personas)$/i,WORD=/^[A-Za-zñáéíóú]{3,}$/;
 const SK={SCRIPT:1,STYLE:1,TEXTAREA:1,OPTION:1,INPUT:1,TITLE:1};
 const strip=x=>{const o=x[0],c=o==="("?")":o==="["?"]":null;if(!c||x[x.length-1]!==c)return x;let d=0;for(let i=0;i<x.length;i++){if(x[i]===o)d++;else if(x[i]===c){d--;if(d===0&&i<x.length-1)return x}}return x.slice(1,-1)};
-function fmText(tn){const s=tn.nodeValue;if(!s||s.indexOf("/")<0)return;const p=tn.parentNode;if(!p||SK[p.nodeName]||(p.closest&&(p.closest(".fr .fr")||p.closest(".mg"))))return;
+function fmText(tn){const s=tn.nodeValue;if(!s||s.indexOf("/")<0)return;if(typeof SUBJ!=="undefined"&&SUBJ==="eng")return;const p=tn.parentNode;if(!p||SK[p.nodeName]||(p.closest&&(p.closest(".fr .fr")||p.closest(".mg"))))return;
   const re=new RegExp(RE.source,"g");let m,last=0,ff=null;
   while((m=re.exec(s))){let n=m[1],d=m[2],tail="";const t=d.match(/[.,]+$/);if(t){tail=t[0];d=d.slice(0,-tail.length)}
     if(!d||!n||(n==="y"&&d==="o")||UN.test(d)||(WORD.test(n)&&WORD.test(d)&&n===n.toLowerCase())||(WORD.test(d)&&d===d.toLowerCase()&&d.length>3))continue;
@@ -852,12 +860,71 @@ const fmtT=s=>Math.floor(s/60)+" min "+(s%60)+" s";
 const TIERS=[{i:"🥉",n:"Bronce",d:"50% o más",ok:e=>e.best&&e.best.p>=50},{i:"🥈",n:"Plata",d:"75% o más",ok:e=>e.best&&e.best.p>=75},{i:"🥇",n:"Oro",d:"100%: sin equivocarte ninguna",ok:e=>e.best&&e.best.p>=100},{i:"💎",n:"Platino",d:"100% en menos de 1 hora",ok:e=>!!e.plat}];
 const SUBN={eng:"🇬🇧 Inglés 1",teo:"📚 Teoría Administrativa",alg:"📐 Álgebra Lineal 1",mic:"💹 Principios de Microeconomía",mat:"∫ Matemáticas para la Adm. y Economía II"};
 var T0=Date.now();
-function chipUpdate(){const c=$("pchip");c.textContent=PROF.i;c.style.background=PROF.c}
+/* ===== FOTO DE PERFIL: PROF.f es la foto grande y PROF.t la miniatura que viaja en las salas ===== */
+function esFoto(v){return typeof v==="string"&&v.length<40000&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(v)}
+function miAv(){return esFoto(PROF.f)&&esFoto(PROF.t)?PROF.t:PROF.i}
+function pintaAv(el){if(esFoto(PROF.f)){el.textContent="";el.style.background='center/cover no-repeat url("'+PROF.f+'")'}else{el.textContent=PROF.i;el.style.background=PROF.c}}
+function avNodo(v){if(!esFoto(v))return document.createTextNode(v||"🙂");const m=document.createElement("img");m.src=v;m.alt="";m.style.cssText="width:22px;height:22px;border-radius:50%;object-fit:cover;vertical-align:middle";return m}
+function recorta(img,sx,sy,sw,lado,q){const c=document.createElement("canvas");c.width=c.height=lado;const x=c.getContext("2d");
+  x.fillStyle="#fff";x.fillRect(0,0,lado,lado);x.drawImage(img,sx,sy,sw,sw,0,0,lado,lado);return c.toDataURL("image/jpeg",q)}
+/* Editor de encuadre: un dedo mueve la foto, dos dedos la agrandan; lo que queda dentro del círculo es el perfil */
+function ajustaFoto(img,listo,cancelar){
+  /* las fotos de cámara son enormes: se achican antes para que moverlas sea fluido */
+  const k=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight)),src=document.createElement("canvas");
+  src.width=Math.max(1,Math.round(img.naturalWidth*k));src.height=Math.max(1,Math.round(img.naturalHeight*k));src.getContext("2d").drawImage(img,0,0,src.width,src.height);
+  const W=src.width,H=src.height,L=Math.max(180,Math.min(340,window.innerWidth-32,window.innerHeight-250)),dpr=Math.min(window.devicePixelRatio||1,3),base=L/Math.min(W,H),ZM=6;
+  let z=1,ox=(L-W*base)/2,oy=(L-H*base)/2;
+  const o=document.createElement("div");o.id="crop";o.setAttribute("role","dialog");o.setAttribute("aria-label","Ajustar foto de perfil");
+  o.style.cssText="position:fixed;inset:0;z-index:100;background:#0b0e1a;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;box-sizing:border-box;touch-action:none;overflow:hidden";
+  const t=mk("b","Ajusta tu foto"),h=mk("small","Muévela con un dedo y agrándala con dos"),cv=document.createElement("canvas"),r=document.createElement("input"),ok=mk("button","✔ Usar esta foto","btn"),no=mk("button","Cancelar","btn s");
+  cv.width=cv.height=Math.round(L*dpr);cv.style.cssText="width:"+L+"px;height:"+L+"px;touch-action:none;cursor:grab;flex:none";
+  r.type="range";r.min="1";r.max=String(ZM);r.step="0.01";r.value="1";r.setAttribute("aria-label","Tamaño de la foto");r.style.cssText="width:"+L+"px;-webkit-appearance:auto;appearance:auto;accent-color:#7c8cff;color-scheme:dark;background:transparent;border:0;padding:8px 0;margin:0";
+  ok.type=no.type="button";ok.style.maxWidth=no.style.maxWidth=L+"px";no.style.color="#fff";no.style.background="transparent";
+  const x=cv.getContext("2d");
+  function pinta(){const s=base*z;ox=Math.min(0,Math.max(L-W*s,ox));oy=Math.min(0,Math.max(L-H*s,oy));
+    x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,L,L);x.drawImage(src,ox,oy,W*s,H*s);
+    x.fillStyle="rgba(11,14,26,.68)";x.beginPath();x.rect(0,0,L,L);x.arc(L/2,L/2,L/2-2,0,Math.PI*2,true);x.fill("evenodd");
+    x.strokeStyle="#fff";x.lineWidth=2;x.beginPath();x.arc(L/2,L/2,L/2-2,0,Math.PI*2);x.stroke()}
+  function zoom(nz,cx,cy){nz=Math.min(ZM,Math.max(1,nz));const f=nz/z;ox=cx-(cx-ox)*f;oy=cy-(cy-oy)*f;z=nz;r.value=String(z);pinta()}
+  const dedos=new Map(),punto=e=>{const b=cv.getBoundingClientRect();return{x:e.clientX-b.left,y:e.clientY-b.top}};
+  cv.onpointerdown=e=>{e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}dedos.set(e.pointerId,punto(e))};
+  cv.onpointermove=e=>{if(!dedos.has(e.pointerId))return;e.preventDefault();
+    const antes=[...dedos.values()].slice(0,2);dedos.set(e.pointerId,punto(e));const ahora=[...dedos.values()].slice(0,2);
+    const medio=a=>a.length>1?{x:(a[0].x+a[1].x)/2,y:(a[0].y+a[1].y)/2}:a[0],m0=medio(antes),m1=medio(ahora);
+    ox+=m1.x-m0.x;oy+=m1.y-m0.y;
+    if(ahora.length>1){const d=a=>Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y),d0=d(antes);if(d0>0){zoom(z*d(ahora)/d0,m1.x,m1.y);return}}
+    pinta()};
+  cv.onpointerup=cv.onpointercancel=cv.onlostpointercapture=e=>{dedos.delete(e.pointerId)};
+  cv.onwheel=e=>{e.preventDefault();const q=punto(e);zoom(z*(e.deltaY<0?1.08:1/1.08),q.x,q.y)};
+  r.oninput=()=>zoom(+r.value,L/2,L/2);
+  const noGesto=e=>e.preventDefault(),tecla=e=>{e.stopPropagation();if(e.key==="Escape"){cerrar();cancelar()}};
+  function cerrar(){o.remove();document.removeEventListener("gesturestart",noGesto);document.removeEventListener("keydown",tecla,true)}
+  document.addEventListener("gesturestart",noGesto);document.addEventListener("keydown",tecla,true);
+  ok.onclick=()=>{const s=base*z;cerrar();listo(src,-ox/s,-oy/s,L/s)};
+  no.onclick=()=>{cerrar();cancelar()};
+  o.append(t,h,cv,r,ok,no);document.body.appendChild(o);pinta()}
+function elegirFoto(listo){const inp=document.createElement("input");inp.type="file";inp.accept="image/*";inp.style.display="none";document.body.appendChild(inp);
+  inp.onchange=()=>{const file=inp.files&&inp.files[0];inp.remove();if(!file)return;const u=URL.createObjectURL(file),img=new Image(),mal=()=>{URL.revokeObjectURL(u);alert("No se pudo usar esa imagen. Prueba con otra foto (JPG o PNG).")};
+    img.onload=()=>{try{ajustaFoto(img,(src,sx,sy,sw)=>{PROF.f=recorta(src,sx,sy,sw,192,.82);PROF.t=recorta(src,sx,sy,sw,56,.65);listo()},()=>{});URL.revokeObjectURL(u)}catch(e){mal()}};img.onerror=mal;img.src=u};
+  inp.click()}
+function quitarFoto(){delete PROF.f;delete PROF.t}
+function botonesFoto(despues,cambio){const w=document.createElement("div"),a=mk("button","📷 Usar una foto mía","btn s"),b=mk("button","Quitar foto y volver al ícono","btn s");a.type=b.type="button";
+  const ver=()=>{b.style.display=esFoto(PROF.f)?"":"none"};
+  a.onclick=()=>elegirFoto(()=>{AV=miAv();cambio();ver()});b.onclick=()=>{quitarFoto();AV=miAv();cambio();ver()};
+  w.append(a,b);despues.after(w);ver();w.ver=ver;return w}
+function chipUpdate(){pintaAv($("pchip"))}
 function saveRun(){const k=f.value,p=Math.round(sc/Q.length*100),t=Math.round((Date.now()-T0)/1000),s=PROG[SUBJ]||(PROG[SUBJ]={}),e=s[k]||(s[k]={runs:0,best:null,plat:false}),before=TIERS.filter(x=>x.ok(e)).length;
   const r={p,ok:sc,bad:Q.length-sc,n:Q.length,t,d:Date.now()};e.runs++;e.last=r;if(!e.best||p>e.best.p||(p===e.best.p&&t<e.best.t))e.best=r;if(p===100&&t<=3600)e.plat=true;saveProg();
   const now=TIERS.filter(x=>x.ok(e));let h=`<p style="text-align:center">⏱ ${fmtT(t)} · ✅ ${sc} · ❌ ${Q.length-sc}</p>`;
   if(k==="*"&&now.length>before)h+=`<p style="text-align:center">🔓 ¡Trofeo desbloqueado: ${now[now.length-1].i} ${now[now.length-1].n}!</p>`;return h}
 function bestT(){const x=bestT0();return REPORT&&Q.length?x+saveRun():x}
+function logrosNav(n){const el=$("plg");if(!el)return;
+  const back=(to,t)=>`<button class="btn s" onclick="logrosNav('${to}')" style="margin:0 0 8px">← ${t}</button>`;
+  const bt=(to,a,b)=>`<button class="sub" ${to?`onclick="logrosNav('${to}')"`:'disabled style="opacity:.55"'}><b>${a}</b><br>${b}</button>`;
+  if(n==="a1")el.innerHTML=back("anios","Años")+`<h2>🎓 Año 1</h2><div class="subs">${bt("s1","Semestre 1","Próximamente")}${bt("s2","Semestre 2",Object.keys(SUBN).length+" materias")}</div>`;
+  else if(n==="s1")el.innerHTML=back("a1","Semestres")+`<h2>Año 1 · Semestre 1</h2><div class="card">Todavía no hay materias en este semestre.</div>`;
+  else if(n==="s2")el.innerHTML=back("a1","Semestres")+`<h2>Año 1 · Semestre 2</h2>`+logrosHTML();
+  else el.innerHTML=`<div class="subs">${bt("a1","🎓 Año 1","Semestre 1 y 2")}${[2,3,4,5].map(a=>bt("","🔒 Año "+a,"Próximamente")).join("")}</div>`}
 function logrosHTML(){return Object.keys(SUBN).map(s=>{const e=(PROG[s]||{})["*"];let h=`<div class="card"><b>${SUBN[s]}</b>`;
   if(!e||!e.best)return h+`<div class="sec">Aún no completas el quiz con todos los temas. ¡Empieza para desbloquear trofeos!</div>`+trof({},0)+"</div>";
   const b=e.best,nx=b.p<50?50:b.p<75?75:100,pct=Math.min(100,Math.round(b.p/nx*100));
@@ -865,7 +932,7 @@ function logrosHTML(){return Object.keys(SUBN).map(s=>{const e=(PROG[s]||{})["*"
   h+=b.p<100?`<div class="sec">Siguiente trofeo: ${nx}% <div class="pb"><i style="width:${pct}%"></i></div></div>`:(e.plat?"":`<div class="sec">💎 Platino: repítelo perfecto en menos de 1 hora (tu mejor tiempo: ${fmtT(b.t)}).</div>`);
   return h+trof(e)+"</div>"}).join("")}
 const trof=e=>`<div class="tr">${TIERS.map(x=>{const u=x.ok(e);return`<div class="${u?"on":""}"><span>${u?x.i:"🔒"}</span><b>${x.n}</b><small>${x.d}</small></div>`}).join("")}</div>`;
-AV=PROF.i;chipUpdate();
+AV=miAv();chipUpdate();
 /* ===== MÚSICA ===== */
 const TRK=["Noise · EVAN","Body · ATEEZ","Angel Bite · TXT","Sweetest Escape · TXT"];
 let TI=0,LOOP=false;const AUD=new Audio(),URLS={};AUD.preload="none";
@@ -882,21 +949,21 @@ AUD.onended=()=>{if(!LOOP)loadT(TI+1,true)};
 AUD.onerror=()=>{if(!AUD._f&&AUD.src){AUD._f=1;AUD.src="data:audio/mpeg;base64,"+b64(TI);AUD.play().catch(()=>{})}};
 /* ===== PERFIL INICIAL ===== */
 function buildPick(ic,co,cb){ic.innerHTML=co.innerHTML="";
-  ICONS.forEach(i=>{const b=mk("button",i,i===PROF.i?"on":"");b.onclick=()=>{PROF.i=i;AV=i;[...ic.children].forEach(x=>x.classList.toggle("on",x.textContent===i));cb()};ic.append(b)});
-  COLS.forEach(c=>{const b=mk("button","",c===PROF.c?"on":"");b.style.background=c;b.onclick=()=>{PROF.c=c;[...co.children].forEach(x=>x.classList.toggle("on",x===b));cb()};co.append(b)})}
+  ICONS.forEach(i=>{const b=mk("button",i,i===PROF.i?"on":"");b.onclick=()=>{PROF.i=i;quitarFoto();AV=i;[...ic.children].forEach(x=>x.classList.toggle("on",x.textContent===i));cb()};ic.append(b)});
+  COLS.forEach(c=>{const b=mk("button","",c===PROF.c?"on":"");b.style.background=c;b.onclick=()=>{PROF.c=c;quitarFoto();AV=miAv();[...co.children].forEach(x=>x.classList.toggle("on",x===b));cb()};co.append(b)})}
 function showOnb(){const o=$("onb");o.style.display="block";
   o.innerHTML=`<h1>👋 ¡Bienvenido!</h1><div class="card"><small>Crea tu perfil. <b>Tu nombre se queda para siempre.</b> En las salas online podrás usar otro nombre.</small><div id="obig" class="pbig"></div><input id="on" maxlength="16" placeholder="Tu nombre" autocomplete="off"><b>Color de fondo</b><div class="cols" id="ocols"></div><b>Elige tu ícono</b><div class="icons" id="oicons"></div><button class="btn" id="ob" disabled>Empezar</button></div>`;
-  const up=()=>{$("obig").textContent=PROF.i;$("obig").style.background=PROF.c};
-  buildPick($("oicons"),$("ocols"),up);up();
+  let bf=null;const up=()=>{pintaAv($("obig"));if(bf)bf.ver()};
+  buildPick($("oicons"),$("ocols"),up);up();bf=botonesFoto($("oicons"),up);
   $("on").oninput=e=>{$("ob").disabled=e.target.value.trim().length<2};
-  $("ob").onclick=()=>{PROF.n=$("on").value.trim();PROF.set=1;AV=PROF.i;saveProf();chipUpdate();o.style.display="none";o.innerHTML=""}}
+  $("ob").onclick=()=>{PROF.n=$("on").value.trim();PROF.set=1;AV=miAv();saveProf();chipUpdate();o.style.display="none";o.innerHTML=""}}
 function openProf(){hide3();const v=$("prof");v.style.display="block";
   v.innerHTML=`<button class="btn s" onclick="goHome()" style="margin:0 0 8px">← Volver</button><h1>Mi perfil</h1><div class="card"><div id="pbig" class="pbig"></div><div style="text-align:center"><b>👤 ${esc(PROF.n)}</b><br><small>Tu nombre se queda para siempre. En las salas puedes usar otro.</small></div><button class="btn" id="bi">🎭 Cambiar ícono</button><div class="icons" id="picons" style="display:none"></div><button class="btn" id="bc">🎨 Cambiar color de fondo</button><div class="cols" id="pcols" style="display:none"></div></div><h1>🏆 Logros</h1><div id="plg"></div>`;
-  const up=()=>{$("pbig").textContent=PROF.i;$("pbig").style.background=PROF.c;chipUpdate();saveProf()};
-  buildPick($("picons"),$("pcols"),up);up();
+  let bf=null;const up=()=>{pintaAv($("pbig"));chipUpdate();saveProf();if(bf)bf.ver()};
+  buildPick($("picons"),$("pcols"),up);up();bf=botonesFoto($("pcols"),up);
   $("bi").onclick=()=>{const e=$("picons");e.style.display=e.style.display==="none"?"flex":"none"};
   $("bc").onclick=()=>{const e=$("pcols");e.style.display=e.style.display==="none"?"flex":"none"};
-  $("plg").innerHTML=logrosHTML();window.scrollTo(0,0)}
+  logrosNav("anios");window.scrollTo(0,0)}
 let SUBJ="teo";
 const bank=s=>s==="eng"?EB:s==="alg"?AB:s==="mic"?MB:s==="mat"?TB:D,cnt=(s,k)=>bank(s).filter(x=>x.g===k).length*(s==="teo"?2:1);
 function setSubj(s){SUBJ=s;const ks=s==="eng"?EK:s==="alg"?AK:s==="mic"?MK:s==="mat"?CK:TK;
@@ -991,7 +1058,7 @@ function report(i,ok){
 }
 function addMsg(x){
   if(!CB)return;
-  const d=mk("div",(x.a||"🙂")+" "+x.n+": "+x.m);CB.append(d);CB.scrollTop=CB.scrollHeight;
+  const d=mk("div");d.append(avNodo(x.a)," "+x.n+": "+x.m);CB.append(d);CB.scrollTop=CB.scrollHeight;
 }
 function hostMsg(n,a,m){
   const x={n:n,a:a,m:m};LOG.push(x);if(LOG.length>50)LOG.shift();
@@ -1073,66 +1140,108 @@ function MQ(url,cid,will){
 /*MQ-END*/
 function rid(n){var A="abcdefghijklmnopqrstuvwxyz0123456789",s="";for(var k=0;k<n;k++)s+=A[Math.random()*A.length|0];return s}
 function tp(x){return "pep1x/"+RCODE+"/"+x}
-var NT={mq:null,idx:0,cid:"",cn:"",nm:"",role:"",lv:false,rc:0,rb:false,jt:0,gone:0,got:false};
+var NT={mq:null,cid:"",cn:"",nm:"",lv:false,jt:0,ft:0,tk:0,hb:0,got:false};
 function netOk(){
   if(typeof WebSocket==="undefined"||!TE||!TD){RERR="Este navegador es muy antiguo para las salas online. Actualiza o abre la app en Chrome o Safari.";return false}
   return true;
 }
-function tryBrokers(order,mk,cb,k){
-  k=k||0;
-  if(k>=order.length){cb(null,-1);return}
-  var idx=order[k],m=mk(idx);
-  m.open(function(err){if(err)tryBrokers(order,mk,cb,k+1);else cb(m,idx)});
+/* Cada sala usa TODOS los servidores a la vez: basta con que los dos celulares lleguen a uno en común.
+   Cada mensaje lleva un número (_m) para no procesarlo dos veces. */
+function Multi(cid){
+  var seen={},ids=[],subs=[],ret={},dead=false,first=null,failed=0;
+  var links=BROKERS.map(function(u){return{u:u,mq:null,busy:false,tried:false,n:0,at:0}});
+  var me={onmsg:null,onup:null};
+  function recv(t,m){
+    if(dead)return;
+    var id=null;try{var o=JSON.parse(m);id=o&&o._m}catch(e){}
+    if(id){if(seen[id])return;seen[id]=1;ids.push(id);if(ids.length>800)delete seen[ids.shift()]}
+    if(me.onmsg)me.onmsg(t,m);
+  }
+  function link(L){
+    if(dead||L.busy||L.mq)return;
+    L.busy=true;
+    var mq=new MQ(L.u,cid+"-"+rid(5),null);
+    mq.open(function(err){
+      L.busy=false;
+      if(dead){if(!err)mq.close();return}
+      if(err){
+        L.n++;L.at=Date.now()+Math.min(3000*L.n,20000);
+        if(!L.tried){L.tried=true;if(++failed===links.length&&first){var no=first;first=null;no(err)}}
+        return;
+      }
+      L.tried=true;L.mq=mq;L.n=0;
+      mq.onmsg=recv;
+      mq.onclose=function(){if(L.mq===mq){L.mq=null;L.at=Date.now()+1000}};
+      subs.forEach(function(t){mq.sub(t)});
+      Object.keys(ret).forEach(function(t){mq.pub(t,ret[t],true)});
+      if(first){var si=first;first=null;si(null)}else if(me.onup)me.onup();
+    });
+  }
+  me.open=function(cb){first=cb;links.forEach(link)};
+  me.check=function(ya){links.forEach(function(L){
+    if(L.mq&&(!L.mq.ok()||(!document.hidden&&L.mq.stale()))){var o=L.mq;L.mq=null;o.onclose=null;o.close();L.at=0}
+    if(!L.mq&&(ya||Date.now()>=L.at))link(L);
+  })};
+  me.sub=function(t){subs.push(t);links.forEach(function(L){if(L.mq)L.mq.sub(t)})};
+  me.pub=function(t,m,r){
+    if(typeof m!=="string")m=JSON.stringify(Object.assign({_m:rid(10)},m));
+    if(r)ret[t]=m;
+    links.forEach(function(L){if(L.mq)L.mq.pub(t,m,r)});
+  };
+  me.count=function(){return links.filter(function(L){return L.mq&&L.mq.ok()}).length};
+  me.close=function(){dead=true;links.forEach(function(L){if(L.mq){L.mq.close();L.mq=null}})};
+  return me;
 }
 function pubAll(o){if(NT.mq)NT.mq.pub(tp("b"),o)}
 function hpub(id,o){if(NT.mq)NT.mq.pub(tp("u/"+id),o)}
+function sendJoin(){if(NT.mq&&!HUB)NT.mq.pub(tp("h"),{id:NT.cid,cn:NT.cn,t:"join",name:NT.nm,av:AV,r:MYR})}
 
-/* Mantener viva la sala: reconecta si el celular perdió la conexión (típico con datos móviles / iPhone) */
-function keepAlive(){
+/* Mantener viva la sala: latidos y reconexión (los celulares cortan la conexión al cambiar de app) */
+function tick(){
   try{
-    if(NT.lv||!(HUB||ME)||NT.rc||NT.rb)return;
-    if(!NT.mq||!NT.mq.ok()){reconn(0);return}
-    if(!document.hidden&&NT.mq.stale()){var o=NT.mq;o.onclose=null;o.close();NT.mq=null;reconn(0)}
+    if(NT.lv||!NT.mq||!ME)return;
+    const now=Date.now(),dormido=now-NT.tk>20000;NT.tk=now;
+    NT.mq.check(false);
+    if(HUB){
+      pubAll({t:"hb"});
+      let fuera=false;
+      Object.keys(PLAYERS).forEach(id=>{const p=PLAYERS[id];if(!p.seen)return;
+        if(dormido)p.seen=now;else if(now-p.seen>150000){delete PLAYERS[id];fuera=true}});
+      if(fuera)bcast();else renderRoom();
+    }else{NT.mq.pub(tp("h"),{id:NT.cid,cn:NT.cn,t:"hb"});renderRoom()}
   }catch(e){}
 }
-setInterval(keepAlive,8000);
-window.addEventListener("online",keepAlive);window.addEventListener("pageshow",keepAlive);
-document.addEventListener("visibilitychange",function(){if(!document.hidden){keepAlive();wake()}});
+setInterval(tick,5000);
+function resync(){
+  try{
+    if(NT.lv||!NT.mq)return;
+    NT.mq.check(true);
+    if(!ME)return;
+    if(HUB)bcast();else sendJoin();
+  }catch(e){}
+}
+window.addEventListener("online",resync);window.addEventListener("pageshow",resync);
+window.addEventListener("pagehide",function(){if(ME&&!HUB&&NT.mq)NT.mq.pub(tp("h"),{id:NT.cid,cn:NT.cn,t:"bye"})});
+document.addEventListener("visibilitychange",function(){if(!document.hidden){resync();wake()}});
 var WL=null;
 function wake(){try{if(HUB&&navigator.wakeLock&&!document.hidden){navigator.wakeLock.request("screen").then(function(l){WL=l}).catch(function(){})}}catch(e){}}
-function netDown(){
-  if(NT.lv||NT.rc||NT.rb)return;
-  NT.rc=setTimeout(function(){NT.rc=0;reconn(0)},1000);
-}
-function reconn(n){
-  if(NT.lv)return;
-  var host=NT.role==="host";
-  if(!host)NT.cn=rid(6);
-  var mq=new MQ(BROKERS[NT.idx],host?"pep1h-"+rid(8):NT.cid,host?{t:tp("s"),m:"",r:true}:{t:tp("h"),m:JSON.stringify({id:NT.cid,cn:NT.cn,t:"bye"})});
-  NT.rb=true;
-  mq.open(function(err){
-    NT.rb=false;
-    if(NT.lv){if(!err)mq.close();return}
-    if(err){NT.rc=setTimeout(function(){NT.rc=0;reconn(n+1)},Math.min(1000*Math.pow(2,n),15000));return}
-    NT.mq=mq;
-    if(host)hostWire(mq);else clientWire(mq,true);
-  });
-}
+function stopSearch(){clearTimeout(NT.ft);clearInterval(NT.jt);if(NT.mq){NT.mq.close();NT.mq=null}}
+function netFail(msg){stopSearch();BUSY="";RERR=msg;renderRoom()}
 
 /* ---- ANFITRIÓN ---- */
-function createRoom(){AV=PROF.i;
+function createRoom(){AV=miAv();
   const nm=nameOk();if(!nm){renderRoom();return}
   if(!netOk()){renderRoom();return}
+  stopSearch();
   BUSY="Creando sala…";RERR="";renderRoom();
-  NT.lv=false;NT.role="host";NT.cid="host";NT.rc=0;NT.rb=false;
+  NT.lv=false;NT.cid="host";
   const A="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
-  tryBrokers([0,1,2,3],idx=>{
-    RCODE="";for(let k=0;k<4;k++)RCODE+=A[Math.random()*A.length|0];RCODE+=MKR[idx];
-    return new MQ(BROKERS[idx],"pep1h-"+rid(8),{t:tp("s"),m:"",r:true});
-  },(mq,idx)=>{
-    if(NT.lv)return;
-    if(!mq){BUSY="";RERR="No se pudo contactar ningún servidor de salas. Revisa tu internet e intenta de nuevo.";renderRoom();return}
-    NT.mq=mq;NT.idx=idx;BUSY="";HUB=true;ME=true;wake();
+  RCODE="";for(let k=0;k<4;k++)RCODE+=A[Math.random()*A.length|0];RCODE+=MKR[Math.random()*MKR.length|0];
+  const mq=new Multi("pep1h");NT.mq=mq;
+  mq.open(err=>{
+    if(NT.lv||NT.mq!==mq){mq.close();return}
+    if(err){netFail("No se pudo conectar a ningún servidor de salas. Revisa tu internet o prueba con datos móviles.");return}
+    BUSY="";HUB=true;ME=true;NT.tk=Date.now();wake();
     SEED=Math.random()*4294967295>>>0;f.disabled=true;start();
     PLAYERS={host:{s:0,name:nm,av:AV,r:{},score:0,answered:0}};
     hostWire(mq);
@@ -1144,19 +1253,21 @@ function hostWire(mq){
     let d;try{d=JSON.parse(m)}catch(e){return}
     if(d&&d.id&&d.id!=="host")hostIn(d);
   };
-  mq.onclose=netDown;
+  mq.onup=bcast;
   mq.sub(tp("h"));
   mq.pub(tp("s"),{h:1},true);
   bcast();
 }
 function hostIn(d){
   const id=String(d.id).slice(0,24);
+  if(d.t==="hb"){if(PLAYERS[id])PLAYERS[id].seen=Date.now();else hpub(id,{t:"who"});return}
+  if(PLAYERS[id]&&PLAYERS[id].seen)PLAYERS[id].seen=Date.now();
   if(d.t==="join"){
     let P=PLAYERS[id];
     if(!P){
       if(Object.keys(PLAYERS).length>=12){hpub(id,{t:"full"});return}
       const s0=Math.min(...Object.values(PLAYERS).map(pos));
-      P=PLAYERS[id]={s:s0,name:String(d.name||"Jugador").slice(0,16),av:AVS.includes(d.av)?d.av:"🙂",r:{},score:0,answered:0};
+      P=PLAYERS[id]={s:s0,name:String(d.name||"Jugador").slice(0,16),av:AVS.includes(d.av)||(esFoto(d.av)&&d.av.length<8000)?d.av:"🙂",r:{},score:0,answered:0};
     }
     P.cn=d.cn;
     if(d.r&&typeof d.r==="object")Object.keys(d.r).slice(0,1000).forEach(k=>{const n=+k;if(n>=0&&n<1000)P.r[n]=!!d.r[k]});
@@ -1173,57 +1284,51 @@ function hostIn(d){
 }
 
 /* ---- INVITADO ---- */
-function joinRoom(){AV=PROF.i;
+function joinRoom(){AV=miAv();
   const nm=nameOk();if(!nm){renderRoom();return}
   const code=($("cd").value||"").replace(/[^A-Za-z0-9]/g,"").toUpperCase();
   if(!code){RERR="Escribe el código de la sala.";renderRoom();return}
   if(!netOk()){renderRoom();return}
+  stopSearch();
   RCODE=code;BUSY="Buscando la sala…";RERR="";renderRoom();
-  const mi=MKR.indexOf(code.slice(-1)),order=[0,1,2,3];
-  if(mi>=0){order.splice(mi,1);order.unshift(mi)}
-  NT.lv=false;NT.role="client";NT.cid="c-"+rid(10);NT.cn=rid(6);NT.nm=nm;NT.rc=0;NT.rb=false;NT.got=false;
-  findRoom(order,0);
+  NT.lv=false;NT.cid="c-"+rid(10);NT.cn=rid(6);NT.nm=nm;NT.got=false;
+  findRoom();
 }
-function findRoom(order,k){
-  if(NT.lv)return;
-  if(k>=order.length){BUSY="";RERR="No encontré esa sala. Revisa el código (y que quien la creó tenga la app abierta).";renderRoom();return}
-  const idx=order[k];
-  const mq=new MQ(BROKERS[idx],NT.cid,{t:tp("h"),m:JSON.stringify({id:NT.cid,cn:NT.cn,t:"bye"})});
+function findRoom(){
+  const mq=new Multi(NT.cid);NT.mq=mq;
+  mq.onmsg=(t,m)=>{if(NT.mq===mq&&!NT.lv&&t===tp("s")&&m){clearTimeout(NT.ft);clientWire(mq)}};
+  NT.ft=setTimeout(()=>{if(NT.mq===mq&&!ME)netFail("No encontré esa sala. Revisa el código y que quien la creó tenga la app abierta.")},12000);
   mq.open(err=>{
-    if(NT.lv){if(!err)mq.close();return}
-    if(err){findRoom(order,k+1);return}
-    let found=false;
-    const tm=setTimeout(()=>{if(!found){mq.onmsg=null;mq.close();findRoom(order,k+1)}},4500);
-    mq.onmsg=(t,m)=>{
-      if(t===tp("s")&&m&&!found){found=true;clearTimeout(tm);NT.mq=mq;NT.idx=idx;clientWire(mq,false)}
-    };
+    if(NT.lv||NT.mq!==mq){mq.close();return}
+    if(err){netFail("No se pudo conectar a ningún servidor de salas. Revisa tu internet o prueba con datos móviles.");return}
     mq.sub(tp("s"));
   });
 }
-function clientWire(mq,again){
-  mq.onmsg=clientIn;mq.onclose=netDown;
-  if(again)mq.sub(tp("s"));
+function clientWire(mq){
+  mq.onmsg=clientIn;mq.onup=sendJoin;
+  BUSY="";ME=true;NT.got=false;NT.hb=0;NT.tk=Date.now();renderRoom();
   mq.sub(tp("b"));mq.sub(tp("u/"+NT.cid));
-  mq.pub(tp("h"),{id:NT.cid,cn:NT.cn,t:"join",name:NT.nm,av:AV,r:MYR});
-  if(!again){
-    BUSY="";ME=true;renderRoom();
-    clearTimeout(NT.jt);NT.jt=setTimeout(()=>{if(!NT.got&&ME&&!HUB)leaveWith("La sala no respondió. Intenta de nuevo.")},10000);
-  }
+  sendJoin();
+  let n=0;clearInterval(NT.jt);
+  NT.jt=setInterval(()=>{
+    if(NT.got||!ME){clearInterval(NT.jt);return}
+    if(++n>=20){clearInterval(NT.jt);leaveWith("El anfitrión no responde. Pídele que abra la app con la sala en pantalla.")}
+    else sendJoin();
+  },3000);
 }
 function leaveWith(msg){RERR=msg;resetNet();renderRoom()}
 function clientIn(t,m){
-  if(t===tp("s")){
-    if(!m){clearTimeout(NT.gone);NT.gone=setTimeout(()=>{if(ME&&!HUB&&!NT.lv)leaveWith("La sala se cerró.")},25000)}
-    else clearTimeout(NT.gone);
-    return;
-  }
+  if(t===tp("s"))return;
   let d;try{d=JSON.parse(m)}catch(e){return}
   if(!d)return;
-  NT.got=true;clearTimeout(NT.jt);
+  NT.got=true;
+  if(d.t==="hb"){NT.hb=Date.now();return}
+  if(NT.hb)NT.hb=Date.now();
+  if(d.t==="who"){sendJoin();return}
   if(d.t==="pos"){POS=+d.s||0}
   else if(d.t==="list"){LIST=d.l;if(d.cfg&&SEED==null){SEED=d.cfg.s;if(d.cfg.m&&d.cfg.m!==SUBJ)setSubj(d.cfg.m);f.value=d.cfg.f;f.disabled=true;start();i=Math.min(POS,Q.length);show()}}
   else if(d.t==="pz"){PZ={st:+d.st||0,pz:d.pz||[],rs:d.rs||[],n:+d.n||0};if(window.pzApply)window.pzApply()}
-  else if(d.t==="full"){leaveWith("La sala está llena (12/12).");return}
+  else if(d.t==="full"){leaveWith("La sala está llena (12 de 12).");return}
   else if(d.t==="closed"){leaveWith("La sala se cerró.");return}
   else if(d.t==="log"){LOG=d.l||[];if(CB){CB.innerHTML="";LOG.forEach(addMsg)}}
   else if(d.t==="chat"&&d.x){LOG.push(d.x);if(LOG.length>50)LOG.shift();addMsg(d.x)}
@@ -1245,13 +1350,13 @@ function clientIn(t,m){
   var m=document.querySelector("main");m.insertBefore(d,m.firstChild);
 })();
 function resetNet(){
-  NT.lv=true;clearTimeout(NT.rc);NT.rc=0;NT.rb=false;clearTimeout(NT.jt);clearTimeout(NT.gone);
+  NT.lv=true;clearTimeout(NT.ft);clearInterval(NT.jt);
   try{
     var mq=NT.mq;
     if(mq){
       if(HUB){mq.pub(tp("b"),{t:"closed"});mq.pub(tp("s"),"",true)}
       else if(ME){mq.pub(tp("h"),{id:NT.cid,cn:NT.cn,t:"bye"})}
-      setTimeout(function(){try{mq.close()}catch(e){}},150);
+      setTimeout(function(){try{mq.close()}catch(e){}},300);
     }
   }catch(e){}
   NT.mq=null;NT.got=false;HUB=false;PLAYERS={};LIST=[];ME=false;PZ={st:0,pz:[],rs:[],n:0};SEED=null;POS=0;MYR={};f.disabled=false;LOG=[];CB=null;CIN=null;
@@ -1261,8 +1366,8 @@ function leave(){resetNet();RERR="";renderRoom()}
 function buildForm(el){
   const v0=$("nm")?$("nm").value:"",v1=$("cd")?$("cd").value:"";
   el.innerHTML="";el.dataset.m="0";
-  const c=mk("div",null,"card rm");AV=PROF.i;c.append(mk("b","🏆 Sala online"),mk("br"));
-  const pi=mk("div",PROF.i,"pbig");pi.style.background=PROF.c;c.append(pi,mk("small","Tu ícono es el de tu perfil (se cambia en 👤 Mi perfil). Aquí solo puedes cambiar tu nombre para esta sala:"));
+  const c=mk("div",null,"card rm");AV=miAv();c.append(mk("b","🏆 Sala online"),mk("br"));
+  const pi=mk("div",null,"pbig");pintaAv(pi);c.append(pi,mk("small","Tu ícono es el de tu perfil (se cambia en 👤 Mi perfil). Aquí solo puedes cambiar tu nombre para esta sala:"));
   const n=mk("input");n.id="nm";n.maxLength=16;n.setAttribute("autocomplete","off");n.placeholder="Tu nombre";n.value=v0||PROF.n||"";
   const cd=mk("input");cd.id="cd";cd.maxLength=12;cd.setAttribute("autocapitalize","characters");cd.setAttribute("autocomplete","off");cd.setAttribute("autocorrect","off");cd.setAttribute("spellcheck","false");cd.placeholder="Código de sala (para unirte)";cd.value=v1;
   const b1=mk("button","Crear sala nueva","btn");b1.onclick=createRoom;
@@ -1278,6 +1383,8 @@ function buildRoom(el){
   const c=mk("div",null,"card rm");
   const h=mk("b");h.id="rh";c.append(h,mk("br"));
   c.append(mk("small",(HUB?"Pasa este código a tus amigos: "+RCODE+". Si sales tú, la sala se cierra. ":"Código de sala: "+RCODE+". ")+"Todos responden las mismas preguntas. Puntos por pregunta (se asignan cuando todos la respondieron): 20 si todos aciertan, 30 si acierta la mitad o más, 40 si acierta menos de la mitad y 50 si solo uno acierta."));
+  const inv=mk("button","📲 Invitar amigos","btn");inv.onclick=()=>invite(inv);c.append(inv);
+  const ns=mk("small");ns.id="ns";c.append(ns);
   const lb=mk("div");lb.id="lb";c.append(lb);
   c.append(mk("b","💬 Chat de la sala"));
   CB=mk("div",null,"cb");c.append(CB);LOG.forEach(addMsg);
@@ -1287,13 +1394,26 @@ function buildRoom(el){
   const lv=mk("button","Salir de la sala","btn s");lv.onclick=leave;c.append(lv);
   el.append(c);
 }
+function invite(btn){
+  const u="https://francovinetfire-source.github.io/Repaso-para-las-pep-ingenieria-comercial-/#sala="+RCODE,t="Únete a mi sala de repaso. Código: "+RCODE;
+  const copiar=()=>{if(navigator.clipboard)navigator.clipboard.writeText(t+" "+u).then(()=>{btn.textContent="✅ Invitación copiada"},()=>prompt("Copia este enlace:",u));else prompt("Copia este enlace:",u)};
+  if(navigator.share)navigator.share({title:"Sala online",text:t,url:u}).catch(e=>{if(!e||e.name!=="AbortError")copiar()});else copiar();
+}
+function fillNs(){
+  const ns=$("ns");if(!ns)return;
+  const n=NT.mq?NT.mq.count():0;
+  let x=n?"🟢 Conectado ("+n+" de "+BROKERS.length+" servidores)":"🔴 Sin conexión, reintentando…";
+  if(n&&!HUB&&(!NT.got||(NT.hb&&Date.now()-NT.hb>20000)))x="⏳ Esperando al anfitrión… pídele que vuelva a la app.";
+  ns.textContent=x;
+}
 function fillLb(){
-  const lb=$("lb");if(!lb)return;lb.innerHTML="";
-  $("rh").textContent="🏆 Sala online ("+LIST.length+"/12)";
+  const lb=$("lb");if(!lb)return;lb.innerHTML="";fillNs();
+  $("rh").textContent="🏆 Sala online ("+LIST.length+" de 12)";
   const mx=Math.max(100,...LIST.map(p=>p.score||0));
   [...LIST].sort((a,b)=>(b.score||0)-(a.score||0)).forEach((p,n)=>{
     const me=p.id===myId(),r=mk("div",null,"pr"+(me?" me":"")),t=mk("div",null,"t");
-    t.append(mk("span",(n+1)+". "+(p.av||"🙂")+" "+p.name+(me?" (tú)":"")),mk("span",(p.score||0)+" pts · "+(p.answered||0)+" resp."));
+    const quien=mk("span");quien.append((n+1)+". ",avNodo(p.av)," "+p.name+(me?" (tú)":""));
+    t.append(quien,mk("span",(p.score||0)+" pts · "+(p.answered||0)+" resp."));
     const pb=mk("div",null,"pb"),bi=mk("i");bi.style.width=Math.round((p.score||0)/mx*100)+"%";pb.append(bi);
     r.append(t,pb);lb.append(r)});
 }
@@ -1305,7 +1425,7 @@ function renderRoom(){
 }
 renderRoom();
 document.addEventListener("keydown",e=>{if(e.target.tagName==="TEXTAREA"||e.ctrlKey||e.metaKey)return;const nx=$("nx");if(e.key==="Enter"&&nx){nx.click();return}const k=+e.key;if(k>=1&&k<=4){const b=document.querySelectorAll(".o")[k-1];if(b&&!b.disabled)b.click()}});
-AV=PROF.i;chipUpdate();
+AV=miAv();chipUpdate();
 if(!PROF.set)showOnb();
 </script><script>
 /* ===== COMODIDAD: tema, tamaño de letra, desplazamiento y vibración ===== */
@@ -1854,7 +1974,7 @@ function inRoom(){try{return typeof ME!=="undefined"&&!!ME}catch(e){return false
 function appOn(){return app.style.display!=="none"}
 function active(){try{return appOn()&&Q.length>0&&i<Q.length}catch(e){return false}}
 function myid(){try{return HUB?"host":NT.cid}catch(e){return ""}}
-function nm(ids){return (ids||[]).map(function(id){var p=(LIST||[]).filter(function(x){return x.id===id})[0];return p?((p.av||"")+" "+p.name):"?"}).join(", ")}
+function nm(ids){return (ids||[]).map(function(id){var p=(LIST||[]).filter(function(x){return x.id===id})[0];return p?((esFoto(p.av)?"📷":p.av||"")+" "+p.name):"?"}).join(", ")}
 function pzs(){try{return PZ&&typeof PZ==="object"?PZ:{st:0,pz:[],rs:[],n:0}}catch(e){return {st:0,pz:[],rs:[],n:0}}}
 function vote(k){var Z=pzs(),mine=Z[k].indexOf(myid())>=0;
   try{if(HUB&&PLAYERS.host){PLAYERS.host[k]=!mine;bcast()}
@@ -2171,5 +2291,22 @@ new MutationObserver(aplicar).observe(r,{childList:true});aplicar();
 /* número de versión al pie del inicio */
 var v=document.querySelector('meta[name="app-version"]').content,p=document.createElement("p");p.style.cssText="text-align:center;color:var(--mut);font-size:13px;margin:24px 0 0";p.textContent="Versión "+v;document.getElementById("home").appendChild(p);
 }catch(e){}})();
+</script>
+<script>
+/* ===== 0.3.8: abrir la app desde una invitación (#sala=CODIGO) ===== */
+(function(){try{
+var m=location.hash.match(/^#sala=([A-Za-z0-9]{1,12})/);if(!m)return;
+history.replaceState(null,"",location.pathname+location.search);
+openSubj();openQuiz();
+setTimeout(function(){var h=document.querySelector("#room .rm.min>b");if(h)h.click();var c=document.getElementById("cd");if(c)c.value=m[1].toUpperCase()},50);
+}catch(e){}})();
+</script>
+<script>
+/* ===== Enlace al repositorio, al final de Mi perfil ===== */
+(function(){var op=window.openProf;window.openProf=function(){var r=op.apply(this,arguments);try{
+var v=document.getElementById("prof"),a=document.createElement("a");a.id="repo";a.className="btn s";
+a.href="https://github.com/francovinetfire-source/Repaso-para-las-pep-ingenieria-comercial-";a.target="_blank";a.rel="noopener";
+a.textContent="🔗 Mi repositorio en GitHub";a.style.cssText="display:block;box-sizing:border-box;text-align:center;text-decoration:none;margin-top:20px";
+v.appendChild(a)}catch(e){}return r}})();
 </script>
 </body></html>
