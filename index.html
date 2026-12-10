@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head>
-<meta name="app-version" content="0.3.6"><meta charset="utf-8">
+<meta name="app-version" content="0.3.7"><meta charset="utf-8">
 <script>
 /* ===== ARRANQUE: si es un archivo descargado y ya bajó una versión más nueva, abre esa ===== */
 (function(){try{
@@ -8,15 +8,17 @@
  function vc(a,b){a=String(a||"0").split(".");b=String(b||"0").split(".");for(var i=0;i<Math.max(a.length,b.length);i++){var x=+a[i]||0,y=+b[i]||0;if(x!==y)return x>y?1:-1}return 0}
  var mia=document.querySelector('meta[name="app-version"]').content,g=localStorage.getItem("pep1_app_v")||"0";
  if(!(vc(g,mia)>0)||localStorage.getItem("pep1_app_go")!==g)return;
- window.stop();
- var fallo=function(){try{localStorage.removeItem("pep1_app_v")}catch(e){}location.reload()};
+ /* corta la carga de esta versión vieja sin romper la página (window.stop la dejaba en blanco) */
+ document.write('<plaintext style="display:none">');
+ var listo=false,fallo=function(){if(listo)return;listo=true;try{localStorage.removeItem("pep1_app_v");localStorage.removeItem("pep1_app_go")}catch(e){}location.reload()};
+ setTimeout(fallo,10000);
  var q=indexedDB.open("pep1_app",1);
  q.onupgradeneeded=function(){q.result.createObjectStore("html")};
  q.onerror=fallo;
  q.onsuccess=function(){try{var db=q.result,r=db.transaction("html").objectStore("html").get("app");
   r.onerror=fallo;
   r.onsuccess=function(){var x=r.result;if(!x||String(x.v)!==g||typeof x.h!=="string")return fallo();
-   db.close();document.open();document.write(x.h);document.close()}}catch(e){fallo()}};
+   db.close();if(listo)return;listo=true;setTimeout(function(){try{document.open();document.write(x.h);document.close()}catch(e){listo=false;fallo()}},0)}}catch(e){fallo()}};
 }catch(e){}})();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -2141,6 +2143,7 @@ if(lsg("pep1_upd_done")===MIA){try{localStorage.removeItem("pep1_upd_done")}catc
  var ok=document.createElement("div");ok.className="card";ok.style.cssText="position:fixed;left:10px;right:10px;top:70px;z-index:70";ok.innerHTML="<b>✅ Listo, ya tienes la versión "+MIA+"</b>";document.body.appendChild(ok);setTimeout(function(){ok.remove()},3500)}
 /* tus datos son de una versión anterior: avisa al entrar */
 var PEND=EN_LINK?"":lsg("pep1_app_v");
+if(PEND&&vc(PEND,MIA)<0){try{localStorage.removeItem("pep1_app_v");localStorage.removeItem("pep1_app_go")}catch(e){}PEND=""}
 if(PEND&&vc(PEND,MIA)>0&&lsg("pep1_app_go")!==PEND)aviso(PEND,"file");
 else if(vc(lsg("pep1_seen_v"),MIA)<0){if(tieneDatos)aviso(MIA,"local");else lss("pep1_seen_v",MIA)}
 function revisar(){return remota().then(function(n){if(!(vc(n,MIA)>0)||(!EN_LINK&&n===PEND))return n;
