@@ -2677,13 +2677,18 @@ window.deepUnit=function(k){du.apply(this,arguments);try{
 }catch(e){console.log(e)}})();
 </script>
 <style>
-#ytbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#0b0e1a;color:#fff;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));text-align:center}
-#ytbar iframe{display:block;width:100%;max-width:480px;height:200px;margin:0 auto;border:0;border-radius:10px}
-#ytbar .r{display:flex;justify-content:space-between;align-items:center;gap:8px;max-width:480px;margin:0 auto 6px;font-size:13px}
-#ytbar button{min-height:36px;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff}
+#ytbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#0b0e1a;color:#fff;display:flex;align-items:center;gap:6px;min-height:52px;padding:7px 10px calc(7px + env(safe-area-inset-bottom,0px))}
+#ytbar .bg{position:absolute;top:0;right:0;bottom:0;left:0;background-position:center;background-size:cover;opacity:.35}
+#ytbar>*{position:relative}#ytbar>.bg{position:absolute}
+#ytbar button{flex:none;width:36px;height:36px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.14);color:#fff}
+#ytbar .tt{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:600;font-size:14px}
+#ytbar iframe{border:0;border-radius:12px}
+#ytbar.v iframe{position:absolute;right:8px;bottom:calc(100% + 6px);width:200px;height:200px;background:#000;box-shadow:0 4px 16px rgba(0,0,0,.5)}
+#ytbar.v.big iframe{width:min(480px,calc(100% - 16px));height:270px}
+#ytbar.sp iframe{flex:1;min-width:0;height:80px}
 body.yt #player{display:none!important}
-body.yt{padding-bottom:calc(270px + env(safe-area-inset-bottom,0px))!important}
-body.yt.ytmin{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))!important}
+body.yt{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))!important}
+body.yt.ytv{padding-bottom:calc(270px + env(safe-area-inset-bottom,0px))!important}
 </style>
 <script>/* ===== REPRODUCTOR DE YOUTUBE Y SPOTIFY ===== */
 (function(){try{
@@ -2705,17 +2710,35 @@ function boton(t,f,c){var b=document.createElement("button");b.textContent=t;b.o
 function guia(k,usar){var c=S[k],o=document.createElement("div");o.className="pp-ov";o.id="ytguia";
  o.innerHTML='<div class="pp-in"><h2>🎵 Música con '+c.n+'</h2><div class="card"><b>Qué necesitas</b><ul><li>Internet.</li><li>Abrir la app desde su enlace web.</li></ul></div><div class="card"><b>Qué tienes que hacer</b><ol style="padding-left:20px;line-height:1.7"><li>'+c.pasos.join("</li><li>")+'</li><li>Vuelve aquí, pega el enlace en <b>Reproductor</b> y toca <b>Guardar y ver</b>.</li><li>Toca ▶ en el reproductor de abajo.</li></ol></div><div class="card"><b>Ten en cuenta</b><ul><li>'+c.nota+'</li><li>Si cierras el reproductor, la música se detiene.</li><li>Puede pararse al apagar la pantalla.</li></ul></div></div>';
  o.firstChild.append(boton("Usar "+c.n,function(){o.remove();usar()},"btn"),boton("← Volver",function(){o.remove()},"btn s"));document.body.append(o)}
+var F=null,sonando=false,titulo="",PL="▶",PA="❚❚";
+function cmd(f){if(F&&F.contentWindow)F.contentWindow.postMessage(JSON.stringify({event:"command",func:f,args:[]}),"https://www.youtube.com")}
+window.addEventListener("message",function(e){if(!F||e.source!==F.contentWindow||e.origin!=="https://www.youtube.com")return;
+ try{var x=JSON.parse(e.data).info;if(!x)return;var p=document.getElementById("ytpp"),t=document.getElementById("yttt");
+ if(typeof x.playerState==="number"){sonando=x.playerState===1;if(p)p.textContent=sonando?PA:PL}
+ if(x.videoData&&x.videoData.title){titulo=x.videoData.title;if(t)t.textContent=titulo}}catch(err){}});
 function pintar(){
- var old=document.getElementById("ytbar");if(old)old.remove();
- document.body.classList.toggle("yt",!!mode);document.body.classList.toggle("ytmin",!!mode&&min);
+ var old=document.getElementById("ytbar");if(old)old.remove();F=null;sonando=false;
+ var b=document.body.classList;b.toggle("yt",!!mode);b.remove("ytv");
  if(!mode)return;
  try{AUD.pause()}catch(e){}
- var c=S[mode],d=document.createElement("div"),r=document.createElement("div"),t=document.createElement("span"),src=limpia(mode,g(c.url));d.id="ytbar";r.className="r";
- t.textContent=!navigator.onLine?"Sin internet":!src?"Pega tu enlace en Mi perfil":"▶ "+c.n;r.append(t);
- if(src&&navigator.onLine)r.append(boton(min?c.abrir:c.cerrar,function(){min=!min;pintar()}));
- d.append(r);
- if(!min&&src&&navigator.onLine){var f=document.createElement("iframe");f.src=src;f.title="Reproductor de "+c.n;f.style.height=c.h+"px";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.referrerPolicy="strict-origin-when-cross-origin";f.allowFullscreen=true;d.append(f)}
- document.body.append(d)}
+ var c=S[mode],d=document.createElement("div"),src=limpia(mode,g(c.url));d.id="ytbar";
+ var t=document.createElement("span");t.className="tt";t.id="yttt";
+ if(!navigator.onLine||!src){t.textContent=navigator.onLine?"Pega tu enlace de "+c.n+" en Mi perfil":"Sin internet";d.append(t);document.body.append(d);return}
+ function marco(u){var f=document.createElement("iframe");f.title="Reproductor de "+c.n;f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.referrerPolicy="strict-origin-when-cross-origin";f.allowFullscreen=true;f.src=u;return f}
+ /* Spotify: su versión compacta, del alto de una barra */
+ if(mode==="sp"){d.className="sp";d.append(marco(src));document.body.append(d);return}
+ var id=src.match(/embed\/([\w-]{11})/);
+ if(id&&id[1]!=="videoseries"){var bg=document.createElement("div");bg.className="bg";bg.style.backgroundImage="url(https://i.ytimg.com/vi/"+id[1]+"/hqdefault.jpg)";d.append(bg)}
+ function cargar(){if(F)return;
+  F=marco(src+"&enablejsapi=1&autoplay=1");F.onload=function(){F&&F.contentWindow.postMessage(JSON.stringify({event:"listening"}),"https://www.youtube.com")};
+  d.append(F);d.classList.add("v");b.add("ytv");x.style.display=z.style.display=""}
+ var pp=boton(PL,function(){if(!F)cargar();else cmd(sonando?"pauseVideo":"playVideo")});pp.id="ytpp";
+ var z=boton("⤢",function(){d.classList.toggle("big")}),x=boton("✕",function(){min=true;pintar()});
+ pp.title="Reproducir o pausar";z.title="Agrandar o achicar video";x.title="Cerrar video";z.style.display=x.style.display="none";
+ t.textContent=titulo||"YouTube";
+ d.append(boton("⏮",function(){cmd("previousVideo")}),pp,boton("⏭",function(){cmd("nextVideo")}),t,z,x);
+ document.body.append(d);
+ if(!min)cargar()}
 try{AUD.addEventListener("play",function(){if(mode)AUD.pause()})}catch(e){}
 window.addEventListener("online",pintar);window.addEventListener("offline",pintar);
 var op=window.openProf;
@@ -2731,7 +2754,7 @@ window.openProf=function(){var res=op.apply(this,arguments);try{
  bs[""]=boton("Offline (tus canciones)",function(){usar("")});
  ["yt","sp"].forEach(function(k){bs[k]=boton(S[k].n+" (con internet)",function(){guia(k,function(){usar(k);c.scrollIntoView({block:"center"})})})});
  inp.className="ta";inp.style.minHeight="48px";
- ok=boton("Guardar y ver",function(){if(!limpia(mode,inp.value)){m.textContent="Ese enlace no sirve. Cópialo desde Compartir en "+S[mode].n+".";return}s(S[mode].url,inp.value.trim());min=false;m.textContent="Listo. Toca ▶ abajo.";pintar()},"btn");
+ ok=boton("Guardar y ver",function(){if(!limpia(mode,inp.value)){m.textContent="Ese enlace no sirve. Cópialo desde Compartir en "+S[mode].n+".";return}s(S[mode].url,inp.value.trim());min=false;titulo="";m.textContent="Listo. Toca ▶ abajo.";pintar()},"btn");
  m.style.display="block";c.append(h,bs[""],bs.yt,bs.sp,inp,ok,m);marca();a.parentNode.insertBefore(c,a)}catch(e){console.log(e)}return res};
 pintar();
 }catch(e){console.log(e)}})();
@@ -2747,6 +2770,17 @@ img,video,svg,iframe{max-width:100%}
 @media (min-width:720px){main,.pp-in{max-width:760px}.card{padding:22px}}
 @media (min-width:1100px){main,.pp-in{max-width:900px}body{font-size:calc(17px*var(--ts,1))}#home .subs{grid-template-columns:repeat(3,1fr);gap:14px}}
 /* celular acostado: menos alto disponible */
-@media (orientation:landscape) and (max-height:500px){body{padding-top:48px}#c .cvw{height:70vh}#ytbar{left:auto;width:min(340px,50vw);padding-left:6px;padding-right:6px}body.yt{padding-bottom:12px!important;padding-right:min(340px,50vw)!important}}
+@media (orientation:landscape) and (max-height:500px){body{padding-top:48px}#c .cvw{height:70vh}}
+</style>
+<style id="esquina">
+/* reproductores en línea: chicos y en la esquina */
+#ytbar{left:auto;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));width:216px;min-height:0;padding:8px;border-radius:16px;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,.4)}
+#ytbar .bg{border-radius:16px}
+#ytbar.v iframe,#ytbar.v.big iframe{right:8px;bottom:calc(100% + 4px);width:200px;height:200px}
+#ytbar.v .tt,#ytbar button[title="Agrandar o achicar video"]{display:none}
+#ytbar.sp{width:266px}
+#ytbar.sp iframe{flex:none;width:250px;height:80px}
+body.yt{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))!important}
+body.yt.ytv{padding-bottom:calc(280px + env(safe-area-inset-bottom,0px))!important}
 </style>
 </body></html>
