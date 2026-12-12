@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head>
-<meta name="app-version" content="0.3.8"><meta charset="utf-8">
+<meta name="app-version" content="0.5.0"><meta charset="utf-8">
 <script>
 /* ===== ARRANQUE: si es un archivo descargado y ya bajó una versión más nueva, abre esa ===== */
 (function(){try{
@@ -148,8 +148,8 @@ function hnav(id,quieto){var L=["hY","hS","hS1","hM"];if(L.indexOf(id)<0)id="hY"
 <div id="player"><button onclick="loadT(TI-1,!AUD.paused||!AUD.src?true:false)" title="Anterior" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 6h2v12H6zM9.5 12 18 6v12z"/></svg></button><button id="mpl" onclick="togglePlay()" title="Pausar / reproducir" aria-label="Reproducir o pausar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button><button onclick="loadT(TI+1,true)" title="Siguiente" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 6h2v12h-2zM6 18V6l8.5 6z"/></svg></button><div class="mqx pz" id="mq"><div class="mqi" id="mqi"><span id="mt" class="mqu">Noise · EVAN</span></div></div><button id="mlo" onclick="toggleLoop()" title="Repetir en bucle" aria-label="Repetir en bucle" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg></button></div>
 <button id="fsb" title="Pantalla completa" aria-label="Pantalla completa" onclick="toggleFS()">⛶</button><button id="pchip" onclick="openProf()" title="Mi perfil y logros"></button>
 <div id="prof" style="display:none"></div>
-<div id="mode" style="display:none"><button class="btn s" onclick="goHome()" style="margin:0 0 8px">← Materias</button><h1 id="mttl"></h1><div class="subs"><button class="sub" onclick="openQuiz()"><b>🧠 Quiz</b><br>Preguntas para estudiar</button><button class="sub" onclick="openRev()"><b>📖 Repaso de materia</b><br>Contenido y resumen</button></div></div>
-<div id="rev" style="display:none"><button class="btn s" onclick="openSubj(SUBJ)" style="margin:0 0 8px">← Quiz o repaso</button><h1 id="rttl"></h1><select id="rf" onchange="revShow()"></select><div id="rc"></div></div>
+<div id="mode" style="display:none"><button class="btn s" onclick="goHome()" style="margin:0 0 8px">← Materias</button><h1 id="mttl"></h1><div class="subs"><button class="sub" onclick="openQuiz()"><b>🧠 Quiz</b><br>Preguntas para estudiar</button><button class="sub" onclick="openRev()"><b>📖 Repaso de materia</b><br>Contenido y resumen</button></div><a id="pdfA" class="btn s pdfbtn" href="#" download target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin:14px 0 0">📄 Descargar PDF de esta materia</a></div>
+<div id="rev" style="display:none"><button class="btn s" onclick="openSubj(SUBJ)" style="margin:0 0 8px">← Quiz o repaso</button><h1 id="rttl"></h1><button class="btn" id="deepGo" onclick="openDeep()" style="width:100%;margin:0 0 12px;padding:14px">🔬 Repaso más profundo<br><small style="font-weight:400">Toda la materia ordenada · explícamelo más simple · ponte a prueba</small></button><select id="rf" onchange="revShow()"></select><div id="rc"></div></div>
 <div id="app" style="display:none"><button class="btn s" onclick="goHome()" style="margin:0 0 8px">← Materias</button>
 <h1 id="ttl">📚 Teoría Administrativa · PEP 1</h1>
 <div id="room"></div>
@@ -841,7 +841,7 @@ const strip=x=>{const o=x[0],c=o==="("?")":o==="["?"]":null;if(!c||x[x.length-1]
 function fmText(tn){const s=tn.nodeValue;if(!s||s.indexOf("/")<0)return;if(typeof SUBJ!=="undefined"&&SUBJ==="eng")return;const p=tn.parentNode;if(!p||SK[p.nodeName]||(p.closest&&(p.closest(".fr .fr")||p.closest(".mg"))))return;
   const re=new RegExp(RE.source,"g");let m,last=0,ff=null;
   while((m=re.exec(s))){let n=m[1],d=m[2],tail="";const t=d.match(/[.,]+$/);if(t){tail=t[0];d=d.slice(0,-tail.length)}
-    if(!d||!n||(n==="y"&&d==="o")||UN.test(d)||(WORD.test(n)&&WORD.test(d)&&n===n.toLowerCase())||(WORD.test(d)&&d===d.toLowerCase()&&d.length>3))continue;
+    if(!d||!n||(n==="y"&&d==="o")||(UN.test(d)&&!/[()\[\]+−]/.test(n))||(WORD.test(n)&&WORD.test(d)&&n===n.toLowerCase())||(WORD.test(d)&&d===d.toLowerCase()&&d.length>3))continue;
     ff=ff||document.createDocumentFragment();ff.append(s.slice(last,m.index));
     const f=document.createElement("span");f.className="fr";const a=document.createElement("span"),b=document.createElement("span");a.className="n";b.className="d";a.textContent=strip(n);b.textContent=strip(d);f.append(a,b);
     if(a.firstChild)fmText(a.firstChild);if(b.firstChild)fmText(b.firstChild);
@@ -2220,7 +2220,7 @@ window.openProf=function(){var r=op.apply(this,arguments);try{
 (function(){try{
 var LINK="https://francovinetfire-source.github.io/Repaso-para-las-pep-ingenieria-comercial-/";
 var EN_LINK=location.hostname==="francovinetfire-source.github.io";
-var OK=/^(pep1_(prof|prog|aud|theme|ts|resume|saved|hnav|lei|racha|est|hoy|meta|fav|snd)|best_[a-z0-9_]+)$/;
+var OK=/^(pep1_(prof|prog|aud|theme|ts|resume|saved|hnav|ent|ult|lei|racha|est|hoy|meta|fav|snd)|best_[a-z0-9_]+)$/;
 /* recibe el progreso que viene desde un archivo descargado */
 if(/^https?:$/.test(location.protocol)&&location.hash.indexOf("#mig=")===0){try{
  var d=JSON.parse(decodeURIComponent(location.hash.slice(5)));history.replaceState(null,"",location.pathname+location.search);
@@ -2250,16 +2250,16 @@ function viaje(){if(/^https?:$/.test(location.protocol))return "";var d={},hay=f
 /* aviso de versión nueva: modo "link" (recarga desde GitHub), "file" (ya descargada aquí), "local" (ya la tienes, solo falta confirmar), "mover" (no se pudo bajar: pasar al enlace) */
 function lsg(k){try{return localStorage.getItem(k)||""}catch(e){return ""}}
 function lss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-function aviso(n,modo){var o=document.getElementById("upd");if(o)o.remove();var d=document.createElement("div");d.id="upd";d.className="card";d.style.cssText="position:fixed;left:10px;right:10px;top:70px;z-index:70";
+var _oc="";function aviso(n,modo){if(_oc===n)return;var o=document.getElementById("upd");if(o)o.remove();var d=document.createElement("div");d.id="upd";d.className="card";d.style.cssText="position:fixed;left:10px;right:10px;top:70px;z-index:70";
  var txt=modo==="mover"?"Si usas un archivo descargado, primero guarda una copia de tu progreso desde Mi perfil.":"Tu progreso se mantiene.";
- d.innerHTML='<b>🆕 Hay una versión nueva ('+n+')</b><br><small>Tienes la versión '+(lsg("pep1_seen_v")||"anterior")+'. '+txt+'</small><button class="btn">Actualizar</button><button class="btn s">Después</button>';
+ d.innerHTML='<b>🆕 Hay una versión nueva ('+n+')</b><br><small>Tienes la versión '+MIA+'. '+txt+'</small><button class="btn">Actualizar</button><button class="btn s">Después</button>';
  var b=d.querySelectorAll("button");
  b[0].onclick=function(){lss("pep1_seen_v",n);lss("pep1_upd_done",n);
   if(modo==="link")location.href=LINK+"?v="+n;
   else if(modo==="file"){lss("pep1_app_go",n);location.reload()}
   else if(modo==="local")location.reload();
   else location.href=LINK+"?v="+n+viaje()};
- b[1].onclick=function(){d.remove()};document.body.appendChild(d)}
+ b[1].onclick=function(){_oc=n;d.remove()};document.body.appendChild(d)}
 /* ¿ya tiene datos de antes? */
 var tieneDatos=false;try{tieneDatos=!!JSON.parse(localStorage.getItem("pep1_prof")||"{}").set}catch(e){}
 /* recién actualizado: confirma */
@@ -2269,11 +2269,13 @@ if(lsg("pep1_upd_done")===MIA){try{localStorage.removeItem("pep1_upd_done")}catc
 var PEND=EN_LINK?"":lsg("pep1_app_v");
 if(PEND&&vc(PEND,MIA)<0){try{localStorage.removeItem("pep1_app_v");localStorage.removeItem("pep1_app_go")}catch(e){}PEND=""}
 if(PEND&&vc(PEND,MIA)>0&&lsg("pep1_app_go")!==PEND)aviso(PEND,"file");
-else if(vc(lsg("pep1_seen_v"),MIA)<0){if(tieneDatos)aviso(MIA,"local");else lss("pep1_seen_v",MIA)}
+else if(vc(lsg("pep1_seen_v"),MIA)<0){lss("pep1_seen_v",MIA)}
 function revisar(){return remota().then(function(n){if(!(vc(n,MIA)>0)||(!EN_LINK&&n===PEND))return n;
  if(EN_LINK){aviso(n,"link");return n}
  return bajar(n).then(function(){PEND=n;aviso(n,"file");return n},function(){aviso(n,"mover");return n})})}
 revisar().catch(function(){});
+/* en vivo: revisa cada 30 s mientras la app está abierta, y al volver a ella */
+if(EN_LINK){var _t=function(){if(document.visibilityState==="visible")revisar().catch(function(){})};setInterval(_t,30000);document.addEventListener("visibilitychange",_t);window.addEventListener("focus",_t);window.addEventListener("online",_t)}else{document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")revisar().catch(function(){})})}
 var op=window.openProf;window.openProf=function(){var r=op.apply(this,arguments);try{
  var c=document.getElementById("lnkcard"),b=document.createElement("button"),m=document.createElement("small");b.className="btn s";b.textContent="🔄 Buscar actualización";m.style.display="block";m.textContent="Tu versión: "+MIA;
  b.onclick=function(){m.textContent="Buscando…";revisar().then(function(n){if(vc(n,MIA)>0)m.textContent="Hay una versión nueva: "+n;else m.textContent="✅ Tienes la última versión ("+MIA+").";}).catch(function(){m.textContent="No se pudo revisar. Comprueba tu internet."})};
@@ -2424,4 +2426,174 @@ var op=window.openProf;window.openProf=function(){var r=op.apply(this,arguments)
 /* modo sin internet e instalable: registra sw.js (solo en la versión publicada con https) */
 try{if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}catch(e){}
 </script>
+<script>window.LINK="https://francovinetfire-source.github.io/Repaso-para-las-pep-ingenieria-comercial-/";</script>
+<script>(function(){
+var SL={teo:"teoria-administrativa",eng:"ingles-1",alg:"algebra-lineal-1",mic:"microeconomia",mat:"matematicas-adm-economia-2"};
+function base(){return /^https?:/.test(location.protocol)?"":LINK}
+function upd(){try{var sl=SL[SUBJ];["pdfA","pdfB"].forEach(function(id){var a=document.getElementById(id);if(!a)return;if(sl){a.href=base()+"PEPtalk-"+sl+".pdf?v=0.5.0";a.setAttribute("download","PEPtalk-"+sl+".pdf");a.style.display="block"}else a.style.display="none"})}catch(e){}}
+["openSubj","openRev","setSubj"].forEach(function(n){var f=window[n];if(typeof f==="function")window[n]=function(){var r=f.apply(this,arguments);upd();return r}});
+upd();
+})()</script>
+<style>
+#deep{--dg:#3f51d9}
+#deep h1{font-size:21px;margin:4px 0 10px}
+#deep .cover{border-radius:16px;padding:22px 18px;color:#fff;background:linear-gradient(160deg,#3f51d9,#2a35a8);margin:0 0 14px}
+#deep .cover small{opacity:.85;letter-spacing:.5px;font-weight:700}
+#deep .cover h2{color:#fff;margin:10px 0 6px;font-size:26px;line-height:1.2}
+#deep .cover p{margin:0;opacity:.9;font-size:14px}
+#deep .cover .st{margin-top:14px;padding-top:10px;border-top:1px solid rgba(255,255,255,.35);font-size:13px;opacity:.9}
+#deep .h3{font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--ac);margin:18px 2px 8px}
+#deep .idx{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:1px solid var(--bd);background:var(--card);color:inherit;border-radius:12px;padding:11px 12px;margin:0 0 8px;font:inherit}
+#deep .idx i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--ac);color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;font-size:13px}
+#deep .idx b{display:block;font-size:15px}
+#deep .idx small{color:var(--mut);font-size:12px}
+#deep .uh{border-left:5px solid var(--ac);background:var(--card);border-radius:12px;padding:12px 14px;margin:0 0 12px}
+#deep .uh small{color:var(--mut)}
+#deep .uh .n{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--ac)}
+#deep .uh h2{margin:3px 0 3px;font-size:20px}
+#deep .card{padding:12px 14px;margin:0 0 12px;border-radius:12px}
+#deep .card h3{font-size:16px;margin:0 0 6px}
+#deep .sec{margin:8px 0;padding:8px 11px;border-left:3px solid var(--ac);border-radius:0 8px 8px 0;background:var(--bg);font-size:15px;line-height:1.55}
+#deep .cn{font-size:11px;color:var(--mut);margin-bottom:2px}
+#deep .ct{font-weight:700;font-size:16.5px;margin-bottom:4px}
+#deep .lb{display:block;font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--ac);margin-bottom:2px}
+#deep .dact{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#deep .dact button,#deep .mini{border:1px solid var(--bd);background:var(--card);color:inherit;border-radius:999px;padding:8px 12px;font-size:13px;font-weight:600;min-height:36px}
+#deep .dact button:first-child{border-color:var(--ac);color:var(--ac)}
+#deep .dsimple{margin-top:10px;border:1px dashed var(--ac);border-radius:12px;padding:4px 10px 8px;background:var(--bg)}
+#deep .dsimple h4{margin:10px 0 2px;font-size:14px}
+#deep .dsimple p{margin:2px 0}
+#deep details{margin:0 0 12px}#deep details>.card{border:0;box-shadow:none;background:none;padding:0;margin:0}
+#deep summary{cursor:pointer;font-weight:700;padding:10px 12px;border:1px solid var(--bd);border-radius:12px;background:var(--card);list-style:none}
+#deep summary::-webkit-details-marker{display:none}
+#deep details[open]>summary{margin-bottom:8px}
+#deep .dnav{display:flex;gap:8px;margin:14px 0}
+#deep .dnav .btn{flex:1;margin:0}
+#deep .bar2{display:flex;gap:8px;align-items:center;margin:0 0 10px}
+#deep .bar2 .btn{margin:0;flex:none}
+#deep .bar2 span{flex:1;text-align:right;font-size:12px;color:var(--mut)}
+</style>
+<script>(function(){
+var $=function(i){return document.getElementById(i)};
+var SL={teo:"teoria-administrativa",eng:"ingles-1",alg:"algebra-lineal-1",mic:"microeconomia",mat:"matematicas-adm-economia-2"};
+var d=document.createElement("div");d.id="deep";d.style.display="none";
+d.innerHTML='<div class="bar2"><button class="btn s" id="dback" onclick="deepBack()">← Repaso</button><span id="dpos"></span></div><div id="dc"></div>';
+$("rev").parentNode.insertBefore(d,$("rev").nextSibling);
+var cur=null;
+function plain(h){var t=document.createElement("div");t.innerHTML=h;return t}
+function nombre(){return $("ttl").textContent.replace(/^\S+\s/,"").replace(" · PEP 1","")}
+function pdfHref(){var sl=SL[SUBJ];return sl?(/^https?:/.test(location.protocol)?"":LINK)+"PEPtalk-"+sl+".pdf?v=0.5.0":"#"}
+window.deepBack=function(){if(cur)deepHome();else openRev()};
+function show(){try{hide3()}catch(e){}d.style.display="block"}
+window.openDeep=function(k){show();if(k)deepUnit(k);else deepHome()};
+window.deepHome=function(){
+  cur=null;show();var all=subKs(),cs=revCards(),h="";
+  $("dback").textContent="← Repaso";$("dpos").textContent="";
+  h+='<div class="cover"><small>PEPTALK · REPASO PROFUNDO</small><h2>'+esc(nombre())+'</h2><p>Material de estudio completo · PEP 1<br>Ingeniería Comercial · USACH</p><div class="st">'+all.length+' unidades · '+cs.length+' conceptos</div></div>';
+  var rs=plain(resumen()).querySelectorAll(".card");
+  if(rs[1])h+='<div class="h3">Qué entra en la PEP 1</div><div class="card">'+rs[1].innerHTML.replace(/<h2>[^<]*<\/h2>/,"")+'</div>';
+  h+='<div class="h3">Índice de unidades</div>';
+  all.forEach(function(u,i){var n=cs.filter(function(x){return x.g===u}).length;h+='<button class="idx" onclick="deepUnit(\''+u+'\')"><i>'+(i+1)+'</i><span><b>'+esc(L[u])+'</b><small>'+esc(S[u])+' · '+n+' conceptos</small></span></button>'});
+  if(rs[0])h+='<details><summary>📌 Resumen de toda la materia</summary><div class="card">'+rs[0].innerHTML.replace(/<h2>[^<]*<\/h2>/,"")+'</div></details>';
+  h+='<div class="dnav"><button class="btn" onclick="deepUnit(\''+all[0]+'\')">Empezar por la unidad 1 →</button></div>';
+  h+='<a class="btn s" href="'+pdfHref()+'" download="PEPtalk-'+(SL[SUBJ]||"")+'.pdf" target="_blank" rel="noopener" style="display:block;box-sizing:border-box;text-align:center;text-decoration:none">📄 Bajar este repaso en PDF</a>';
+  $("dc").innerHTML=h;if(window.mgInit)mgInit($("dc"));window.scrollTo(0,0)};
+window.deepUnit=function(k){
+  show();cur=k;var all=subKs(),n=all.indexOf(k),cs=revCards(),h="",mine=cs.filter(function(c){return c.g===k});
+  $("dback").textContent="← Índice";$("dpos").textContent="Unidad "+(n+1)+" de "+all.length;
+  h+='<div class="uh"><div class="n">Unidad '+(n+1)+' de '+all.length+'</div><h2>'+esc(L[k])+'</h2><small>📖 '+esc(S[k])+' · '+mine.length+' conceptos</small><div class="dact"><button class="btn" style="margin:0" onclick="deepQuiz(\''+k+'\')">🎯 Ponerme a prueba de esta unidad</button></div></div>';
+  if(SUBJ==="eng")h+=conH(k);
+  if(SUBJ!=="teo")h+='<details open><summary>🧠 Guía del tema</summary>'+guiaH(k).replace(/<h3>[^<]*<\/h3>/,"")+'</details>';
+  var q=0;
+  cs.forEach(function(c,i){if(c.g!==k)return;q++;
+    h+='<div class="card"><div class="cn">Concepto '+q+' de '+mine.length+'</div><div class="ct">'+esc(c.t)+'</div><div class="sec"><span class="lb">Definición y regla</span>'+esc(c.def)+'</div><div class="sec">'+c.body+'</div>'+(window.mgHost?mgHost(c):"")+
+    '<div class="dact"><button onclick="deepSimple(this,'+i+')">💡 Explícamelo más simple</button><button onclick="deepQuiz(\''+k+'\')">🎯 Ponerme a prueba</button></div><div class="dsimple" style="display:none"></div></div>'});
+  h+='<div class="dnav">'+(n>0?'<button class="btn s" onclick="deepUnit(\''+all[n-1]+'\')">← Anterior</button>':'')+(n<all.length-1?'<button class="btn" onclick="deepUnit(\''+all[n+1]+'\')">Siguiente unidad →</button>':'<button class="btn" onclick="deepQuiz(\''+k+'\')">🎯 Ponerme a prueba</button>')+'</div>';
+  $("dc").innerHTML=h;if(window.mgInit)mgInit($("dc"));window.scrollTo(0,0)};
+window.deepSimple=function(btn,i){
+  var box=btn.parentNode.nextSibling;
+  if(box.style.display!=="none"){box.style.display="none";btn.textContent="💡 Explícamelo más simple";return}
+  var c=revCards()[i],k=c.g,o="";
+  if(SUBJ==="teo"){
+    o+='<h4>🧩 La idea en simple</h4><p>'+esc(c.def)+'.</p><h4>👀 Piénsalo así</h4><p>'+c.body+'</p>';
+    var otros=revCards().filter(function(x){return x.g===k&&x!==c}).slice(0,5).map(function(x){return esc(x.t)});
+    if(otros.length)o+='<h4>🔗 Va junto con</h4><p>'+otros.join(" · ")+'<br><small>Cada uno responde a una pregunta distinta dentro de “'+esc(L[k])+'”.</small></p>'}
+  else{
+    plain(guiaH(k)).querySelectorAll(".sec").forEach(function(sx){var t=(sx.querySelector("b")||{}).textContent||"";
+      if(/Por qué/i.test(t))return;
+      var ic=/Qué es/i.test(t)?"🧩 ":/Paso/i.test(t)?"🪜 ":/Error/i.test(t)?"⚠️ ":"💡 ";
+      o+='<h4>'+ic+esc(t)+'</h4>'+sx.innerHTML.replace(/^<b>[^<]*<\/b>(<br>)?/,"")});
+    o+='<h4>👀 Ahora mira el ejemplo con eso en mente</h4><p>'+c.body+'</p>'}
+  box.innerHTML=o;box.style.display="block";btn.textContent="🙈 Ocultar explicación"};
+window.deepQuiz=function(k){d.style.display="none";quizTema(k)};
+["openRev","openSubj","openQuiz","goHome","openProf"].forEach(function(n){var f=window[n];if(typeof f!=="function")return;window[n]=function(){d.style.display="none";cur=null;return f.apply(this,arguments)}});
+})()</script>
+<style>
+#deep .how{margin:0 0 14px;padding:12px 14px}#deep .how ol{margin:6px 0 0;padding-left:20px}#deep .how li{margin:4px 0}
+#deep .prog{height:8px;border-radius:6px;background:var(--bd);overflow:hidden;margin:8px 0 4px}#deep .prog i{display:block;height:100%;background:#2e9e5b}
+#deep .easy{border-left:5px solid var(--ac)}
+#deep .card.ok{border:2px solid #2e9e5b}
+#deep .dact button.si{border-color:#2e9e5b;color:#2e9e5b}
+</style>
+<script>(function(){
+var SIMPLE={"a": "Trata de qué hace un administrador (planear, organizar, dirigir y controlar) y de cómo saber si lo hace bien: lograr la meta y no desperdiciar recursos.", "b": "Trata de las habilidades que necesita un jefe y de cómo cambian según el nivel que ocupa en la empresa.", "c": "Trata de los distintos “papeles” que cumple un jefe en su día: representar, informar y decidir.", "d": "Trata de de dónde viene la administración y qué elementos fueron marcando sus distintas teorías.", "e": "Trata de mirar las cosas como un todo: partes conectadas que trabajan para un mismo fin.", "f": "Trata de las piezas de un sistema (lo que entra, se transforma y sale) aplicadas a una empresa.", "g": "Trata de cómo se comportan los sistemas: qué pasa cuando las partes se juntan o se desordenan.", "h": "Trata de cómo aparecen las ideas de negocio y cómo reconocer una buena oportunidad.", "i": "Trata de cómo se arma y funciona un equipo que emprende junto.", "j": "Trata de cómo una empresa crea valor para sus clientes y gana dinero con eso.", "k": "Trata de los 9 bloques del Canvas, un mapa de una sola hoja para dibujar un negocio."};
+window.PEPSIMPLE=function(k){return (GUIA[k]&&GUIA[k].i)||SIMPLE[k]||""};
+function ld(){try{return JSON.parse(localStorage.getItem("pep1_ent")||"{}")}catch(e){return{}}}
+function sv(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function key(c){return SUBJ+"|"+c.g+"|"+c.t}
+function barra(a,t){return '<div class="prog"><i style="width:'+(t?Math.round(a/t*100):0)+'%"></i></div><small>'+a+' de '+t+' conceptos entendidos</small>'}
+var home=window.deepHome,unit=window.deepUnit;
+window.deepHome=function(){home.apply(this,arguments);
+  var dc=document.getElementById("dc"),E=ld(),cs=revCards(),ks=subKs(),n=cs.filter(function(c){return E[key(c)]}).length;
+  var u="";try{u=JSON.parse(localStorage.getItem("pep1_ult")||"{}")[SUBJ]||""}catch(e){}
+  var h='<div class="card how"><b>¿Cómo usar este repaso?</b><ol><li>Elige una unidad y lee <b>De qué trata</b>.</li><li>Lee cada concepto. Si cuesta, toca <b>Explícamelo más simple</b>.</li><li>Marca <b>Ya lo entendí</b> y al final ponte a prueba.</li></ol>'+barra(n,cs.length)+
+    (ks.indexOf(u)>=0?'<button class="btn" style="width:100%" onclick="deepUnit(\''+u+'\')">▶ Continuar: '+esc(L[u])+'</button>':'')+'</div>';
+  dc.querySelector(".cover").insertAdjacentHTML("afterend",h);
+  dc.querySelectorAll(".idx").forEach(function(b,i){var m=cs.filter(function(c){return c.g===ks[i]}),a=m.filter(function(c){return E[key(c)]}).length;
+    b.querySelector("small").textContent=a===m.length?"✅ Completa":a+" de "+m.length+" entendidos"})};
+window.deepUnit=function(k){unit.apply(this,arguments);
+  var dc=document.getElementById("dc"),cs=revCards(),mine=cs.filter(function(c){return c.g===k});
+  var U={};try{U=JSON.parse(localStorage.getItem("pep1_ult")||"{}")}catch(e){}U[SUBJ]=k;sv("pep1_ult",JSON.stringify(U));
+  var uh=dc.querySelector(".uh"),t=window.PEPSIMPLE(k);
+  uh.insertAdjacentHTML("afterend",(t?'<div class="card easy"><b>👋 De qué trata, en simple</b><p style="margin:6px 0 0">'+t+'</p></div>':'')+'<div id="dprog"></div>');
+  var g=dc.querySelector("details");if(g){g.open=false;g.querySelector("summary").textContent="🪜 Cómo se resuelve, paso a paso (toca para abrir)"}
+  function pinta(){var E=ld();document.getElementById("dprog").innerHTML=barra(mine.filter(function(c){return E[key(c)]}).length,mine.length)}
+  var tarjetas=[].filter.call(dc.querySelectorAll(".card"),function(x){return x.querySelector(".cn")});
+  tarjetas.forEach(function(card,i){var c=mine[i];card.querySelector(".lb").textContent="Qué es";
+    var secs=card.querySelectorAll(".sec");if(secs[1])secs[1].insertAdjacentHTML("afterbegin",'<span class="lb">Míralo en un ejemplo</span>');
+    var b=document.createElement("button");
+    function est(){var on=!!ld()[key(c)];b.textContent=on?"✅ Entendido":"○ Ya lo entendí";b.className=on?"si":"";card.classList.toggle("ok",on)}
+    b.onclick=function(){var E=ld();if(E[key(c)])delete E[key(c)];else E[key(c)]=1;sv("pep1_ent",JSON.stringify(E));est();pinta()};
+    card.querySelector(".dact").appendChild(b);est()});
+  pinta()};
+var simp=window.deepSimple;
+window.deepSimple=function(btn,i){simp.apply(this,arguments);var box=btn.parentNode.nextSibling;
+  if(box.style.display!=="none")box.insertAdjacentHTML("beforeend",'<h4>🗣️ Comprueba que lo entendiste</h4><p>Cierra los ojos y explica “'+esc(revCards()[i].t)+'” con tus palabras, como si se lo contaras a un amigo. Si te trabas, vuelve a leer el ejemplo.</p>')};
+})()</script>
+<script>/* ===== NOVEDADES: pantalla que aparece una vez después de actualizar ===== */
+(function(){try{
+var CL={"0.5.0":{"t":"PEPtalk 0.5.0","n":["🧭 <b>Repaso profundo más fácil</b>: cada unidad parte explicando en palabras simples de qué trata, y cada concepto se lee como <b>Qué es</b> y <b>Ejemplo</b>.","✅ Marca <b>Ya lo entendí</b> y mira tu avance por unidad. Con <b>Continuar</b> vuelves donde quedaste.","📄 <b>PDF renovados</b>: portada, índice, explicación simple por unidad y repaso final para marcar.","🆗 Esta pantalla sale una vez por actualización y se cierra con <b>OK</b>."]},"0.4.0": {"t": "PEPtalk 0.4.0", "n": ["🔬 <b>Repaso más profundo</b>: en Repaso de cada materia hay un botón nuevo con todo el contenido ordenado por unidades (portada, índice, guía y conceptos), como un PDF pero dentro de la app.", "💡 <b>Explícamelo más simple</b> en cada concepto, y 🎯 <b>Ponerme a prueba</b> que te lleva al quiz de esa unidad.", "📈 En Microeconomía, los <b>gráficos interactivos</b> aparecen junto al concepto mientras estudias.", "➗ Las <b>fracciones</b> ahora se ven con el número arriba y el divisor abajo.", "📄 <b>PDF de cada materia</b> para descargar y estudiar donde quieras.", "🔔 <b>Avisos al instante</b>: cuando hay una actualización te aparece sola, sin tener que reabrir la app. Y después de actualizar ves esta pantalla de novedades."]}},OLD=["🧠 <b>Repaso inteligente</b> de lo que más fallas, con racha diaria y meta del día.", "📝 <b>Simulacro de PEP</b> con nota de 1 a 7, estadísticas por unidad y preguntas favoritas.", "📲 App <b>instalable</b> (PEPtalk) que también funciona sin internet.", "🇬🇧 Inglés con traducción y explicación en español, y foto de perfil con recorte circular."];
+var MIA=document.querySelector('meta[name="app-version"]').content;
+function vc(a,b){a=String(a||"0").split(".");b=String(b||"0").split(".");for(var i=0;i<Math.max(a.length,b.length);i++){var x=+a[i]||0,y=+b[i]||0;if(x!==y)return x>y?1:-1}return 0}
+function g(k){try{return localStorage.getItem(k)||""}catch(e){return ""}}
+function st(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+var tiene=false;try{tiene=!!JSON.parse(g("pep1_prof")||"{}").set}catch(e){}
+function lista(desde){return Object.keys(CL).filter(function(v){return vc(v,desde)>0&&vc(v,MIA)<=0}).sort(function(a,b){return vc(b,a)})}
+function abrir(desde,manual){
+  if(document.getElementById("nov"))return;var vs=lista(desde);if(!vs.length&&manual)vs=[MIA];if(!vs.length||!CL[vs[0]])return;
+  var o=document.createElement("div");o.id="nov";o.style.cssText="position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center";
+  var h='<div class="card" style="width:100%;max-width:520px;max-height:88vh;overflow:auto;margin:0;border-radius:18px 18px 0 0;padding:18px 16px 16px"><div style="font-size:13px;font-weight:700;color:var(--ac);letter-spacing:.6px">🆕 NOVEDADES</div>';
+  vs.forEach(function(v,i){var c=CL[v];h+='<h2 style="margin:6px 0 8px">'+(i?c.t:"¡Ya estás en la "+c.t+"!")+'</h2><ul style="margin:0 0 10px;padding-left:20px">'+c.n.map(function(x){return'<li style="margin:7px 0;line-height:1.45">'+x+'</li>'}).join("")+'</ul>'});
+  if(manual)h+='<details style="margin:6px 0 10px"><summary style="cursor:pointer;font-weight:700">Y también ya tenías…</summary><ul style="padding-left:20px">'+OLD.map(function(x){return'<li style="margin:6px 0">'+x+'</li>'}).join("")+'</ul></details>';
+  h+='<button class="btn" id="novok" style="width:100%;margin:6px 0 0">OK</button></div>';
+  o.innerHTML=h;document.body.appendChild(o);
+  var cerrar=function(){st("pep1_nov_v",MIA);o.remove()};
+  document.getElementById("novok").onclick=cerrar}
+window.verNovedades=function(){abrir("0",true)};
+var last=g("pep1_nov_v");
+if(!last){if(tiene){last="0.3.8"}else st("pep1_nov_v",MIA)}
+if(last&&vc(MIA,last)>0)setTimeout(function(){abrir(last,false)},900);
+/* enlace al pie del inicio */
+var hm=document.getElementById("home");if(hm){var a=document.createElement("p");a.style.cssText="text-align:center;margin:6px 0 0";a.innerHTML='<a href="#" style="color:var(--mut);font-size:13px" onclick="verNovedades();return false">🆕 Ver novedades</a>';hm.appendChild(a)}
+}catch(e){}})()</script>
 </body></html>
