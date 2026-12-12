@@ -2607,7 +2607,7 @@ window.deepSimple=function(btn,i){simp.apply(this,arguments);var box=btn.parentN
 })()</script>
 <script>/* ===== NOVEDADES: pantalla que aparece una vez después de actualizar ===== */
 (function(){try{
-var CL={"0.5.1":{"t":"PEPtalk 0.5.1","n":["⚡ <b>Más fluida</b>: mejor respuesta al tocar y al deslizar la pantalla.","📱 <b>Más compatible</b>: corregido un error en iPhone y iPad con iOS antiguo.","🆕 Las novedades muestran <b>solo lo de esta actualización</b>.","🪜 <b>Paso a paso</b> en ejercicios de mate: cuando te equivocas y en Repaso profundo.","👀 Quiz y repaso <b>más fáciles de leer</b>.","🎵 <b>Reproductor de YouTube</b> (con internet): actívalo en Mi perfil.","💻 La app <b>se ajusta a tu pantalla</b>: celular, tablet o PC."]}};
+var CL={"0.5.1":{"t":"PEPtalk 0.5.1","n":["⚡ <b>Más fluida</b>: mejor respuesta al tocar y al deslizar la pantalla.","📱 <b>Más compatible</b>: corregido un error en iPhone y iPad con iOS antiguo.","🆕 Las novedades muestran <b>solo lo de esta actualización</b>.","🪜 <b>Paso a paso</b> en ejercicios de mate: cuando te equivocas y en Repaso profundo.","👀 Quiz y repaso <b>más fáciles de leer</b>.","🎵 <b>Reproductor de YouTube</b> (con internet): actívalo en Mi perfil.","💻 La app <b>se ajusta a tu pantalla</b>: celular, tablet o PC.","🟢 También puedes escuchar con <b>Spotify</b> desde Mi perfil."]}};
 var MIA=document.querySelector('meta[name="app-version"]').content;
 function vc(a,b){function n(v){return String(v||"0").replace(/^0\.6\.([0-2])$/,function(m,x){return"0.5.0."+(+x+1)}).split(".")}a=n(a);b=n(b);for(var i=0;i<Math.max(a.length,b.length);i++){var x=+a[i]||0,y=+b[i]||0;if(x!==y)return x>y?1:-1}return 0}
 function g(k){try{return localStorage.getItem(k)||""}catch(e){return ""}}
@@ -2685,34 +2685,38 @@ body.yt #player{display:none!important}
 body.yt{padding-bottom:calc(270px + env(safe-area-inset-bottom,0px))!important}
 body.yt.ytmin{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))!important}
 </style>
-<script>/* ===== REPRODUCTOR DE YOUTUBE ===== */
+<script>/* ===== REPRODUCTOR DE YOUTUBE Y SPOTIFY ===== */
 (function(){try{
 function g(k){try{return localStorage.getItem(k)||""}catch(e){return""}}
 function s(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-var on=g("pep1_yt_on")==="1",url=g("pep1_yt_url"),min=true;
-function embed(u){u=String(u).trim();if(!/^(https?:\/\/)?((www|m|music)\.)?(youtube\.com|youtu\.be)\//i.test(u))return"";
+function yt(u){if(!/^(https?:\/\/)?((www|m|music)\.)?(youtube\.com|youtu\.be)\//i.test(u))return"";
  var l=u.match(/[?&]list=([\w-]+)/),v=u.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/live\/|\/embed\/)([\w-]{11})/),b="https://www.youtube.com/embed/";
  if(l)return b+(v?v[1]:"videoseries")+"?list="+l[1]+"&playsinline=1";
  return v?b+v[1]+"?playsinline=1":""}
-function boton(t,f){var b=document.createElement("button");b.textContent=t;b.onclick=f;return b}
-function guia(usar){
- var o=document.createElement("div");o.className="pp-ov";o.id="ytguia";
- o.innerHTML='<div class="pp-in"><h2>🎵 Música con YouTube</h2><div class="card"><b>Qué necesitas</b><ul><li>Internet.</li><li>Abrir la app desde su enlace web, no desde un archivo descargado.</li></ul></div><div class="card"><b>Qué tienes que hacer</b><ol style="padding-left:20px;line-height:1.7"><li>Abre YouTube y busca tu video o lista.</li><li>Toca <b>Compartir</b> y luego <b>Copiar enlace</b>.</li><li>Si es una lista tuya, déjala <b>Pública</b> o <b>No listada</b>.</li><li>Vuelve aquí y pega el enlace en <b>Reproductor</b>.</li><li>Toca <b>Guardar y ver</b> y después ▶ en el video.</li></ol></div><div class="card"><b>Ten en cuenta</b><ul><li>El video se ve abajo y puede traer anuncios.</li><li>Si cierras el video, la música se detiene.</li><li>Puede pararse al apagar la pantalla o salir de la app.</li></ul></div></div>';
- var si=boton("Usar YouTube",function(){o.remove();usar()}),no=boton("← Volver",function(){o.remove()});si.className="btn";no.className="btn s";
- o.firstChild.append(si,no);document.body.append(o)}
+function sp(u){var m=u.match(/^(?:https?:\/\/)?open\.spotify\.com\/(?:intl-[\w-]+\/)?(track|album|playlist|artist|episode|show)\/([A-Za-z0-9]+)/i);
+ return m?"https://open.spotify.com/embed/"+m[1].toLowerCase()+"/"+m[2]:""}
+var S={yt:{n:"YouTube",url:"pep1_yt_url",f:yt,h:200,abrir:"Mostrar video",cerrar:"Cerrar video",
+  pasos:["Abre YouTube y busca tu video o lista.","Toca <b>Compartir</b> y <b>Copiar enlace</b>.","Si es una lista tuya, déjala <b>Pública</b> o <b>No listada</b>."],nota:"Puede traer anuncios."},
+ sp:{n:"Spotify",url:"pep1_sp_url",f:sp,h:152,abrir:"Mostrar Spotify",cerrar:"Cerrar Spotify",
+  pasos:["Inicia sesión en <b>open.spotify.com</b> en este mismo navegador.","En Spotify busca tu canción, álbum o lista.","Toca <b>Compartir</b> y <b>Copiar enlace</b>."],nota:"Sin sesión iniciada, o si tu navegador la bloquea, puede sonar solo un fragmento."}};
+var mode=g("pep1_mus")||(g("pep1_yt_on")==="1"?"yt":""),min=true;if(!S[mode])mode="";
+function limpia(k,u){return S[k].f(String(u).trim())}
+function boton(t,f,c){var b=document.createElement("button");b.textContent=t;b.onclick=f;if(c)b.className=c;return b}
+function guia(k,usar){var c=S[k],o=document.createElement("div");o.className="pp-ov";o.id="ytguia";
+ o.innerHTML='<div class="pp-in"><h2>🎵 Música con '+c.n+'</h2><div class="card"><b>Qué necesitas</b><ul><li>Internet.</li><li>Abrir la app desde su enlace web.</li></ul></div><div class="card"><b>Qué tienes que hacer</b><ol style="padding-left:20px;line-height:1.7"><li>'+c.pasos.join("</li><li>")+'</li><li>Vuelve aquí, pega el enlace en <b>Reproductor</b> y toca <b>Guardar y ver</b>.</li><li>Toca ▶ en el reproductor de abajo.</li></ol></div><div class="card"><b>Ten en cuenta</b><ul><li>'+c.nota+'</li><li>Si cierras el reproductor, la música se detiene.</li><li>Puede pararse al apagar la pantalla.</li></ul></div></div>';
+ o.firstChild.append(boton("Usar "+c.n,function(){o.remove();usar()},"btn"),boton("← Volver",function(){o.remove()},"btn s"));document.body.append(o)}
 function pintar(){
  var old=document.getElementById("ytbar");if(old)old.remove();
- document.body.classList.toggle("yt",on);document.body.classList.toggle("ytmin",on&&min);
- if(!on)return;
+ document.body.classList.toggle("yt",!!mode);document.body.classList.toggle("ytmin",!!mode&&min);
+ if(!mode)return;
  try{AUD.pause()}catch(e){}
- var d=document.createElement("div"),r=document.createElement("div"),t=document.createElement("span"),src=embed(url);d.id="ytbar";r.className="r";
- t.textContent=!navigator.onLine?"Sin internet":!src?"Pega tu enlace en Mi perfil":"▶ YouTube";r.append(t);
- if(src&&navigator.onLine)r.append(boton(min?"Mostrar video":"Cerrar video",function(){min=!min;pintar()}));
+ var c=S[mode],d=document.createElement("div"),r=document.createElement("div"),t=document.createElement("span"),src=limpia(mode,g(c.url));d.id="ytbar";r.className="r";
+ t.textContent=!navigator.onLine?"Sin internet":!src?"Pega tu enlace en Mi perfil":"▶ "+c.n;r.append(t);
+ if(src&&navigator.onLine)r.append(boton(min?c.abrir:c.cerrar,function(){min=!min;pintar()}));
  d.append(r);
- /* oculto = sin video cargado: YouTube no permite que suene escondido */
- if(!min&&src&&navigator.onLine){var f=document.createElement("iframe");f.src=src;f.title="Reproductor de YouTube";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.referrerPolicy="strict-origin-when-cross-origin";f.allowFullscreen=true;d.append(f)}
+ if(!min&&src&&navigator.onLine){var f=document.createElement("iframe");f.src=src;f.title="Reproductor de "+c.n;f.style.height=c.h+"px";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.referrerPolicy="strict-origin-when-cross-origin";f.allowFullscreen=true;d.append(f)}
  document.body.append(d)}
-try{AUD.addEventListener("play",function(){if(on)AUD.pause()})}catch(e){}
+try{AUD.addEventListener("play",function(){if(mode)AUD.pause()})}catch(e){}
 window.addEventListener("online",pintar);window.addEventListener("offline",pintar);
 var op=window.openProf;
 window.openProf=function(){var res=op.apply(this,arguments);try{
@@ -2720,15 +2724,15 @@ window.openProf=function(){var res=op.apply(this,arguments);try{
  var a=document.getElementById("lnkcard");if(!a)return res;
  var c=document.createElement("div");c.className="card";c.id="ytcard";
  var h=document.createElement("b");h.textContent="🎵 Reproductor";
- var off=document.createElement("button"),yt=document.createElement("button"),inp=document.createElement("input"),ok=document.createElement("button"),m=document.createElement("small");
- function marca(){off.className="btn"+(on?" s":"");yt.className="btn"+(on?"":" s");inp.style.display=ok.style.display=on?"block":"none"}
- off.textContent="Offline (tus canciones)";yt.textContent="YouTube (con internet)";
- off.onclick=function(){on=false;s("pep1_yt_on","0");m.textContent="";marca();pintar()};
- yt.onclick=function(){guia(function(){on=true;s("pep1_yt_on","1");marca();pintar();c.scrollIntoView({block:"center"})})};
- inp.className="ta";inp.style.minHeight="48px";inp.placeholder="Enlace de tu video o lista de YouTube";inp.value=url;
- ok.className="btn";ok.textContent="Guardar y ver";
- ok.onclick=function(){if(!embed(inp.value)){m.textContent="Ese enlace no sirve. Copia el de un video o una lista de YouTube.";return}url=inp.value.trim();s("pep1_yt_url",url);min=false;m.textContent="Listo. Toca ▶ en el video.";pintar()};
- m.style.display="block";marca();c.append(h,off,yt,inp,ok,m);a.parentNode.insertBefore(c,a)}catch(e){console.log(e)}return res};
+ var inp=document.createElement("input"),m=document.createElement("small"),bs={},ok;
+ function usar(k){mode=k;min=true;s("pep1_mus",k);s("pep1_yt_on","0");m.textContent="";marca();pintar()}
+ function marca(){Object.keys(bs).forEach(function(k){bs[k].className="btn"+(k===mode?"":" s")});inp.style.display=ok.style.display=mode?"block":"none";
+  if(mode){inp.value=g(S[mode].url);inp.placeholder="Pega tu enlace de "+S[mode].n}}
+ bs[""]=boton("Offline (tus canciones)",function(){usar("")});
+ ["yt","sp"].forEach(function(k){bs[k]=boton(S[k].n+" (con internet)",function(){guia(k,function(){usar(k);c.scrollIntoView({block:"center"})})})});
+ inp.className="ta";inp.style.minHeight="48px";
+ ok=boton("Guardar y ver",function(){if(!limpia(mode,inp.value)){m.textContent="Ese enlace no sirve. Cópialo desde Compartir en "+S[mode].n+".";return}s(S[mode].url,inp.value.trim());min=false;m.textContent="Listo. Toca ▶ abajo.";pintar()},"btn");
+ m.style.display="block";c.append(h,bs[""],bs.yt,bs.sp,inp,ok,m);marca();a.parentNode.insertBefore(c,a)}catch(e){console.log(e)}return res};
 pintar();
 }catch(e){console.log(e)}})();
 </script>
