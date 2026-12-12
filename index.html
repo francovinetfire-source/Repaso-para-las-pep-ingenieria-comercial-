@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="es"><head>
-<meta name="app-version" content="0.5.0"><meta charset="utf-8">
+<meta name="app-version" content="0.5.1"><meta charset="utf-8">
 <script>
 /* ===== ARRANQUE: si es un archivo descargado y ya bajó una versión más nueva, abre esa ===== */
 (function(){try{
  if(location.hostname==="francovinetfire-source.github.io")return;
- function vc(a,b){a=String(a||"0").split(".");b=String(b||"0").split(".");for(var i=0;i<Math.max(a.length,b.length);i++){var x=+a[i]||0,y=+b[i]||0;if(x!==y)return x>y?1:-1}return 0}
+ function vc(a,b){function n(v){return String(v||"0").replace(/^0\.6\.([0-2])$/,function(m,x){return"0.5.0."+(+x+1)}).split(".")}a=n(a);b=n(b);for(var i=0;i<Math.max(a.length,b.length);i++){var x=+a[i]||0,y=+b[i]||0;if(x!==y)return x>y?1:-1}return 0}
  var mia=document.querySelector('meta[name="app-version"]').content,g=localStorage.getItem("pep1_app_v")||"0";
  if(!(vc(g,mia)>0)||localStorage.getItem("pep1_app_go")!==g)return;
  /* corta la carga de esta versión vieja sin romper la página (window.stop la dejaba en blanco) */
@@ -73,7 +73,7 @@ body{padding-top:56px}h1{padding-right:50px}
 .cols,.icons{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}.cols button{width:38px;height:38px;border-radius:50%;border:2px solid rgba(255,255,255,.6);padding:0}.icons{max-height:230px;overflow:auto}.icons button{width:44px;height:44px;font-size:24px;padding:0;border-radius:12px;background:var(--card);border:1px solid var(--bd)}
 .tr{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}.tr>div{border:1px solid var(--bd);border-radius:12px;padding:8px;text-align:center;opacity:.5}.tr>div.on{opacity:1;border-color:#f0932b;background:rgba(240,147,43,.12)}.tr span{font-size:28px;display:block}.tr small{display:block}
 .pb{height:10px;border-radius:6px;background:rgba(128,128,128,.3);margin-top:6px;overflow:hidden}.pb i{display:block;height:100%;background:#00b894}
-#onb{position:fixed;inset:0;z-index:100;background:var(--bg);overflow:auto;padding:16px}
+#onb{position:fixed;top:0;right:0;bottom:0;left:0;z-index:100;background:var(--bg);overflow:auto;padding:16px}
 #player{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;align-items:center;gap:4px;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--bd)}
 #player button{width:40px;height:40px;padding:0;font-size:18px;border-radius:50%;border:1px solid var(--bd);background:transparent;flex:none}#player button.on{background:#00b894;color:#fff}
 .mq{flex:1;overflow:hidden;white-space:nowrap;font-size:14px}.mq span{display:inline-block;padding-left:100%;animation:mq 9s linear infinite}.mq.pz span{animation:none;transform:none;padding-left:6px}
@@ -113,9 +113,9 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 /* ===== REPRODUCTOR CON PORTADA ===== */
 body{padding-bottom:calc(62px + env(safe-area-inset-bottom,0px))}
 #player{min-height:0;gap:6px;padding:7px max(10px,calc(50% - 368px)) calc(7px + env(safe-area-inset-bottom,0px));border-top:0;background:#0b0e1a;color:#fff;overflow:hidden;isolation:isolate}
-#player::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--art,none) center 50%/cover no-repeat}
-#player::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,0,0,.68),rgba(0,0,0,.4) 50%,rgba(0,0,0,.68))}
-#player button{color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);display:grid;place-items:center;padding:0;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#player::before{content:"";position:absolute;top:0;right:0;bottom:0;left:0;z-index:-2;background:var(--art,none) center 50%/cover no-repeat}
+#player::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;z-index:-1;background:linear-gradient(90deg,rgba(0,0,0,.68),rgba(0,0,0,.4) 50%,rgba(0,0,0,.68))}
+#player button{color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);display:grid;place-items:center;padding:0}
 #player button{width:36px;height:36px}
 #player button svg{width:18px;height:18px;display:block;pointer-events:none}
 #player button:active{background:rgba(255,255,255,.3)}
@@ -124,6 +124,17 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom,0px))}
 .mqi{display:inline-flex;height:36px;align-items:center;will-change:transform;animation:mqs 10s linear infinite}
 .mqu{flex:none;padding-right:56px;font-weight:600;font-size:14px;line-height:36px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.85)}
 @keyframes mqs{to{transform:translateX(calc(-1*var(--u,100px)))}}
+</style>
+<style>a.btn.pdfbtn{box-sizing:border-box;width:100%;align-items:center;justify-content:center;line-height:1.3}</style>
+<style>
+button,a.btn,select,summary,label{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+/* las tarjetas fuera de la pantalla no se dibujan hasta que te acercas */
+@supports (content-visibility:auto){#rc>.card,#dc>.card{content-visibility:auto;contain-intrinsic-size:auto 260px}}
+#player{contain:layout paint;-webkit-transform:translateZ(0);transform:translateZ(0)}
+.mq span{will-change:transform}
+#onb,#nov>.card,#temas>.card,.cvw{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.o,.btn,.sub{transition:transform .08s ease-out}
+.o:active:not(:disabled),.btn:active,.sub:active:not(.off){transform:scale(.98)}
 </style>
 </head><body><main>
 <div id="home">
@@ -148,7 +159,7 @@ function hnav(id,quieto){var L=["hY","hS","hS1","hM"];if(L.indexOf(id)<0)id="hY"
 <div id="player"><button onclick="loadT(TI-1,!AUD.paused||!AUD.src?true:false)" title="Anterior" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 6h2v12H6zM9.5 12 18 6v12z"/></svg></button><button id="mpl" onclick="togglePlay()" title="Pausar / reproducir" aria-label="Reproducir o pausar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button><button onclick="loadT(TI+1,true)" title="Siguiente" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 6h2v12h-2zM6 18V6l8.5 6z"/></svg></button><div class="mqx pz" id="mq"><div class="mqi" id="mqi"><span id="mt" class="mqu">Noise · EVAN</span></div></div><button id="mlo" onclick="toggleLoop()" title="Repetir en bucle" aria-label="Repetir en bucle" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg></button></div>
 <button id="fsb" title="Pantalla completa" aria-label="Pantalla completa" onclick="toggleFS()">⛶</button><button id="pchip" onclick="openProf()" title="Mi perfil y logros"></button>
 <div id="prof" style="display:none"></div>
-<div id="mode" style="display:none"><button class="btn s" onclick="goHome()" style="margin:0 0 8px">← Materias</button><h1 id="mttl"></h1><div class="subs"><button class="sub" onclick="openQuiz()"><b>🧠 Quiz</b><br>Preguntas para estudiar</button><button class="sub" onclick="openRev()"><b>📖 Repaso de materia</b><br>Contenido y resumen</button></div><a id="pdfA" class="btn s pdfbtn" href="#" download target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin:14px 0 0">📄 Descargar PDF de esta materia</a></div>
+<div id="mode" style="display:none"><button class="btn s" onclick="goHome()" style="margin:0 0 8px">← Materias</button><h1 id="mttl"></h1><div class="subs"><button class="sub" onclick="openQuiz()"><b>🧠 Quiz</b><br>Preguntas para estudiar</button><button class="sub" onclick="openRev()"><b>📖 Repaso de materia</b><br>Contenido y resumen</button></div><a id="pdfA" class="btn s pdfbtn" href="#" download target="_blank" rel="noopener" style="display:flex;text-align:center;text-decoration:none;margin:14px 0 0">📄 Descargar PDF de esta materia</a></div>
 <div id="rev" style="display:none"><button class="btn s" onclick="openSubj(SUBJ)" style="margin:0 0 8px">← Quiz o repaso</button><h1 id="rttl"></h1><button class="btn" id="deepGo" onclick="openDeep()" style="width:100%;margin:0 0 12px;padding:14px">🔬 Repaso más profundo<br><small style="font-weight:400">Toda la materia ordenada · explícamelo más simple · ponte a prueba</small></button><select id="rf" onchange="revShow()"></select><div id="rc"></div></div>
 <div id="app" style="display:none"><button class="btn s" onclick="goHome()" style="margin:0 0 8px">← Materias</button>
 <h1 id="ttl">📚 Teoría Administrativa · PEP 1</h1>
@@ -325,7 +336,7 @@ n|Unidad de mando vs. unidad de dirección|Unidad de mando: de quién recibe ór
 o|Foco de Taylor (administración científica)|Mira las tareas y cómo hacer mejor el trabajo (¿cómo hacer esta tarea mejor?); nivel operativo y de supervisión; palabras clave: tiempos, movimientos, método, capacitación, estándares|Medir el tiempo de envasado de una línea
 o|Foco de Fayol (teoría clásica)|Mira la estructura y la empresa completa (¿cómo ordenar y coordinar toda la empresa?); nivel de dirección y administración general; palabras clave: unidad de mando, dirección, jerarquía, orden, coordinación|Aclarar quién dirige y cómo se coordinan los departamentos`;
 const D=raw.trim().split("\n").map(l=>{const[g,n,d,c]=l.split("|");return{g,n,d,c}});
-var RNG=Math.random,SEED=null,REPORT=true;function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+var RNG=Math.random,SEED=null,REPORT=true,TEMAS=null;function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=RNG()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const qn=n=>n.replace(/^(Principio|Herramienta) \d · /,"$1 de Taylor: "),qd=d=>d.replace(/^(Primer|Segundo|Tercer|Cuarto) principio de Taylor: /,"Principio de Taylor: ");
 function build(it){
@@ -834,15 +845,15 @@ P="(?:"+[
  String.raw`[A-Za-z0-9ΔρπΣμ′]+\^`+PAR,
  String.raw`[−-]?[A-Za-z0-9ΔρπΣμ′²³⁴ⁿ⁻¹ˣᵗ∞.,_^√·]+`
 ].join("|")+")";
-const RE=new RegExp(String.raw`(?<![\w²³)\]ˣ^])(`+P+")/("+P+String.raw`)(?![\w²³])`,"g");
+const RE=new RegExp(String.raw`(^|[^\w²³)\]ˣ^])(`+P+")/("+P+String.raw`)(?![\w²³])`,"g");
 const UN=/^(h|s|mes|meses|semana|semanas|año|años|dia|día|hora|horas|unidad|unidades|persona|personas)$/i,WORD=/^[A-Za-zñáéíóú]{3,}$/;
 const SK={SCRIPT:1,STYLE:1,TEXTAREA:1,OPTION:1,INPUT:1,TITLE:1};
 const strip=x=>{const o=x[0],c=o==="("?")":o==="["?"]":null;if(!c||x[x.length-1]!==c)return x;let d=0;for(let i=0;i<x.length;i++){if(x[i]===o)d++;else if(x[i]===c){d--;if(d===0&&i<x.length-1)return x}}return x.slice(1,-1)};
 function fmText(tn){const s=tn.nodeValue;if(!s||s.indexOf("/")<0)return;if(typeof SUBJ!=="undefined"&&SUBJ==="eng")return;const p=tn.parentNode;if(!p||SK[p.nodeName]||(p.closest&&(p.closest(".fr .fr")||p.closest(".mg"))))return;
   const re=new RegExp(RE.source,"g");let m,last=0,ff=null;
-  while((m=re.exec(s))){let n=m[1],d=m[2],tail="";const t=d.match(/[.,]+$/);if(t){tail=t[0];d=d.slice(0,-tail.length)}
-    if(!d||!n||(n==="y"&&d==="o")||(UN.test(d)&&!/[()\[\]+−]/.test(n))||(WORD.test(n)&&WORD.test(d)&&n===n.toLowerCase())||(WORD.test(d)&&d===d.toLowerCase()&&d.length>3))continue;
-    ff=ff||document.createDocumentFragment();ff.append(s.slice(last,m.index));
+  while((m=re.exec(s))){let n=m[2],d=m[3],tail="";const t=d.match(/[.,]+$/);if(t){tail=t[0];d=d.slice(0,-tail.length)}
+    if(!d||!n||(n==="y"&&d==="o")||(UN.test(d)&&!/[()\[\]+−]/.test(n))||(WORD.test(n)&&WORD.test(d)&&n===n.toLowerCase())||(WORD.test(d)&&d===d.toLowerCase()&&d.length>3)||(/^[A-ZÑÁÉÍÓÚ][a-zñáéíóú]{2,}$/.test(n)&&/^[A-ZÑÁÉÍÓÚ][a-zñáéíóú]{2,}$/.test(d)))continue;
+    ff=ff||document.createDocumentFragment();ff.append(s.slice(last,m.index+m[1].length));
     const f=document.createElement("span");f.className="fr";const a=document.createElement("span"),b=document.createElement("span");a.className="n";b.className="d";a.textContent=strip(n);b.textContent=strip(d);f.append(a,b);
     if(a.firstChild)fmText(a.firstChild);if(b.firstChild)fmText(b.firstChild);
     ff.append(f);
@@ -879,7 +890,7 @@ function ajustaFoto(img,listo,cancelar){
   const W=src.width,H=src.height,L=Math.max(180,Math.min(340,window.innerWidth-32,window.innerHeight-250)),dpr=Math.min(window.devicePixelRatio||1,3),base=L/Math.min(W,H),ZM=6;
   let z=1,ox=(L-W*base)/2,oy=(L-H*base)/2;
   const o=document.createElement("div");o.id="crop";o.setAttribute("role","dialog");o.setAttribute("aria-label","Ajustar foto de perfil");
-  o.style.cssText="position:fixed;inset:0;z-index:100;background:#0b0e1a;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;box-sizing:border-box;touch-action:none;overflow:hidden";
+  o.style.cssText="position:fixed;top:0;right:0;bottom:0;left:0;z-index:100;background:#0b0e1a;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;box-sizing:border-box;touch-action:none;overflow:hidden";
   const t=mk("b","Ajusta tu foto"),h=mk("small","Muévela con un dedo y agrándala con dos"),cv=document.createElement("canvas"),r=document.createElement("input"),ok=mk("button","✔ Usar esta foto","btn"),no=mk("button","Cancelar","btn s");
   cv.width=cv.height=Math.round(L*dpr);cv.style.cssText="width:"+L+"px;height:"+L+"px;touch-action:none;cursor:grab;flex:none";
   r.type="range";r.min="1";r.max=String(ZM);r.step="0.01";r.value="1";r.setAttribute("aria-label","Tamaño de la foto");r.style.cssText="width:"+L+"px;-webkit-appearance:auto;appearance:auto;accent-color:#7c8cff;color-scheme:dark;background:transparent;border:0;padding:8px 0;margin:0";
@@ -921,7 +932,7 @@ function saveRun(){const k=f.value,p=Math.round(sc/Q.length*100),t=Math.round((D
   const r={p,ok:sc,bad:Q.length-sc,n:Q.length,t,d:Date.now()};e.runs++;e.last=r;if(!e.best||p>e.best.p||(p===e.best.p&&t<e.best.t))e.best=r;if(p===100&&t<=3600)e.plat=true;saveProg();
   const now=TIERS.filter(x=>x.ok(e));let h=`<p style="text-align:center">⏱ ${fmtT(t)} · ✅ ${sc} · ❌ ${Q.length-sc}</p>`;
   if(k==="*"&&now.length>before)h+=`<p style="text-align:center">🔓 ¡Trofeo desbloqueado: ${now[now.length-1].i} ${now[now.length-1].n}!</p>`;return h}
-function bestT(){const x=bestT0();return REPORT&&Q.length?x+saveRun():x}
+function bestT(){if(TEMAS)return"";const x=bestT0();return REPORT&&Q.length?x+saveRun():x}
 function logrosNav(n){const el=$("plg");if(!el)return;
   const back=(to,t)=>`<button class="btn s" onclick="logrosNav('${to}')" style="margin:0 0 8px">← ${t}</button>`;
   const bt=(to,a,b)=>`<button class="sub" ${to?`onclick="logrosNav('${to}')"`:'disabled style="opacity:.55"'}><b>${a}</b><br>${b}</button>`;
@@ -977,7 +988,7 @@ setSubj("teo");
 f.onchange=()=>start();
 function start(list){
   const k=f.value;
-  const items=list||bank(SUBJ).filter(x=>k==="*"||x.g===k);
+  const items=list||bank(SUBJ).filter(x=>TEMAS?TEMAS.indexOf(x.g)>=0:k==="*"||x.g===k);
   if(!list&&SEED!=null)RNG=mulberry32(SEED);Q=sh(list?list:items.flatMap(SUBJ!=="teo"?(b=>[b.mk()]):build));RNG=Math.random;
   REPORT=!list;T0=Date.now();i=0;sc=0;bad=[];show();
 }
@@ -1052,7 +1063,7 @@ function pzEval(){
 function bcast(){
   recompute();
   LIST=Object.entries(PLAYERS).map(([id,p])=>({id,name:p.name,av:p.av,score:p.score,answered:p.answered}));
-  pubAll({t:"list",l:LIST,cfg:{s:SEED,f:f.value,m:SUBJ}});
+  pubAll({t:"list",l:LIST,cfg:{s:SEED,f:f.value,m:SUBJ,t:TEMAS}});
   PZ=pzEval();pubAll(PZ);if(window.pzApply)window.pzApply();
   renderRoom();
 }
@@ -1233,6 +1244,26 @@ function stopSearch(){clearTimeout(NT.ft);clearInterval(NT.jt);if(NT.mq){NT.mq.c
 function netFail(msg){stopSearch();BUSY="";RERR=msg;renderRoom()}
 
 /* ---- ANFITRIÓN ---- */
+function pintaTemas(){if(TEMAS&&f.options[0])f.options[0].textContent="Temas elegidos ("+TEMAS.length+")"}
+function elegirTemas(){
+  if(!nameOk()||!netOk()){renderRoom();return}
+  const ks=SUBJ==="eng"?EK:SUBJ==="alg"?AK:SUBJ==="mic"?MK:SUBJ==="mat"?CK:TK,sel=new Set();
+  const o=mk("div");o.id="temas";o.style.cssText="position:fixed;top:0;right:0;bottom:0;left:0;z-index:150;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center";
+  const c=mk("div",null,"card");c.style.cssText="width:100%;max-width:520px;max-height:90vh;display:flex;flex-direction:column;margin:0;border-radius:18px 18px 0 0;padding:16px 14px calc(14px + env(safe-area-inset-bottom,0px))";
+  const h=mk("b","📚 Elige los temas de la sala"),all=mk("button","Marcar todos","btn s"),ls=mk("div"),ok=mk("button","","btn"),no=mk("button","Cancelar","btn s");
+  ls.style.cssText="overflow:auto;flex:1;min-height:0;margin:8px 0";
+  const filas=ks.map(k=>{const b=mk("button");b.type="button";b.dataset.k=k;
+    b.onclick=()=>{sel.has(k)?sel.delete(k):sel.add(k);pinta()};ls.append(b);return b});
+  function pinta(){filas.forEach(b=>{const k=b.dataset.k,on=sel.has(k);b.textContent=(on?"✅ ":"⬜ ")+L[k]+" ("+cnt(SUBJ,k)+")";b.setAttribute("aria-pressed",on);
+      b.style.cssText="display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--card);border:2px solid "+(on?"var(--ac)":"var(--bd)")+";border-radius:12px;padding:11px 12px;margin:0 0 7px"});
+    const q=ks.reduce((a,k)=>a+(sel.has(k)?cnt(SUBJ,k):0),0);
+    ok.disabled=!sel.size;ok.textContent=sel.size?"Crear sala · "+sel.size+(sel.size===1?" tema · ":" temas · ")+q+" preguntas":"Marca al menos un tema";
+    all.textContent=sel.size===ks.length?"Quitar todos":"Marcar todos"}
+  all.onclick=()=>{if(sel.size===ks.length)sel.clear();else ks.forEach(k=>sel.add(k));pinta()};
+  no.onclick=()=>o.remove();
+  ok.onclick=()=>{o.remove();TEMAS=sel.size===ks.length?null:ks.filter(k=>sel.has(k));f.value="*";createRoom()};
+  c.append(h,all,ls,ok,no);o.append(c);document.body.append(o);pinta();
+}
 function createRoom(){AV=miAv();
   const nm=nameOk();if(!nm){renderRoom();return}
   if(!netOk()){renderRoom();return}
@@ -1246,7 +1277,7 @@ function createRoom(){AV=miAv();
     if(NT.lv||NT.mq!==mq){mq.close();return}
     if(err){netFail("No se pudo conectar a ningún servidor de salas. Revisa tu internet o prueba con datos móviles.");return}
     BUSY="";HUB=true;ME=true;NT.tk=Date.now();wake();
-    SEED=Math.random()*4294967295>>>0;f.disabled=true;start();
+    SEED=Math.random()*4294967295>>>0;if(TEMAS)f.value="*";pintaTemas();f.disabled=true;start();
     PLAYERS={host:{s:0,name:nm,av:AV,r:{},score:0,answered:0}};
     hostWire(mq);
   });
@@ -1330,7 +1361,7 @@ function clientIn(t,m){
   if(NT.hb)NT.hb=Date.now();
   if(d.t==="who"){sendJoin();return}
   if(d.t==="pos"){POS=+d.s||0}
-  else if(d.t==="list"){LIST=d.l;if(d.cfg&&SEED==null){SEED=d.cfg.s;if(d.cfg.m&&d.cfg.m!==SUBJ)setSubj(d.cfg.m);f.value=d.cfg.f;f.disabled=true;start();i=Math.min(POS,Q.length);show()}}
+  else if(d.t==="list"){LIST=d.l;if(d.cfg&&SEED==null){SEED=d.cfg.s;if(d.cfg.m&&d.cfg.m!==SUBJ)setSubj(d.cfg.m);f.value=d.cfg.f;TEMAS=Array.isArray(d.cfg.t)&&d.cfg.t.length?d.cfg.t:null;pintaTemas();f.disabled=true;start();i=Math.min(POS,Q.length);show()}}
   else if(d.t==="pz"){PZ={st:+d.st||0,pz:d.pz||[],rs:d.rs||[],n:+d.n||0};if(window.pzApply)window.pzApply()}
   else if(d.t==="full"){leaveWith("La sala está llena (12 de 12).");return}
   else if(d.t==="closed"){leaveWith("La sala se cerró.");return}
@@ -1363,7 +1394,7 @@ function resetNet(){
       setTimeout(function(){try{mq.close()}catch(e){}},300);
     }
   }catch(e){}
-  NT.mq=null;NT.got=false;HUB=false;PLAYERS={};LIST=[];ME=false;PZ={st:0,pz:[],rs:[],n:0};SEED=null;POS=0;MYR={};f.disabled=false;LOG=[];CB=null;CIN=null;
+  NT.mq=null;NT.got=false;HUB=false;PLAYERS={};LIST=[];ME=false;PZ={st:0,pz:[],rs:[],n:0};SEED=null;POS=0;MYR={};if(TEMAS){TEMAS=null;setSubj(SUBJ)}f.disabled=false;LOG=[];CB=null;CIN=null;
   const el=$("room");if(el)el.dataset.m="0";
 }
 function leave(){resetNet();RERR="";renderRoom()}
@@ -1374,7 +1405,7 @@ function buildForm(el){
   const pi=mk("div",null,"pbig");pintaAv(pi);c.append(pi,mk("small","Tu ícono es el de tu perfil (se cambia en 👤 Mi perfil). Aquí solo puedes cambiar tu nombre para esta sala:"));
   const n=mk("input");n.id="nm";n.maxLength=16;n.setAttribute("autocomplete","off");n.placeholder="Tu nombre";n.value=v0||PROF.n||"";
   const cd=mk("input");cd.id="cd";cd.maxLength=12;cd.setAttribute("autocapitalize","characters");cd.setAttribute("autocomplete","off");cd.setAttribute("autocorrect","off");cd.setAttribute("spellcheck","false");cd.placeholder="Código de sala (para unirte)";cd.value=v1;
-  const b1=mk("button","Crear sala nueva","btn");b1.onclick=createRoom;
+  const b1=mk("button","Crear sala nueva","btn");b1.onclick=elegirTemas;
   const b2=mk("button","Unirme con código","btn s");b2.onclick=joinRoom;
   c.append(n,b1,cd,b2);
   c.append(mk("small","🌐 Funciona con WiFi y con datos móviles."));
@@ -1388,6 +1419,7 @@ function buildRoom(el){
   const h=mk("b");h.id="rh";c.append(h,mk("br"));
   c.append(mk("small",(HUB?"Pasa este código a tus amigos: "+RCODE+". Si sales tú, la sala se cierra. ":"Código de sala: "+RCODE+". ")+"Todos responden las mismas preguntas. Puntos por pregunta (se asignan cuando todos la respondieron): 20 si todos aciertan, 30 si acierta la mitad o más, 40 si acierta menos de la mitad y 50 si solo uno acierta."));
   const inv=mk("button","📲 Invitar amigos","btn");inv.onclick=()=>invite(inv);c.append(inv);
+  const rt=mk("small");rt.id="rt";rt.style.display="block";c.append(rt);
   const ns=mk("small");ns.id="ns";c.append(ns);
   const lb=mk("div");lb.id="lb";c.append(lb);
   c.append(mk("b","💬 Chat de la sala"));
@@ -1412,6 +1444,7 @@ function fillNs(){
 }
 function fillLb(){
   const lb=$("lb");if(!lb)return;lb.innerHTML="";fillNs();
+  if($("rt"))$("rt").textContent="📚 Temas: "+(TEMAS?TEMAS.map(k=>L[k]).filter(Boolean).join(" · "):f.value==="*"?"todos":L[f.value]||"todos");
   $("rh").textContent="🏆 Sala online ("+LIST.length+" de 12)";
   const mx=Math.max(100,...LIST.map(p=>p.score||0));
   [...LIST].sort((a,b)=>(b.score||0)-(a.score||0)).forEach((p,n)=>{
@@ -1470,7 +1503,7 @@ var OKK=/^(pep1_(prof|prog|aud|theme|ts|resume|saved|lei|racha|est|hoy|meta|fav|
 function $(i){return document.getElementById(i)}
 function mkb(id,txt,cls){var b=document.createElement("button");b.id=id;b.type="button";b.className=cls;b.textContent=txt;return b}
 /* 1) pedir almacenamiento persistente (Chrome no lo borra solo) */
-try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){})}catch(e){}
 /* 2) avisar si este navegador no puede guardar */
 var ok=true;try{localStorage.setItem("pep1_t","1");localStorage.removeItem("pep1_t")}catch(e){ok=false}
 if(!ok){var d=document.createElement("div");d.style.cssText="background:#fde0e0;color:#7a1f1f;border:1px solid #d64545;border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:14px";d.textContent="⚠️ Esta forma de abrir la app no guarda tu nombre ni tu progreso. Ábrela en Chrome desde el archivo descargado.";var m=document.querySelector("main");m.insertBefore(d,m.firstChild)}
@@ -1569,10 +1602,12 @@ function build(){try{
  var old=inner.querySelectorAll(".mqc");for(var i=0;i<old.length;i++)inner.removeChild(old[i]);
  inner.style.animation="none";mt.style.paddingRight="0";
  MU=mt.offsetWidth;MW=host.clientWidth;if(mt.textContent!==MS){MS=mt.textContent;MP=0}ML=0;place();
- if(!MR)MR=requestAnimationFrame(tick)}catch(e){}}
+ run()}catch(e){}}
+function run(){if(!MR&&!AUD.paused){ML=0;MR=requestAnimationFrame(tick)}}
+AUD.addEventListener("play",run);
 function place(){var B=14,span=(MW+MU)||1,q=MP%span,x=q<MU?B-q:MW+B-(q-MU);inner.style.transform="translate3d("+x.toFixed(2)+"px,0,0)"}
 /* solo avanza mientras la canción está sonando; en pausa se queda quieto */
-function tick(ts){MR=requestAnimationFrame(tick);
+function tick(ts){MR=0;if(AUD.paused)return;MR=requestAnimationFrame(tick);
  try{if(!MU||!MW){MU=mt.offsetWidth;MW=host.clientWidth;if(!MU||!MW)return}
  var dt=ML?Math.min(100,ts-ML):0;ML=ts;
  if(!AUD.paused){MP+=dt/1000*45;place()}}catch(e){}}
@@ -1964,7 +1999,7 @@ function g(id){return document.getElementById(id)}
 var app=g("app"),meta=g("n")&&g("n").parentNode;
 if(!app||!meta)return;
 var st=document.createElement("style");
-st.textContent="#pzb{margin-top:8px;min-height:44px;padding:8px 14px}#pzl{display:block;margin-top:4px;color:var(--mut);font-size:13px}#pzo{position:fixed;inset:0;z-index:55;background:var(--bg);color:var(--tx);display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px 24px calc(80px + env(safe-area-inset-bottom,0px))}#pzo .pi{font-size:56px;line-height:1}#pzo h2{margin:0;font-size:24px}#pzo p{margin:0;color:var(--mut);max-width:420px}#pzo .btn{max-width:360px}";
+st.textContent="#pzb{margin-top:8px;min-height:44px;padding:8px 14px}#pzl{display:block;margin-top:4px;color:var(--mut);font-size:13px}#pzo{position:fixed;top:0;right:0;bottom:0;left:0;z-index:55;background:var(--bg);color:var(--tx);display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px 24px calc(80px + env(safe-area-inset-bottom,0px))}#pzo .pi{font-size:56px;line-height:1}#pzo h2{margin:0;font-size:24px}#pzo p{margin:0;color:var(--mut);max-width:420px}#pzo .btn{max-width:360px}";
 document.head.appendChild(st);
 var b=document.createElement("button");b.id="pzb";b.className="btn s";b.type="button";b.style.display="none";
 var lb=document.createElement("small");lb.id="pzl";lb.style.display="none";
@@ -2040,7 +2075,7 @@ function saveSession(){
   var t=Math.max(0,Math.round(((PST||Date.now())-T0)/1000)),m=ldS();
   m[st.subj+"|"+st.flt]={st:st,t:t,n:Q.length,d:Date.now()};svS(m);return true}
 var ps=document.createElement("div");ps.id="pzs";ps.setAttribute("role","dialog");ps.setAttribute("aria-label","Quiz en curso");
-ps.style.cssText="position:fixed;inset:0;z-index:56;background:var(--bg);color:var(--tx);display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px 24px calc(80px + env(safe-area-inset-bottom,0px))";
+ps.style.cssText="position:fixed;top:0;right:0;bottom:0;left:0;z-index:56;background:var(--bg);color:var(--tx);display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px 24px calc(80px + env(safe-area-inset-bottom,0px))";
 ps.innerHTML='<div class="pi" style="font-size:56px;line-height:1">📌</div><h2 style="margin:0;font-size:24px">Quiz en curso</h2><p id="pst" style="margin:0;font-size:22px;font-weight:700"></p><p id="psp" style="margin:0;color:var(--mut)"></p><button id="psr" class="btn" type="button" style="max-width:360px">▶ Retomar</button><button id="psn" class="btn s" type="button" style="max-width:360px">🔄 Empezar de cero</button><button id="psb" class="btn s" type="button" style="max-width:360px">← Volver a las materias</button>';
 document.body.appendChild(ps);
 var CUR=null;
@@ -2228,7 +2263,7 @@ if(/^https?:$/.test(location.protocol)&&location.hash.indexOf("#mig=")===0){try{
  if(!tiene||confirm("¿Reemplazar el progreso de este enlace por el de tu archivo?")){window.__rst=1;for(var k in d)if(OK.test(k)&&typeof d[k]==="string")localStorage.setItem(k,d[k]);location.reload();return}
 }catch(e){alert("No se pudo pasar el progreso. Usa la copia de seguridad.")}}
 var MIA=document.querySelector('meta[name="app-version"]').content;
-function vc(a,b){a=String(a||"0").split(".");b=String(b||"0").split(".");for(var i=0;i<Math.max(a.length,b.length);i++){var x=+a[i]||0,y=+b[i]||0;if(x!==y)return x>y?1:-1}return 0}
+function vc(a,b){function n(v){return String(v||"0").replace(/^0\.6\.([0-2])$/,function(m,x){return"0.5.0."+(+x+1)}).split(".")}a=n(a);b=n(b);for(var i=0;i<Math.max(a.length,b.length);i++){var x=+a[i]||0,y=+b[i]||0;if(x!==y)return x>y?1:-1}return 0}
 /* lee solo el comienzo del archivo publicado, no los 9 MB completos */
 function remota(){return fetch(LINK+"?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;var rd=r.body.getReader(),d=new TextDecoder(),t="";
  return (function leer(){return rd.read().then(function(x){if(!x.done)t+=d.decode(x.value,{stream:true});var m=t.match(/name="app-version" content="([0-9.]+)"/);
@@ -2424,13 +2459,13 @@ var op=window.openProf;window.openProf=function(){var r=op.apply(this,arguments)
 </script>
 <script>
 /* modo sin internet e instalable: registra sw.js (solo en la versión publicada con https) */
-try{if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}catch(e){}
+try{if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))window.addEventListener("load",function(){try{navigator.serviceWorker.register("sw.js").catch(function(){})}catch(e){}})}catch(e){}
 </script>
 <script>window.LINK="https://francovinetfire-source.github.io/Repaso-para-las-pep-ingenieria-comercial-/";</script>
 <script>(function(){
 var SL={teo:"teoria-administrativa",eng:"ingles-1",alg:"algebra-lineal-1",mic:"microeconomia",mat:"matematicas-adm-economia-2"};
 function base(){return /^https?:/.test(location.protocol)?"":LINK}
-function upd(){try{var sl=SL[SUBJ];["pdfA","pdfB"].forEach(function(id){var a=document.getElementById(id);if(!a)return;if(sl){a.href=base()+"PEPtalk-"+sl+".pdf?v=0.5.0";a.setAttribute("download","PEPtalk-"+sl+".pdf");a.style.display="block"}else a.style.display="none"})}catch(e){}}
+function upd(){try{var sl=SL[SUBJ];["pdfA","pdfB"].forEach(function(id){var a=document.getElementById(id);if(!a)return;if(sl){a.href=base()+"PEPtalk-"+sl+".pdf?v=0.5.0";a.setAttribute("download","PEPtalk-"+sl+".pdf");a.style.display="flex"}else a.style.display="none"})}catch(e){}}
 ["openSubj","openRev","setSubj"].forEach(function(n){var f=window[n];if(typeof f==="function")window[n]=function(){var r=f.apply(this,arguments);upd();return r}});
 upd();
 })()</script>
@@ -2496,7 +2531,7 @@ window.deepHome=function(){
   all.forEach(function(u,i){var n=cs.filter(function(x){return x.g===u}).length;h+='<button class="idx" onclick="deepUnit(\''+u+'\')"><i>'+(i+1)+'</i><span><b>'+esc(L[u])+'</b><small>'+esc(S[u])+' · '+n+' conceptos</small></span></button>'});
   if(rs[0])h+='<details><summary>📌 Resumen de toda la materia</summary><div class="card">'+rs[0].innerHTML.replace(/<h2>[^<]*<\/h2>/,"")+'</div></details>';
   h+='<div class="dnav"><button class="btn" onclick="deepUnit(\''+all[0]+'\')">Empezar por la unidad 1 →</button></div>';
-  h+='<a class="btn s" href="'+pdfHref()+'" download="PEPtalk-'+(SL[SUBJ]||"")+'.pdf" target="_blank" rel="noopener" style="display:block;box-sizing:border-box;text-align:center;text-decoration:none">📄 Bajar este repaso en PDF</a>';
+  h+='<a class="btn s" href="'+pdfHref()+'" download="PEPtalk-'+(SL[SUBJ]||"")+'.pdf" target="_blank" rel="noopener" style="display:flex;box-sizing:border-box;align-items:center;justify-content:center;text-align:center;text-decoration:none">📄 Bajar este repaso en PDF</a>';
   $("dc").innerHTML=h;if(window.mgInit)mgInit($("dc"));window.scrollTo(0,0)};
 window.deepUnit=function(k){
   show();cur=k;var all=subKs(),n=all.indexOf(k),cs=revCards(),h="",mine=cs.filter(function(c){return c.g===k});
@@ -2572,19 +2607,18 @@ window.deepSimple=function(btn,i){simp.apply(this,arguments);var box=btn.parentN
 })()</script>
 <script>/* ===== NOVEDADES: pantalla que aparece una vez después de actualizar ===== */
 (function(){try{
-var CL={"0.5.0":{"t":"PEPtalk 0.5.0","n":["🧭 <b>Repaso profundo más fácil</b>: cada unidad parte explicando en palabras simples de qué trata, y cada concepto se lee como <b>Qué es</b> y <b>Ejemplo</b>.","✅ Marca <b>Ya lo entendí</b> y mira tu avance por unidad. Con <b>Continuar</b> vuelves donde quedaste.","📄 <b>PDF renovados</b>: portada, índice, explicación simple por unidad y repaso final para marcar.","🆗 Esta pantalla sale una vez por actualización y se cierra con <b>OK</b>."]},"0.4.0": {"t": "PEPtalk 0.4.0", "n": ["🔬 <b>Repaso más profundo</b>: en Repaso de cada materia hay un botón nuevo con todo el contenido ordenado por unidades (portada, índice, guía y conceptos), como un PDF pero dentro de la app.", "💡 <b>Explícamelo más simple</b> en cada concepto, y 🎯 <b>Ponerme a prueba</b> que te lleva al quiz de esa unidad.", "📈 En Microeconomía, los <b>gráficos interactivos</b> aparecen junto al concepto mientras estudias.", "➗ Las <b>fracciones</b> ahora se ven con el número arriba y el divisor abajo.", "📄 <b>PDF de cada materia</b> para descargar y estudiar donde quieras.", "🔔 <b>Avisos al instante</b>: cuando hay una actualización te aparece sola, sin tener que reabrir la app. Y después de actualizar ves esta pantalla de novedades."]}},OLD=["🧠 <b>Repaso inteligente</b> de lo que más fallas, con racha diaria y meta del día.", "📝 <b>Simulacro de PEP</b> con nota de 1 a 7, estadísticas por unidad y preguntas favoritas.", "📲 App <b>instalable</b> (PEPtalk) que también funciona sin internet.", "🇬🇧 Inglés con traducción y explicación en español, y foto de perfil con recorte circular."];
+var CL={"0.5.1":{"t":"PEPtalk 0.5.1","n":["⚡ <b>Más fluida</b>: mejor respuesta al tocar y al deslizar la pantalla.","📱 <b>Más compatible</b>: corregido un error en iPhone y iPad con iOS antiguo.","🆕 Las novedades muestran <b>solo lo de esta actualización</b>.","🪜 <b>Paso a paso</b> en ejercicios de mate: cuando te equivocas y en Repaso profundo.","👀 Quiz y repaso <b>más fáciles de leer</b>.","🎵 <b>Reproductor de YouTube</b> (con internet): actívalo en Mi perfil.","💻 La app <b>se ajusta a tu pantalla</b>: celular, tablet o PC."]}};
 var MIA=document.querySelector('meta[name="app-version"]').content;
-function vc(a,b){a=String(a||"0").split(".");b=String(b||"0").split(".");for(var i=0;i<Math.max(a.length,b.length);i++){var x=+a[i]||0,y=+b[i]||0;if(x!==y)return x>y?1:-1}return 0}
+function vc(a,b){function n(v){return String(v||"0").replace(/^0\.6\.([0-2])$/,function(m,x){return"0.5.0."+(+x+1)}).split(".")}a=n(a);b=n(b);for(var i=0;i<Math.max(a.length,b.length);i++){var x=+a[i]||0,y=+b[i]||0;if(x!==y)return x>y?1:-1}return 0}
 function g(k){try{return localStorage.getItem(k)||""}catch(e){return ""}}
 function st(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 var tiene=false;try{tiene=!!JSON.parse(g("pep1_prof")||"{}").set}catch(e){}
 function lista(desde){return Object.keys(CL).filter(function(v){return vc(v,desde)>0&&vc(v,MIA)<=0}).sort(function(a,b){return vc(b,a)})}
 function abrir(desde,manual){
-  if(document.getElementById("nov"))return;var vs=lista(desde);if(!vs.length&&manual)vs=[MIA];if(!vs.length||!CL[vs[0]])return;
-  var o=document.createElement("div");o.id="nov";o.style.cssText="position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center";
+  if(document.getElementById("nov"))return;var vs=CL[MIA]&&(manual||lista(desde).length)?[MIA]:[];if(!vs.length)return;
+  var o=document.createElement("div");o.id="nov";o.style.cssText="position:fixed;top:0;right:0;bottom:0;left:0;z-index:200;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center";
   var h='<div class="card" style="width:100%;max-width:520px;max-height:88vh;overflow:auto;margin:0;border-radius:18px 18px 0 0;padding:18px 16px 16px"><div style="font-size:13px;font-weight:700;color:var(--ac);letter-spacing:.6px">🆕 NOVEDADES</div>';
   vs.forEach(function(v,i){var c=CL[v];h+='<h2 style="margin:6px 0 8px">'+(i?c.t:"¡Ya estás en la "+c.t+"!")+'</h2><ul style="margin:0 0 10px;padding-left:20px">'+c.n.map(function(x){return'<li style="margin:7px 0;line-height:1.45">'+x+'</li>'}).join("")+'</ul>'});
-  if(manual)h+='<details style="margin:6px 0 10px"><summary style="cursor:pointer;font-weight:700">Y también ya tenías…</summary><ul style="padding-left:20px">'+OLD.map(function(x){return'<li style="margin:6px 0">'+x+'</li>'}).join("")+'</ul></details>';
   h+='<button class="btn" id="novok" style="width:100%;margin:6px 0 0">OK</button></div>';
   o.innerHTML=h;document.body.appendChild(o);
   var cerrar=function(){st("pep1_nov_v",MIA);o.remove()};
@@ -2596,4 +2630,119 @@ if(last&&vc(MIA,last)>0)setTimeout(function(){abrir(last,false)},900);
 /* enlace al pie del inicio */
 var hm=document.getElementById("home");if(hm){var a=document.createElement("p");a.style.cssText="text-align:center;margin:6px 0 0";a.innerHTML='<a href="#" style="color:var(--mut);font-size:13px" onclick="verNovedades();return false">🆕 Ver novedades</a>';hm.appendChild(a)}
 }catch(e){}})()</script>
+<style>
+/* quiz y repaso más legibles */
+#c .card{padding:18px 16px}#c .q{margin:16px 0}#c .o{line-height:1.45;padding:14px}
+#c .fb,#deep .sec,#deep .dsimple{line-height:1.65}#c .fb.ko{border-left:5px solid var(--kob)}#c .fb.ok{border-left:5px solid var(--okb)}
+#app .bar{height:10px}
+#deep .lb,#deep .h3{text-transform:none;letter-spacing:0;font-size:14px}
+#deep .ct{font-size:18px;line-height:1.35}#deep .dact button{min-height:44px}
+.pp-ov{position:fixed;top:0;right:0;bottom:0;left:0;z-index:140;background:var(--bg);color:var(--tx);overflow:auto;overscroll-behavior:contain;padding:calc(12px + env(safe-area-inset-top,0px)) 14px calc(24px + env(safe-area-inset-bottom,0px))}
+.pp-in{max-width:620px;margin:0 auto}.pp-in input{width:100%;box-sizing:border-box;font:inherit;font-size:18px;padding:12px;border-radius:12px;border:2px solid var(--bd);background:var(--bg);color:var(--tx)}
+</style>
+<script>/* ===== PASO A PASO ===== */
+(function(){try{
+function el(t,txt,c){var e=document.createElement(t);if(txt!=null)e.textContent=txt;if(c)e.className=c;return e}
+function pasos(x){return String(x).replace(/<br\s*\/?>/g,". ").replace(/<\/?(b|i|u|strong|em|sub|sup|small)>/g,"").replace(/\s*→\s*/g,"\n").replace(/([.;])\s+(?=\S)/g,"$1\n").split("\n").filter(function(s){return s.trim()})}
+function num(s){s=s.trim().replace(/−/g,"-").replace(/\$/g,"");if(s.indexOf(",")>=0)s=s.replace(/\./g,"").replace(",",".");else if(/^-?[1-9]\d{0,2}(\.\d{3})+$/.test(s))s=s.replace(/\./g,"");var f=s.split("/");return f.length===2?f[0]/f[1]:s===""?NaN:Number(s)}
+var RE=/(=\s*\$?)([−-]?\d+(?:\.\d{3})*(?:,\d+)?)(\s*[.;]?\s*)$/;
+function abrir(q){
+  var P=pasos(q.ex),k=0,o=el("div",null,"pp-ov"),w=el("div",null,"pp-in"),x=el("button","✕ Cerrar","btn s"),list=el("div"),prog=el("p");
+  x.onclick=function(){o.remove()};
+  w.append(x,el("h2","🪜 Paso a paso"),el("div",q.q,"card"),prog,list);o.append(w);document.body.append(o);
+  function sig(){
+    if(k>=P.length){prog.textContent="Completaste los "+P.length+" pasos";var f=el("div",null,"card");f.append(el("b","✅ Respuesta final"),el("p",String(q.def||q.ans)));var c=el("button","Entendido","btn");c.onclick=x.onclick;f.append(c);list.append(f);f.scrollIntoView({block:"nearest"});return}
+    var t=P[k],m=t.match(RE),card=el("div",null,"card"),txt=el("p",m?t.replace(RE,"$1 ___$3"):t),b=el("button",m?"Comprobar":(k<P.length-1?"Entendí, siguiente paso":"Ver respuesta"),"btn");
+    prog.textContent="Paso "+(k+1)+" de "+P.length;card.append(el("b","Paso "+(k+1)),txt);
+    function listo(){card.textContent="";card.append(el("b","✔ Paso "+(k+1)),el("p",t));k++;sig()}
+    if(m){var inp=el("input"),msg=el("p"),ver=el("button","No sé, muéstrame este paso","btn s");inp.placeholder="¿Qué número va en ___?";inp.autocomplete="off";
+      b.onclick=function(){var a=num(inp.value),r=num(m[2]);if(Math.abs(a-r)<=Math.max(.005,Math.abs(r)*.01))listo();else msg.textContent="Todavía no. Revisa el signo y la operación, y prueba otra vez."};
+      inp.onkeydown=function(e){if(e.key==="Enter")b.click()};ver.onclick=listo;card.append(inp,msg,b,ver)}
+    else{b.onclick=listo;card.append(b)}
+    list.append(card);card.scrollIntoView({block:"nearest"})}
+  sig()}
+/* 1: al equivocarse en un ejercicio */
+var c=document.getElementById("c");
+if(c)new MutationObserver(function(){var f=c.querySelector("#fb .fb.ko"),q=Q[i];if(!f||!q||!q.alg||q.en||!q.ex||!c.querySelector("#nx")||c.querySelector(".pp-b"))return;
+  var b=el("button","🪜 Resolverlo paso a paso","btn pp-b");b.onclick=function(){abrir(q)};f.parentNode.insertBefore(b,f.nextSibling)}).observe(c,{childList:true,subtree:true});
+/* 2: apartado propio en el repaso profundo */
+var du=window.deepUnit;
+window.deepUnit=function(k){du.apply(this,arguments);try{
+  if(SUBJ==="teo"||SUBJ==="eng")return;
+  var qs=bank(SUBJ).filter(function(b){return b.g===k}).map(function(b){return b.mk()}).filter(function(q){return q.ex&&q.q&&!q.en&&/\d\s*(→|=)|=\s*[−-]?\d/.test(q.ex)});
+  if(!qs.length)return;
+  var s=el("details",null),h=el("summary","🪜 Ejercicios paso a paso ("+qs.length+")");s.append(h);
+  qs.forEach(function(q,n){var b=el("button",(n+1)+". "+q.it.n,"o");b.onclick=function(){abrir(q)};s.append(b)});
+  var dc=document.getElementById("dc");dc.insertBefore(s,dc.children[1]||null)}catch(e){console.log(e)}};
+}catch(e){console.log(e)}})();
+</script>
+<style>
+#ytbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#0b0e1a;color:#fff;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));text-align:center}
+#ytbar iframe{display:block;width:100%;max-width:480px;height:200px;margin:0 auto;border:0;border-radius:10px}
+#ytbar .r{display:flex;justify-content:space-between;align-items:center;gap:8px;max-width:480px;margin:0 auto 6px;font-size:13px}
+#ytbar button{min-height:36px;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff}
+body.yt #player{display:none!important}
+body.yt{padding-bottom:calc(270px + env(safe-area-inset-bottom,0px))!important}
+body.yt.ytmin{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))!important}
+</style>
+<script>/* ===== REPRODUCTOR DE YOUTUBE ===== */
+(function(){try{
+function g(k){try{return localStorage.getItem(k)||""}catch(e){return""}}
+function s(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+var on=g("pep1_yt_on")==="1",url=g("pep1_yt_url"),min=true;
+function embed(u){u=String(u).trim();if(!/^(https?:\/\/)?((www|m|music)\.)?(youtube\.com|youtu\.be)\//i.test(u))return"";
+ var l=u.match(/[?&]list=([\w-]+)/),v=u.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/live\/|\/embed\/)([\w-]{11})/),b="https://www.youtube.com/embed/";
+ if(l)return b+(v?v[1]:"videoseries")+"?list="+l[1]+"&playsinline=1";
+ return v?b+v[1]+"?playsinline=1":""}
+function boton(t,f){var b=document.createElement("button");b.textContent=t;b.onclick=f;return b}
+function guia(usar){
+ var o=document.createElement("div");o.className="pp-ov";o.id="ytguia";
+ o.innerHTML='<div class="pp-in"><h2>🎵 Música con YouTube</h2><div class="card"><b>Qué necesitas</b><ul><li>Internet.</li><li>Abrir la app desde su enlace web, no desde un archivo descargado.</li></ul></div><div class="card"><b>Qué tienes que hacer</b><ol style="padding-left:20px;line-height:1.7"><li>Abre YouTube y busca tu video o lista.</li><li>Toca <b>Compartir</b> y luego <b>Copiar enlace</b>.</li><li>Si es una lista tuya, déjala <b>Pública</b> o <b>No listada</b>.</li><li>Vuelve aquí y pega el enlace en <b>Reproductor</b>.</li><li>Toca <b>Guardar y ver</b> y después ▶ en el video.</li></ol></div><div class="card"><b>Ten en cuenta</b><ul><li>El video se ve abajo y puede traer anuncios.</li><li>Si cierras el video, la música se detiene.</li><li>Puede pararse al apagar la pantalla o salir de la app.</li></ul></div></div>';
+ var si=boton("Usar YouTube",function(){o.remove();usar()}),no=boton("← Volver",function(){o.remove()});si.className="btn";no.className="btn s";
+ o.firstChild.append(si,no);document.body.append(o)}
+function pintar(){
+ var old=document.getElementById("ytbar");if(old)old.remove();
+ document.body.classList.toggle("yt",on);document.body.classList.toggle("ytmin",on&&min);
+ if(!on)return;
+ try{AUD.pause()}catch(e){}
+ var d=document.createElement("div"),r=document.createElement("div"),t=document.createElement("span"),src=embed(url);d.id="ytbar";r.className="r";
+ t.textContent=!navigator.onLine?"Sin internet":!src?"Pega tu enlace en Mi perfil":"▶ YouTube";r.append(t);
+ if(src&&navigator.onLine)r.append(boton(min?"Mostrar video":"Cerrar video",function(){min=!min;pintar()}));
+ d.append(r);
+ /* oculto = sin video cargado: YouTube no permite que suene escondido */
+ if(!min&&src&&navigator.onLine){var f=document.createElement("iframe");f.src=src;f.title="Reproductor de YouTube";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.referrerPolicy="strict-origin-when-cross-origin";f.allowFullscreen=true;d.append(f)}
+ document.body.append(d)}
+try{AUD.addEventListener("play",function(){if(on)AUD.pause()})}catch(e){}
+window.addEventListener("online",pintar);window.addEventListener("offline",pintar);
+var op=window.openProf;
+window.openProf=function(){var res=op.apply(this,arguments);try{
+ var old=document.getElementById("ytcard");if(old)old.remove();
+ var a=document.getElementById("lnkcard");if(!a)return res;
+ var c=document.createElement("div");c.className="card";c.id="ytcard";
+ var h=document.createElement("b");h.textContent="🎵 Reproductor";
+ var off=document.createElement("button"),yt=document.createElement("button"),inp=document.createElement("input"),ok=document.createElement("button"),m=document.createElement("small");
+ function marca(){off.className="btn"+(on?" s":"");yt.className="btn"+(on?"":" s");inp.style.display=ok.style.display=on?"block":"none"}
+ off.textContent="Offline (tus canciones)";yt.textContent="YouTube (con internet)";
+ off.onclick=function(){on=false;s("pep1_yt_on","0");m.textContent="";marca();pintar()};
+ yt.onclick=function(){guia(function(){on=true;s("pep1_yt_on","1");marca();pintar();c.scrollIntoView({block:"center"})})};
+ inp.className="ta";inp.style.minHeight="48px";inp.placeholder="Enlace de tu video o lista de YouTube";inp.value=url;
+ ok.className="btn";ok.textContent="Guardar y ver";
+ ok.onclick=function(){if(!embed(inp.value)){m.textContent="Ese enlace no sirve. Copia el de un video o una lista de YouTube.";return}url=inp.value.trim();s("pep1_yt_url",url);min=false;m.textContent="Listo. Toca ▶ en el video.";pintar()};
+ m.style.display="block";marca();c.append(h,off,yt,inp,ok,m);a.parentNode.insertBefore(c,a)}catch(e){console.log(e)}return res};
+pintar();
+}catch(e){console.log(e)}})();
+</script>
+<style id="ajuste">
+/* se adapta a celular, tablet y PC */
+#deep .bar2 .btn{width:auto}
+*,*::before,*::after{box-sizing:border-box}
+img,video,svg,iframe{max-width:100%}
+.card,.q,.o,.fb,#deep .sec{overflow-wrap:anywhere}
+.card table{display:block;max-width:100%;overflow-x:auto}
+@media (max-width:380px){main{padding-left:10px;padding-right:10px}.card{padding:12px}.big{font-size:32px}#qol{gap:5px}}
+@media (min-width:720px){main,.pp-in{max-width:760px}.card{padding:22px}}
+@media (min-width:1100px){main,.pp-in{max-width:900px}body{font-size:calc(17px*var(--ts,1))}#home .subs{grid-template-columns:repeat(3,1fr);gap:14px}}
+/* celular acostado: menos alto disponible */
+@media (orientation:landscape) and (max-height:500px){body{padding-top:48px}#c .cvw{height:70vh}#ytbar{left:auto;width:min(340px,50vw);padding-left:6px;padding-right:6px}body.yt{padding-bottom:12px!important;padding-right:min(340px,50vw)!important}}
+</style>
 </body></html>
