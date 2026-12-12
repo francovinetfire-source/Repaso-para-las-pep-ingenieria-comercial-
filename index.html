@@ -2580,7 +2580,7 @@ function cuerpo(c,item){
   if(sol){
     h+=h4("📝 Ejemplo")+'<p class="pp-txt">'+esc(q.q)+"</p>"+h4("🎯 Qué te piden y con qué datos")+"<p>"+esc(sol.d)+"</p>"+h4("🪜 Solución, paso a paso");
     sol.s.forEach(function(s,n){h+='<div class="pst"><b>'+(n+1)+". "+esc(s[0])+"</b><p>"+esc(s[1])+'</p><p class="pp-mat">'+esc(s.length>3?s[2].replace("___",function(){return PEPfmt(s[3])}):s[2])+"</p></div>"});
-    h+=h4("✅ Respuesta")+"<p><b>"+esc(q.ans)+"</b></p>"}
+    h+=h4("🧾 Todo junto: así iba cada cosa")+'<p class="pp-mat">'+esc(PEPjunto(sol))+"</p>"+h4("✅ Respuesta")+"<p><b>"+esc(q.ans)+"</b></p>"}
   else if(q&&q.w==="m"){
     var ok=q.o.filter(function(o){return o.ok})[0];
     h+=h4("📝 La pregunta")+"<p>"+esc(q.q)+"</p>"+h4("✅ La respuesta correcta")+"<p><b>"+esc(ok.t)+"</b></p>"+h4("🧠 Por qué")+"<p>"+esc(q.exp)+"</p>"+h4("⚠️ No te confundas");
@@ -3177,6 +3177,8 @@ function num(s){s=String(s).replace(/−|–/g,"-").replace(/[\s$]/g,"").replace
   var f=s.split("/");if(f.length>2||f.indexOf("")>=0)return NaN;return f.length===2?Number(f[0])/Number(f[1]):Number(f[0])}
 function cerca(a,r,t){if(t)return Math.abs(a-r)<=t;return Math.abs(a-r)<=Math.max(Math.abs(r)<1?.0006:.006,Math.abs(r)*.001)}
 window.PEPfmt=fmt;
+function lleno(s){return s.length>3?s[2].replace("___",function(){return fmt(s[3])}):s[2]}
+window.PEPjunto=function(sol){return sol.s.map(function(s,n){return (n+1)+") "+s[0]+"\n"+lleno(s)}).join("\n\n")};
 window.pasoAPaso=function(q,item){
   var sol=PEPSOL(q);if(!sol)return;
   var old=document.querySelector(".pp-ov:not(#ytguia)");if(old)old.remove();
@@ -3196,10 +3198,10 @@ window.pasoAPaso=function(q,item){
   function sig(){
     var n=sol.s.length;fill.style.width=k/n*100+"%";
     if(k>=n){cnt.textContent="¡Listo! "+n+" de "+n;
-      var f=el("div",null,"card pp-fin");f.append(el("b","✅ Respuesta final"),el("p",String(q.ans),"pp-mat"));
+      var f=el("div",null,"card pp-fin");f.append(el("b","🧾 Todo junto: así iba cada cosa"),el("p",PEPjunto(sol),"pp-mat"),el("b","✅ Respuesta final"),el("p",String(q.ans),"pp-mat"));
       var rep=el("button","🔁 Hacerlo otra vez","btn s");rep.onclick=function(){cerrar();pasoAPaso(q,item)};f.append(rep);
       if(item&&q.v){var ot=el("button","🎲 Practicar con otros números","btn s");ot.onclick=function(){cerrar();pasoAPaso(item.mk(),item)};f.append(ot)}
-      var c=el("button","Entendido","btn");c.onclick=cerrar;f.append(c);list.append(f);ver(f);return}
+      var c=el("button","Entendido","btn");c.onclick=cerrar;f.append(c);list.append(f);setTimeout(function(){f.scrollIntoView({block:"start",behavior:"smooth"})},60);return}
     cnt.textContent="Paso "+(k+1)+" de "+n;
     var s=sol.s[k],ask=s.length>3,card=el("div",null,"card pp-act"),m=el("p",s[2],"pp-mat");
     card.append(el("b",(k+1)+". "+s[0]),el("p",s[1],"pp-txt"),m);
