@@ -2773,14 +2773,19 @@ img,video,svg,iframe{max-width:100%}
 @media (orientation:landscape) and (max-height:500px){body{padding-top:48px}#c .cvw{height:70vh}}
 </style>
 <style id="esquina">
-/* reproductores en línea: chicos y en la esquina */
-#ytbar{left:auto;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));width:216px;min-height:0;padding:8px;border-radius:16px;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,.4)}
-#ytbar .bg{border-radius:16px}
-#ytbar.v iframe,#ytbar.v.big iframe{right:8px;bottom:calc(100% + 4px);width:200px;height:200px}
-#ytbar.v .tt,#ytbar button[title="Agrandar o achicar video"]{display:none}
-#ytbar.sp{width:266px}
+/* solo el rectángulo, en la esquina de abajo a la izquierda, sin franja negra */
+#ytbar{left:8px;right:auto;bottom:calc(8px + env(safe-area-inset-bottom,0px));width:auto;min-height:0;padding:0;background:none}
+#ytbar .bg,#ytbar button[title="Agrandar o achicar video"],#ytbar button:not([title]){display:none}
+#ytbar .tt{display:none}
+#ytbar>.tt:only-child{display:block;background:#0b0e1a;padding:8px 14px;border-radius:999px}
+#ytbar button{background:#0b0e1a}
+#ytbar.v,#ytbar.v.big{width:356px;max-width:calc(100% - 16px);height:200px}
+#ytbar.v iframe,#ytbar.v.big iframe{position:static;width:100%;height:200px;box-shadow:0 4px 16px rgba(0,0,0,.5)}
+#ytbar.v button[title="Reproducir o pausar"]{display:none}
+#ytbar.v button[title="Cerrar video"]{position:absolute;right:0;bottom:204px}
+#ytbar.sp{width:250px}
 #ytbar.sp iframe{flex:none;width:250px;height:80px}
-body.yt{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))!important}
-body.yt.ytv{padding-bottom:calc(280px + env(safe-area-inset-bottom,0px))!important}
+body.yt{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))!important}
+body.yt.ytv{padding-bottom:calc(260px + env(safe-area-inset-bottom,0px))!important}
 </style>
 </body></html>
