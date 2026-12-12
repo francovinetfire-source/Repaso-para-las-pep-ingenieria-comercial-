@@ -22,8 +22,12 @@
 }catch(e){}})();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>PEP 1 · Estudio</title>
+<title>PEPtalk · Ingeniería Comercial</title>
 <meta name="theme-color" content="#f5f6fa">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="PEPtalk">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="color-scheme" content="light dark">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -123,7 +127,7 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom,0px))}
 </style>
 </head><body><main>
 <div id="home">
-<div id="hY"><h1>📚 ¿Qué quieres estudiar?</h1><div class="subs"><button class="sub" onclick="hnav('hS')"><b>🎓 Año 1 de carrera</b><br>Semestre 1 y 2</button></div></div>
+<div id="hY"><div id="brand" style="margin:2px 0 10px"><div style="font-size:28px;font-weight:800;letter-spacing:-.5px">PEPtalk</div><small style="color:var(--mut)">Ingeniería Comercial · USACH</small></div><h1>📚 ¿Qué quieres estudiar?</h1><div class="subs"><button class="sub" onclick="hnav('hS')"><b>🎓 Año 1 de carrera</b><br>Semestre 1 y 2</button></div></div>
 <div id="hS" style="display:none"><button class="btn s" onclick="hnav('hY')" style="margin:0 0 8px">← Años</button><h1>🎓 Año 1 de carrera</h1><div class="subs"><button class="sub" onclick="hnav('hS1')"><b>Semestre 1</b><br>Próximamente</button><button class="sub" onclick="hnav('hM')"><b>Semestre 2</b><br>5 materias</button></div></div>
 <div id="hS1" style="display:none"><button class="btn s" onclick="hnav('hS')" style="margin:0 0 8px">← Semestres</button><h1>Año 1 · Semestre 1</h1><p style="color:var(--mut)">Todavía no hay materias en este semestre.</p></div>
 <div id="hM" style="display:none"><button class="btn s" onclick="hnav('hS')" style="margin:0 0 8px">← Semestres</button><h1>📚 Año 1 · Semestre 2</h1>
@@ -1462,7 +1466,7 @@ document.addEventListener("click",function(e){try{var o=e.target.closest&&e.targ
 <script>
 /* ===== PROGRESO: se conserva al actualizar la app + copia de seguridad ===== */
 (function(){try{
-var OKK=/^(pep1_(prof|prog|aud|theme|ts|resume|saved)|best_[a-z0-9_]+)$/;
+var OKK=/^(pep1_(prof|prog|aud|theme|ts|resume|saved|lei|racha|est|hoy|meta|fav|snd)|best_[a-z0-9_]+)$/;
 function $(i){return document.getElementById(i)}
 function mkb(id,txt,cls){var b=document.createElement("button");b.id=id;b.type="button";b.className=cls;b.textContent=txt;return b}
 /* 1) pedir almacenamiento persistente (Chrome no lo borra solo) */
@@ -1534,7 +1538,7 @@ function msUpdate(){
  if(!("mediaSession" in navigator)||typeof MediaMetadata==="undefined")return;
  var i=TI,t=TRK[i]||"";
  function set(u){try{if(i!==TI)return;
-  var o={title:t,artist:"PEP 1 · Estudio",album:"PEP 1 · Estudio"};
+  var o={title:t,artist:"PEPtalk",album:"PEPtalk"};
   if(u)o.artwork=[{src:u,sizes:"1024x512",type:"image/jpeg"}];
   navigator.mediaSession.metadata=new MediaMetadata(o)}catch(e){}}
  /* las portadas ya están listas (se generan al abrir): un solo cambio con título + imagen de la canción correcta */
@@ -2216,7 +2220,7 @@ window.openProf=function(){var r=op.apply(this,arguments);try{
 (function(){try{
 var LINK="https://francovinetfire-source.github.io/Repaso-para-las-pep-ingenieria-comercial-/";
 var EN_LINK=location.hostname==="francovinetfire-source.github.io";
-var OK=/^(pep1_(prof|prog|aud|theme|ts|resume|saved|hnav)|best_[a-z0-9_]+)$/;
+var OK=/^(pep1_(prof|prog|aud|theme|ts|resume|saved|hnav|lei|racha|est|hoy|meta|fav|snd)|best_[a-z0-9_]+)$/;
 /* recibe el progreso que viene desde un archivo descargado */
 if(/^https?:$/.test(location.protocol)&&location.hash.indexOf("#mig=")===0){try{
  var d=JSON.parse(decodeURIComponent(location.hash.slice(5)));history.replaceState(null,"",location.pathname+location.search);
@@ -2300,5 +2304,124 @@ history.replaceState(null,"",location.pathname+location.search);
 openSubj();openQuiz();
 setTimeout(function(){var h=document.querySelector("#room .rm.min>b");if(h)h.click();var c=document.getElementById("cd");if(c)c.value=m[1].toUpperCase()},50);
 }catch(e){}})();
+</script>
+<script>
+/* ===== Mejoras de estudio (ideas de apps abiertas de tarjetas y quiz): repaso inteligente, racha y atajos ===== */
+(function(){try{
+var $=function(i){return document.getElementById(i)},DIAS=[0,1,2,4,8,16];
+function ld(k,d){try{return JSON.parse(localStorage.getItem(k)||"null")||d}catch(e){return d}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function hoy(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function ayer(){var d=new Date(Date.now()-864e5);return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function racha(){var r=ld("pep1_racha",{n:0,d:""}),h=hoy();if(r.d===h)return;r.n=r.d===ayer()?r.n+1:1;r.d=h;sv("pep1_racha",r)}
+function rachaAct(){var r=ld("pep1_racha",{n:0,d:""});return r.d===hoy()||r.d===ayer()?r.n:0}
+/* cada concepto sube de caja si lo aciertas y vuelve a la primera si lo fallas; la caja decide cuándo vuelve a salir */
+function anota(q,ok){if(!q||!q.it||!q.it.n)return;try{if(window.__pepHook)window.__pepHook(q,ok)}catch(e){}var L=ld("pep1_lei",{}),k=SUBJ+"|"+q.it.n,c=L[k]||{b:0,t:0};
+  c.b=ok?Math.min(c.b+1,5):0;c.t=Date.now()+DIAS[c.b]*864e5;L[k]=c;sv("pep1_lei",L);racha()}
+function pendientes(){var L=ld("pep1_lei",{}),n=Date.now(),o={};Object.keys(L).forEach(function(k){if(k.indexOf(SUBJ+"|")===0&&L[k].t<=n)o[k.slice(SUBJ.length+1)]=1});return o}
+var ult=null;
+var sw=window.show;window.show=function(){
+  try{if(ult&&ult.Q===Q&&i===ult.i+1&&Q[ult.i])anota(Q[ult.i],sc>ult.sc);else if(ult&&ult.Q===Q&&i>=Q.length&&ult.i<Q.length&&Q[ult.i]&&(sc>ult.sc||bad.length>ult.bd))anota(Q[ult.i],sc>ult.sc)}catch(e){}
+  var r=sw.apply(this,arguments);
+  try{ult={Q:Q,i:i,sc:sc,bd:bad.length};panel()}catch(e){}return r};
+function repasar(){var n=pendientes();$("f").value="*";start();
+  var l=Q.filter(function(q){return q.it&&n[q.it.n]});if(!l.length)return;Q=l;i=0;sc=0;bad=[];REPORT=false;show()}
+function panel(){var a=$("app");if(!a||!$("f"))return;var d=$("mejoras");
+  if(!d){d=document.createElement("div");d.id="mejoras";d.style.cssText="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0";$("f").after(d)}
+  var np=Object.keys(pendientes()).length,r=rachaAct(),enSala=typeof ME!=="undefined"&&!!ME;
+  d.innerHTML="";
+  var c=document.createElement("span");c.textContent="🔥 Racha: "+r+(r===1?" día":" días");c.style.cssText="font-weight:600";d.appendChild(c);
+  if(!enSala){var b=document.createElement("button");b.type="button";b.className="btn s";b.style.cssText="margin:0;flex:1;min-width:200px";
+    b.textContent=np?"🔁 Repaso inteligente ("+np+" por repasar)":"🔁 Repaso inteligente (nada pendiente)";b.disabled=!np;b.onclick=repasar;d.appendChild(b)}}
+var oq=window.openQuiz;window.openQuiz=function(){var r=oq.apply(this,arguments);try{panel()}catch(e){}return r};
+/* atajos: 1-9 o A-D eligen una opción; Enter, espacio o → pasan a la siguiente */
+document.addEventListener("keydown",function(e){
+  if(e.ctrlKey||e.metaKey||e.altKey||document.getElementById("crop"))return;
+  var a=$("app");if(!a||a.style.display==="none")return;
+  var t=e.target&&e.target.tagName;if(t==="INPUT"||t==="TEXTAREA"||t==="SELECT")return;
+  var nx=$("nx");
+  if(nx){if(e.key==="Enter"||e.key===" "||e.key==="ArrowRight"){e.preventDefault();nx.click()}return}
+  var o=document.querySelectorAll("#c .o"),k=/^[1-9]$/.test(e.key)?+e.key-1:"abcd".indexOf(e.key.toLowerCase());
+  if(o.length&&k>=0&&k<o.length){e.preventDefault();o[k].click()}});
+}catch(e){}})();
+</script>
+<script>
+/* ===== Simulacro de PEP, estadísticas, meta diaria, guardadas y comodidades ===== */
+(function(){try{
+var $=function(i){return document.getElementById(i)};
+function ld(k,d){try{var v=JSON.parse(localStorage.getItem(k)||"null");return v==null?d:v}catch(e){return d}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function hoy(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function mk(t,x,c){var e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e}
+var st=mk("style");st.textContent=".exam .o.ok,.exam .o.ko{background:var(--card);border-color:var(--bd)}.exam #fb .fb{display:none}.exam #s{visibility:hidden}.exam .o:disabled{opacity:.65}.exam .o.sel{border-color:#4f6bff;opacity:1;font-weight:600}#mejoras .mini{margin:0;flex:1;min-width:140px}#favb{float:right;margin:0 0 6px 8px;border:0;background:transparent;font-size:26px;line-height:1;cursor:pointer;padding:2px 6px}";document.head.appendChild(st);
+var EX=null;
+/* ---- estadísticas por unidad y meta diaria ---- */
+window.__pepHook=function(q,ok){
+  var g=q.it.g,lab="",o=$("f");if(o)for(var j=0;j<o.options.length;j++)if(o.options[j].value===g)lab=o.options[j].text.replace(/\s*\(\d+\)\s*$/,"");
+  var E=ld("pep1_est",{}),k=SUBJ+"|"+g,c=E[k]||{a:0,t:0};c.t++;if(ok)c.a++;c.n=lab||c.n||g;E[k]=c;sv("pep1_est",E);
+  var h=ld("pep1_hoy",{d:"",n:0});if(h.d!==hoy())h={d:hoy(),n:0};h.n++;sv("pep1_hoy",h)};
+/* ---- sonido y vibración (apagado de fábrica) ---- */
+var AC=null;
+function fx(ok){if(!ld("pep1_snd",0)||EX)return;try{if(navigator.vibrate)navigator.vibrate(ok?20:[40,40,40]);AC=AC||new(window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.value=ok?880:220;g.gain.value=.08;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+.15)}catch(e){}}
+var C=$("c");if(C)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1){var f=n.classList&&n.classList.contains("fb")?n:n.querySelector&&n.querySelector(".fb");if(f&&(f.classList.contains("ok")||f.classList.contains("ko")))fx(f.classList.contains("ok"))}})})}).observe(C,{childList:true,subtree:true});
+/* ---- guardadas ---- */
+function fkey(q){return SUBJ+"|"+q.it.n}
+function favs(){return ld("pep1_fav",{})}
+function estrella(){var c=document.querySelector("#c .card");if(!c||!Q[i]||!Q[i].it||$("favb"))return;var q=Q[i],b=mk("button","","");b.id="favb";b.type="button";
+  var up=function(){var on=!!favs()[fkey(q)];b.textContent=on?"⭐":"☆";b.setAttribute("aria-label",on?"Quitar de guardadas":"Guardar para repasar")};
+  b.onclick=function(){var F=favs(),k=fkey(q);if(F[k])delete F[k];else F[k]=1;sv("pep1_fav",F);up();extra()};up();c.insertBefore(b,c.firstChild)}
+function practica(set){$("f").value="*";start();var l=Q.filter(function(q){return q.it&&set[q.it.n]});if(!l.length)return;Q=l;i=0;sc=0;bad=[];REPORT=false;show()}
+/* ---- simulacro ---- */
+function nota(p){return Math.round((p<.6?1+3*p/.6:4+3*(p-.6)/.4)*10)/10}
+function fmt(ms){ms=Math.max(0,ms);var s=Math.round(ms/1000);return Math.floor(s/60)+":"+("0"+s%60).slice(-2)}
+var TM=0;
+function barra(){var b=$("exbar");if(!EX){if(b)b.remove();return}
+  if(!b){b=mk("div");b.id="exbar";b.style.cssText="position:sticky;top:0;z-index:5;display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--card);border:2px solid #4f6bff;border-radius:12px;padding:8px 12px;margin:8px 0";
+    var t=mk("b");t.id="extx";var fin=mk("button","Terminar","btn s");fin.type="button";fin.style.margin="0";fin.onclick=function(){if(confirm("¿Terminar el simulacro ahora? Las preguntas sin responder cuentan como incorrectas."))fin2()};b.append(t,fin);$("f").after(b)}
+  $("extx").textContent="📝 ⏱ "+fmt(EX.end-Date.now())+" · "+Math.min(i+1,Q.length)+" de "+Q.length}
+function fin2(){if(!EX)return;i=Q.length;show()}
+function finExamen(){clearInterval(TM);var u=Date.now()-EX.t0,n=Q.length,p=n?sc/n:0,nt=nota(p),sin=Math.max(0,n-sc-bad.length);EX=null;document.body.classList.remove("exam");barra();
+  var c=document.querySelector("#c .card");if(c)c.insertAdjacentHTML("afterbegin",'<div style="text-align:center;margin-bottom:12px"><h2 style="margin:0 0 4px">📝 Simulacro terminado</h2><div class="big">Nota '+nt.toFixed(1)+'</div><p style="margin:4px 0">'+(nt>=4?"✅ Aprobado":"❌ Reprobado")+' · exigencia 60% = 4.0<br>Tiempo usado: '+fmt(u)+(sin?' · Sin responder: '+sin:'')+'</p></div>')}
+function empezar(n){$("f").value="*";start();Q=Q.slice(0,n);i=0;sc=0;bad=[];REPORT=false;var f=$("exf");if(f)f.remove();
+  EX={t0:Date.now(),end:Date.now()+Math.round(Q.length*1.5)*60000};document.body.classList.add("exam");barra();clearInterval(TM);
+  TM=setInterval(function(){if(!EX){clearInterval(TM);return}barra();if(Date.now()>=EX.end){alert("⏰ Se acabó el tiempo.");fin2()}},1000);show()}
+function formExamen(){var old=$("exf");if(old){old.remove();return}
+  var f=mk("div","","card");f.id="exf";var tot=bank(SUBJ).length*(SUBJ==="teo"?2:1),op=[10,20,30,40].filter(function(x){return x<=tot});if(!op.length)op=[Math.max(1,tot)];
+  var sel=mk("select");sel.style.cssText="width:100%;padding:10px;border-radius:10px;margin:6px 0";op.forEach(function(x){sel.add(new Option(x+" preguntas",x))});sel.value=String(op[Math.min(1,op.length-1)]);
+  var inf=mk("small"),up=function(){inf.textContent="⏱ Tiempo: "+Math.round(+sel.value*1.5)+" minutos. No verás si respondiste bien hasta el final, y la nota va de 1.0 a 7.0 (60% = 4.0)."};sel.onchange=up;up();
+  var go=mk("button","▶ Empezar simulacro","btn");go.type="button";go.onclick=function(){empezar(+sel.value)};
+  f.append(mk("b","📝 Simulacro de PEP de "+(typeof SUBN!=="undefined"&&SUBN[SUBJ]?SUBN[SUBJ]:"esta materia")),sel,inf,go);$("mejoras").after(f)}
+/* ---- barra de herramientas ---- */
+function extra(){var d=$("mejoras");if(!d)return;
+  if(EX||(typeof ME!=="undefined"&&ME)){d.style.display=EX?"none":"";if(typeof ME!=="undefined"&&ME)d.style.display="none";return}
+  d.style.display="flex";var old=d.querySelectorAll(".xt");old.forEach(function(e){e.remove()});
+  var h=ld("pep1_hoy",{d:"",n:0}),n=h.d===hoy()?h.n:0,G=+ld("pep1_meta",10)||10,p=Math.min(100,Math.round(n/G*100));
+  var m=mk("div");m.className="xt";m.style.cssText="flex-basis:100%;cursor:pointer";m.title="Toca para cambiar tu meta";
+  m.innerHTML='<small>🎯 Meta de hoy: <b>'+n+' de '+G+'</b> preguntas'+(n>=G?' · ¡cumplida! 🎉':'')+'</small><div style="height:8px;background:var(--bd);border-radius:6px;overflow:hidden;margin-top:4px"><i style="display:block;height:100%;width:'+p+'%;background:'+(n>=G?'#2e9e5b':'#4f6bff')+'"></i></div>';
+  m.onclick=function(){var v=parseInt(prompt("¿Cuántas preguntas quieres hacer al día?",G),10);if(v>0&&v<=500){sv("pep1_meta",v);extra()}};d.appendChild(m);
+  var F=favs(),nf=Object.keys(F).filter(function(k){return k.indexOf(SUBJ+"|")===0}).length,set={};Object.keys(F).forEach(function(k){if(k.indexOf(SUBJ+"|")===0)set[k.slice(SUBJ.length+1)]=1});
+  var bf=mk("button","⭐ Guardadas ("+nf+")","btn s mini xt");bf.type="button";bf.disabled=!nf;bf.onclick=function(){practica(set)};d.appendChild(bf);
+  var be=mk("button","📝 Simulacro","btn s mini xt");be.type="button";be.onclick=formExamen;d.appendChild(be);
+  var bs=mk("button",ld("pep1_snd",0)?"🔊 Sonido: sí":"🔇 Sonido: no","btn s mini xt");bs.type="button";bs.onclick=function(){sv("pep1_snd",ld("pep1_snd",0)?0:1);extra();fx(true)};d.appendChild(bs);
+  if(window.matchMedia&&matchMedia("(pointer:fine)").matches){var t=mk("small","⌨️ Atajos: 1-4 o A-D eligen · Enter, espacio o → siguiente","xt");t.style.flexBasis="100%";d.appendChild(t)}}
+/* ---- enganches ---- */
+var sw2=window.show;window.show=function(){var r=sw2.apply(this,arguments);
+  try{if(EX&&i>=Q.length)finExamen();else if(EX)barra();estrella();extra()}catch(e){}return r};
+var oa=window.ans;if(oa)window.ans=function(k){var r=oa.apply(this,arguments);try{if(EX){var b=document.querySelectorAll("#c .o")[k];if(b)b.classList.add("sel")}}catch(e){}return r};
+var oq=window.openQuiz;window.openQuiz=function(){var r=oq.apply(this,arguments);try{extra()}catch(e){}return r};
+var gh=window.goHome;window.goHome=function(){if(EX){EX=null;clearInterval(TM);document.body.classList.remove("exam");barra()}return gh.apply(this,arguments)};
+/* ---- estadísticas en el perfil ---- */
+var op=window.openProf;window.openProf=function(){var r=op.apply(this,arguments);try{
+  var E=ld("pep1_est",{}),ks=Object.keys(E),c=mk("div","","card"),h='<h3>📊 Mis estadísticas por unidad</h3>';
+  if(!ks.length)h+='<small>Responde preguntas en el quiz y aquí verás en qué unidades vas mejor y peor.</small>';
+  else{ks.sort(function(a,b){return E[a].a/E[a].t-E[b].a/E[b].t});
+    h+=ks.map(function(k){var e=E[k],p=Math.round(e.a/e.t*100),sj=k.split("|")[0],col=p>=70?"#2e9e5b":p>=50?"#e0a100":"#d64545";
+      return '<div style="margin:10px 0"><small>'+esc((typeof SUBN!=="undefined"&&SUBN[sj]||sj)+" · "+e.n)+'</small><div style="display:flex;align-items:center;gap:8px"><div style="flex:1;height:10px;background:var(--bd);border-radius:6px;overflow:hidden"><i style="display:block;height:100%;width:'+p+'%;background:'+col+'"></i></div><b>'+p+'%</b></div><small>'+e.a+' de '+e.t+' respuestas correctas</small></div>'}).join("")+'<small>Ordenadas de la más débil a la más fuerte.</small>'}
+  c.id="estat";c.innerHTML=h;var a=$("plg");if(a)a.after(c);else $("prof").appendChild(c)}catch(e){}return r};
+}catch(e){}})();
+</script>
+<script>
+/* modo sin internet e instalable: registra sw.js (solo en la versión publicada con https) */
+try{if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}catch(e){}
 </script>
 </body></html>
