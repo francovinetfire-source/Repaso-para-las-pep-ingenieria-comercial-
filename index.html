@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head>
-<meta name="app-version" content="0.5.1"><meta charset="utf-8">
+<meta name="app-version" content="0.5.2"><meta charset="utf-8">
 <script>
 /* ===== ARRANQUE: si es un archivo descargado y ya bajó una versión más nueva, abre esa ===== */
 (function(){try{
@@ -362,28 +362,28 @@ const DEFR="Rango ρ(A): número de filas no nulas de una forma escalonada de A.
 const NEG=["no tiene","sin solucion","ninguna","incompatible","imposible","no hay"];
 const AB=[
 F("A1","Parámetros libres","Si ρ(A)=ρ(A|B)=2 y el sistema tiene 4 incógnitas, ¿cuántas variables libres (parámetros) hay?",[2],"2 parámetros libres (infinitas soluciones).","Parámetros libres = n° de incógnitas − ρ = 4 − 2 = 2. Cada parámetro puede tomar cualquier valor real.","Infinitas soluciones: ρ(A)=ρ(A|B)<n° de incógnitas."),
-G("A1","Valor de k con infinitas soluciones",()=>{const m=ri(2,4),p=ri(2,6);return{q:`En el sistema  x + ${m}y = ${p} ;  2x + ${2*m}y = k ,  ¿para qué valor de k tiene infinitas soluciones?`,c:[2*p],ans:`k = ${2*p}`,ex:`F₂ − 2F₁ → (0  0 | k − ${2*p}). Si k = ${2*p} la fila es 0=0 y ρ(A)=ρ(A|B)=1<2: infinitas soluciones. Si k ≠ ${2*p} queda 0 = algo≠0: sin solución.`,def:DEFR}}),
+G("A1","Valor de k con infinitas soluciones",()=>{const m=ri(2,4),p=ri(2,6);return{v:{m,p},q:`En el sistema  x + ${m}y = ${p} ;  2x + ${2*m}y = k ,  ¿para qué valor de k tiene infinitas soluciones?`,c:[2*p],ans:`k = ${2*p}`,ex:`F₂ − 2F₁ → (0  0 | k − ${2*p}). Si k = ${2*p} la fila es 0=0 y ρ(A)=ρ(A|B)=1<2: infinitas soluciones. Si k ≠ ${2*p} queda 0 = algo≠0: sin solución.`,def:DEFR}}),
 F("A1","Sin solución (caso directo)","Sistema  x + y = 2 ;  2x + 2y = 5 .  ¿Cuántas soluciones tiene? (única, infinitas o ninguna)",[NEG],"Ninguna: no tiene solución.","F₂ − 2F₁ da (0 0 | 1), es decir 0 = 1. Entonces ρ(A)=1 y ρ(A|B)=2: son distintos.","Sistema incompatible: ρ(A) ≠ ρ(A|B)."),
 F("A1","Sistema con parámetro m (P1)","Un sistema de 3 ecuaciones con 3 incógnitas depende de un parámetro m. Al escalonar (A|B), la última fila queda (0 0 10−m | b), y cuando m = 10 se tiene b = −81/19. Si m = 10, ¿cuántas soluciones tiene el sistema?",[NEG],"No tiene solución.","Con m=10 la fila es (0 0 0 | −81/19): 0 = −81/19, imposible. Entonces ρ(A)=2 ≠ ρ(A|B)=3.","Si ρ(A) ≠ ρ(A|B) el sistema es incompatible."),
 F("A1","Valores de m con solución única (P1)","En ese mismo sistema (3 incógnitas, última fila (0 0 10−m | b)), ¿para qué valores de m hay solución única?",[["10"],["distint","≠","!=","menos","excepto","no sea","\\"]],"m ∈ ℝ \\ {10}  (todo m distinto de 10).","Si m ≠ 10, 10−m ≠ 0 y hay 3 filas no nulas: ρ(A)=ρ(A|B)=3 = n° de incógnitas.","Solución única: ρ(A)=ρ(A|B)=n° de incógnitas."),
 F("A2","Parámetro m en det(A) (P2)","Una matriz A de 3×3 con parámetro m tiene det(A) = −(m+2)². ¿Para qué valor de m la matriz A NO es invertible?",[-2],"m = −2.","A no es invertible ⇔ det(A)=0 ⇔ −(m+2)²=0 ⇔ m+2=0 ⇔ m=−2. Para cualquier otro m, A sí es invertible.","A es invertible ⇔ det(A) ≠ 0."),
 F("A2","Determinante de A (m=0)","Calcula det(A) para A = (0 0 2; −2 4 0; 0 1 −1).",[-4],"det(A) = −4.","Desarrollando por la fila 1: solo 2 es no nulo → 2·(−1)¹⁺³·det(−2 4; 0 1) = 2·(−2·1 − 4·0) = 2·(−2) = −4. Coincide con −(m+2)² en m=0.","Desarrollo por cofactores: det(A)=Σ aᵢⱼ·Cᵢⱼ a lo largo de una fila o columna."),
 F("A2","Inversa por Gauss-Jordan","Para A = (0 0 2; −2 4 0; 0 1 −1) la inversa es A⁻¹ = (1 −1/2 2; 1/2 0 1; 1/2 0 0). Escribe la fila 3 de A⁻¹ y comprueba con A·A⁻¹.",[.5,0,0],"(1/2  0  0)","Comprobación: fila 3 de A = (0 1 −1) → 0·F1 + 1·F2 − 1·F3 de A⁻¹ = (1/2 0 1) − (1/2 0 0) = (0 0 1), que es la fila 3 de I.","Se forma (A | I) y se aplican operaciones elementales hasta (I | A⁻¹)."),
-G("A2","Inversa 2×2",()=>{let a,b,c,d,D;do{a=ri(1,4);b=ri(1,4);c=ri(1,4);d=ri(1,4);D=a*d-b*c}while(!D||Math.abs(D)>3);return{q:`Calcula A⁻¹ para A = ${mt([[a,b],[c,d]])}. Escribe sus 4 entradas por filas.`,c:[d/D,-b/D,-c/D,a/D],ans:`A⁻¹ = ${mt([[d,-b],[-c,a]].map(r=>r.map(x=>fr(x/D))))}`,ex:`det(A) = ${a}·${d} − ${b}·${c} = ${D} ≠ 0, así que existe inversa. Para 2×2: A⁻¹ = (1/det)·(d −b; −c a) = (1/${D})·${mt([[d,-b],[-c,a]])}.`,def:"Para una matriz 2×2 (a b; c d): A⁻¹ = (1/(ad−bc))·(d −b; −c a), si ad−bc ≠ 0."}}),
+G("A2","Inversa 2×2",()=>{let a,b,c,d,D;do{a=ri(1,4);b=ri(1,4);c=ri(1,4);d=ri(1,4);D=a*d-b*c}while(!D||Math.abs(D)>3);return{v:{a,b,c,d,D},q:`Calcula A⁻¹ para A = ${mt([[a,b],[c,d]])}. Escribe sus 4 entradas por filas.`,c:[d/D,-b/D,-c/D,a/D],ans:`A⁻¹ = ${mt([[d,-b],[-c,a]].map(r=>r.map(x=>fr(x/D))))}`,ex:`det(A) = ${a}·${d} − ${b}·${c} = ${D} ≠ 0, así que existe inversa. Para 2×2: A⁻¹ = (1/det)·(d −b; −c a) = (1/${D})·${mt([[d,-b],[-c,a]])}.`,def:"Para una matriz 2×2 (a b; c d): A⁻¹ = (1/(ad−bc))·(d −b; −c a), si ad−bc ≠ 0."}}),
 F("A2","Determinante de la inversa","Si A es invertible y det(A)=4, ¿cuánto vale det(A⁻¹)?",[.25],"det(A⁻¹) = 1/4.","De A·A⁻¹=I: det(A)·det(A⁻¹)=1, así que det(A⁻¹)=1/det(A)=1/4.","det(A⁻¹) = 1/det(A) (y det(AB)=det(A)·det(B))."),
 F("A2","Valor de k que anula el determinante","¿Para qué valor de k la matriz (1 2; 2 k) NO es invertible?",[4],"k = 4.","det = 1·k − 2·2 = k − 4. No es invertible ⇔ det=0 ⇔ k=4.","A no es invertible ⇔ det(A)=0."),
 F("A3","Determinante de B (P3)","Si det(B⁻¹)=3, ¿cuánto vale det(B)?",[1/3],"det(B) = 1/3.","det(B)·det(B⁻¹)=1, entonces det(B)=1/3.","det(B⁻¹)=1/det(B)."),
 F("A3","Determinante de C⁻¹ (P3)","Si det(C)=1/9, ¿cuánto vale det(C⁻¹)?",[9],"det(C⁻¹) = 9.","det(C⁻¹) = 1/det(C) = 1/(1/9) = 9.","det(C⁻¹)=1/det(C)."),
 F("A3","Propiedades con potencias","A es 3×3 y det(A)=−3. ¿Cuánto vale det(A²)?",[9],"det(A²) = 9.","det(A²)=det(A·A)=det(A)·det(A)=(−3)²=9.","det(AB)=det(A)·det(B)."),
-G("A3","Escalar por matriz",()=>{const k=nz(-4,4),m=ri(2,3);return{q:`A es 3×3 y det(A)=${k}. ¿Cuánto vale det(${m}A)?`,c:[m**3*k],ans:`det(${m}A) = ${m**3*k}`,ex:`Al multiplicar por ${m} cada una de las 3 filas, el determinante se multiplica por ${m} tres veces: ${m}³·det(A) = ${m**3}·${k} = ${m**3*k}.`,def:"Si A es n×n: det(cA) = cⁿ·det(A) (no c·det(A))."}}),
+G("A3","Escalar por matriz",()=>{const k=nz(-4,4),m=ri(2,3);return{v:{k,m},q:`A es 3×3 y det(A)=${k}. ¿Cuánto vale det(${m}A)?`,c:[m**3*k],ans:`det(${m}A) = ${m**3*k}`,ex:`Al multiplicar por ${m} cada una de las 3 filas, el determinante se multiplica por ${m} tres veces: ${m}³·det(A) = ${m**3}·${k} = ${m**3*k}.`,def:"Si A es n×n: det(cA) = cⁿ·det(A) (no c·det(A))."}}),
 F("A3","Ecuación con matrices (P3)","Se tiene C⁻¹ = 3A²Bᵗ con matrices 3×3, det(B)=1/3 y det(C⁻¹)=9. ¿Cuánto vale det(A)? (hay dos valores posibles)",[1,-1],"det(A) = 1  ó  det(A) = −1.","Se aplica det: 9 = 3³·det(A)²·det(B) = 27·det(A)²·(1/3) = 9·det(A)². Luego det(A)²=1.","Propiedades: det(cM)=cⁿdet(M), det(MN)=det(M)det(N), det(Mᵗ)=det(M).",true),
 F("A3","Matriz triangular","Calcula det(2 5 1; 0 −3 4; 0 0 5).",[-30],"−30.","En una matriz triangular el determinante es el producto de la diagonal: 2·(−3)·5 = −30.","Triangular ⇒ det = producto de los elementos de la diagonal."),
-G("A3","Determinante 2×2",()=>{const a=nz(-5,6),b=nz(-5,6),c=nz(-5,6),d=nz(-5,6);return{q:`Calcula det ${mt([[a,b],[c,d]])}.`,c:[a*d-b*c],ans:`${a*d-b*c}`,ex:`det = a·d − b·c = ${a}·${d} − (${b})·(${c}) = ${a*d} − (${b*c}) = ${a*d-b*c}.`,def:"Para una matriz 2×2: det(a b; c d) = ad − bc."}}),
+G("A3","Determinante 2×2",()=>{const a=nz(-5,6),b=nz(-5,6),c=nz(-5,6),d=nz(-5,6);return{v:{a,b,c,d},q:`Calcula det ${mt([[a,b],[c,d]])}.`,c:[a*d-b*c],ans:`${a*d-b*c}`,ex:`det = a·d − b·c = ${a}·${d} − (${b})·(${c}) = ${a*d} − (${b*c}) = ${a*d-b*c}.`,def:"Para una matriz 2×2: det(a b; c d) = ad − bc."}}),
 F("A4","Cofactor C₂₃","Calcula el cofactor C₂₃ de A = (1 2 3; 4 5 6; 7 8 10).",[6],"C₂₃ = 6.","Se elimina fila 2 y columna 3: menor = (1 2; 7 8), det = 8 − 14 = −6. Signo (−1)²⁺³ = −1. C₂₃ = −(−6) = 6.","Cᵢⱼ = (−1)ⁱ⁺ʲ·det(menor que queda al quitar fila i y columna j)."),
 F("A4","Cofactor desde la adjunta (P4)","Se sabe que Adj(A) = (−4 0 −2; 0 −2 −1; 0 0 2). ¿Cuánto vale el cofactor C₃₂ de A?",[-1],"C₃₂ = −1.","Adj(A)=Cᵗ, así que la entrada (2,3) de Adj(A) es C₃₂. Esa entrada vale −1.","Adj(A) es la traspuesta de la matriz de cofactores: (Adj A)ᵢⱼ = Cⱼᵢ."),
-G("A4","Adjunta 2×2",()=>{const a=nz(-4,5),b=nz(-4,5),c=nz(-4,5),d=nz(-4,5);return{q:`Calcula Adj(A) para A = ${mt([[a,b],[c,d]])}. Escribe sus 4 entradas por filas.`,c:[d,-b,-c,a],ans:`Adj(A) = ${mt([[d,-b],[-c,a]])}`,ex:`C₁₁=${d}, C₁₂=${-c}, C₂₁=${-b}, C₂₂=${a}. Se traspone la matriz de cofactores (${d} ${-c}; ${-b} ${a}) y queda (${d} ${-b}; ${-c} ${a}).`,def:"Para 2×2: Adj(a b; c d) = (d −b; −c a): se intercambia la diagonal y se cambia el signo de la otra."}}),
+G("A4","Adjunta 2×2",()=>{const a=nz(-4,5),b=nz(-4,5),c=nz(-4,5),d=nz(-4,5);return{v:{a,b,c,d},q:`Calcula Adj(A) para A = ${mt([[a,b],[c,d]])}. Escribe sus 4 entradas por filas.`,c:[d,-b,-c,a],ans:`Adj(A) = ${mt([[d,-b],[-c,a]])}`,ex:`C₁₁=${d}, C₁₂=${-c}, C₂₁=${-b}, C₂₂=${a}. Se traspone la matriz de cofactores (${d} ${-c}; ${-b} ${a}) y queda (${d} ${-b}; ${-c} ${a}).`,def:"Para 2×2: Adj(a b; c d) = (d −b; −c a): se intercambia la diagonal y se cambia el signo de la otra."}}),
 F("A4","Determinante de la adjunta","A es 3×3 con det(A)=2. ¿Cuánto vale det(Adj(A))?",[4],"det(Adj A) = 4.","Como A·Adj(A)=det(A)·I, det(A)·det(Adj A)=det(A)³ ⇒ det(Adj A)=det(A)² = 4.","Para A n×n: det(Adj A) = det(A)ⁿ⁻¹."),
-G("A5","Cramer 2×2",()=>{let a,b,c,d,D;do{a=nz(-3,4);b=nz(-3,4);c=nz(-3,4);d=nz(-3,4);D=a*d-b*c}while(!D);const x=ri(-3,4),y=ri(-3,4),e=a*x+b*y,f=c*x+d*y,Dx=e*d-b*f,Dy=a*f-e*c;return{q:`Resuelve con regla de Cramer:  ${a}x ${sg(b,"y")} = ${e} ;  ${c}x ${sg(d,"y")} = ${f} .  Da x e y.`,c:[x,y],ans:`x = ${x},  y = ${y}`,ex:`Δ = ${a}·${d} − ${b}·${c} = ${D} ≠ 0. Δx = ${e}·${d} − ${b}·${f} = ${Dx}; Δy = ${a}·${f} − ${e}·${c} = ${Dy}. Entonces x = Δx/Δ = ${x}, y = Δy/Δ = ${y}.`,def:"Cramer: xᵢ = det(Aᵢ)/det(A), donde Aᵢ es A con la columna i reemplazada por B (si det(A)≠0)."}}),
+G("A5","Cramer 2×2",()=>{let a,b,c,d,D;do{a=nz(-3,4);b=nz(-3,4);c=nz(-3,4);d=nz(-3,4);D=a*d-b*c}while(!D);const x=ri(-3,4),y=ri(-3,4),e=a*x+b*y,f=c*x+d*y,Dx=e*d-b*f,Dy=a*f-e*c;return{v:{a,b,c,d,D,x,y,e,f,Dx,Dy},q:`Resuelve con regla de Cramer:  ${a}x ${sg(b,"y")} = ${e} ;  ${c}x ${sg(d,"y")} = ${f} .  Da x e y.`,c:[x,y],ans:`x = ${x},  y = ${y}`,ex:`Δ = ${a}·${d} − ${b}·${c} = ${D} ≠ 0. Δx = ${e}·${d} − ${b}·${f} = ${Dx}; Δy = ${a}·${f} − ${e}·${c} = ${Dy}. Entonces x = Δx/Δ = ${x}, y = Δy/Δ = ${y}.`,def:"Cramer: xᵢ = det(Aᵢ)/det(A), donde Aᵢ es A con la columna i reemplazada por B (si det(A)≠0)."}}),
 F("A5","Cramer 3×3 (P4b)","Un sistema 3×3 tiene det(A)=1 y, al sustituir cada columna de A por B, se obtiene det₁=2, det₂=7 y det₃=−4. Da x, y, z.",[2,7,-4],"x = 2,  y = 7,  z = −4.","x = det₁/det = 2/1 = 2; y = det₂/det = 7/1 = 7; z = det₃/det = −4/1 = −4.","xᵢ = det(Aᵢ)/det(A)."),
 F("A5","Cramer con Δ dados","Δ = 3, Δx = 6, Δy = −9 y Δz = 0. Da x, y, z.",[2,-3,0],"x = 2,  y = −3,  z = 0.","x = 6/3 = 2; y = −9/3 = −3; z = 0/3 = 0.","xᵢ = Δᵢ/Δ con Δ = det(A) ≠ 0."),
 ];
@@ -441,7 +441,7 @@ function showA(q){
   cv.onpointerup=cv.onpointercancel=()=>{dr=false};
   $("cl").onclick=()=>{st=[];clr()};$("un").onclick=()=>{st.pop();clr();st.forEach(s=>{x.lineWidth=s.w;if(s.p.length<2){x.beginPath();x.arc(s.p[0][0],s.p[0][1],s.w/2,0,7);x.fill()}else{x.beginPath();x.moveTo(s.p[0][0],s.p[0][1]);s.p.forEach(q=>x.lineTo(q[0],q[1]));x.stroke()}s.p.forEach(q=>bb(q[0],q[1]));INK=true})};
   const ta=$("ai");ta.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("ck").click()}};
-  ["−","/","(",")","; ","^","ᵗ","⁻¹","=","≠","ρ","ℝ"].forEach(k=>{const b=mk("button",k.trim()||k);b.type="button";b.onmousedown=e=>e.preventDefault();b.onclick=()=>{const s=ta.selectionStart||ta.value.length;ta.value=ta.value.slice(0,s)+k+ta.value.slice(ta.selectionEnd||s);ta.focus();ta.selectionStart=ta.selectionEnd=s+k.length};$("kp").append(b)});
+  ["−","/","(",")","; ","^","ᵗ","⁻¹","=","≠","ρ","ℝ"].forEach(k=>{const b=mk("button",k.trim()||k);b.type="button";b.onmousedown=e=>e.preventDefault();b.onclick=()=>{const s=ta.selectionStart??ta.value.length;ta.value=ta.value.slice(0,s)+k+ta.value.slice(ta.selectionEnd??s);ta.focus();ta.selectionStart=ta.selectionEnd=s+k.length};$("kp").append(b)});
   $("kb").onclick=()=>{HW=false;$("hw").style.display="none";$("kbw").style.display="block";ta.focus()};
   $("hb").onclick=()=>{HW=true;$("kbw").style.display="none";$("hw").style.display="block"};
   $("ck").onclick=()=>{if(HW){if(INK)gradeA(q,null)}else{const t=ta.value.trim();if(t)gradeA(q,t)}};
@@ -570,19 +570,19 @@ MCL.split("\n").forEach(l=>{const p=l.split("|"),g=p[0],q=p[1],ok=p[2],bads=p.sl
  MB.push({g,mk:()=>({it:{n:q.slice(0,50)+"…",g,d:def,c:""},q,w:"m",exp,def,o:sh([{t:ok,ok:true,x:{}},...bads.map(b=>({t:b.split("~")[0],ok:false,x:{why:b.split("~")[1]}}))])})})});
 const E=(a,b)=>(a-b);
 MB.push(
-G("M1","Equilibrio de mercado",()=>{const b=ri(1,2),d=ri(1,3),P=ri(5,20),c=ri(0,10),Q=c+d*P,a=Q+b*P;return{q:`Qd = ${a} − ${b}P y Qs = ${c} + ${d}P. Halla precio y cantidad de equilibrio (P, Q).`,c:[P,Q],ans:`P = ${P}, Q = ${Q}`,ex:`Qd = Qs → ${a} − ${b}P = ${c} + ${d}P → ${a-c} = ${b+d}P → P = ${P}. Luego Q = ${c} + ${d}·${P} = ${Q}.`,def:"Equilibrio: precio donde Qd = Qs."}}),
-G("M1","Escasez con precio máximo",()=>{const b=ri(1,2),d=ri(1,3),P=ri(6,20),c=ri(0,10),Q=c+d*P,a=Q+b*P,Pm=P-ri(1,4),qd=a-b*Pm,qs=c+d*Pm;return{q:`Qd = ${a} − ${b}P y Qs = ${c} + ${d}P. Se fija un precio máximo de $${Pm}. ¿Cuánta escasez hay (Qd − Qs)?`,c:[qd-qs],ans:`${qd-qs}`,ex:`Qd = ${a} − ${b}·${Pm} = ${qd}; Qs = ${c} + ${d}·${Pm} = ${qs}. Como Qd > Qs hay escasez de ${qd} − ${qs} = ${qd-qs}.`,def:"Escasez: Qd > Qs, se calcula Qd − Qs al precio dado."}}),
-G("M2","Elasticidad-precio puntual",()=>{const k=[1,2,4][ri(0,2)],b=ri(1,3),P=10*k,Q=10*b,a=Q+b*P;return{q:`Q = ${a} − ${b}P. Calcula la elasticidad-precio puntual de la demanda en P = ${P} (con signo).`,c:[-k],ans:`Ed = −${k}`,ex:`Q = ${a} − ${b}·${P} = ${Q}. Ed = (P/Q)·(ΔQ/ΔP) = (${P}/${Q})·(−${b}) = −${k}. Como ∣Ed∣ ${k>1?"> 1 es elástica":"= 1 es unitaria"}.`,def:"Ed = (P/Q)·(ΔQ/ΔP); ΔQ/ΔP es la pendiente de la ecuación de demanda."}}),
-G("M2","Excedente del consumidor",()=>{const M=ri(6,12),P=ri(1,M-2),Q=2*(M-P);return{q:`Q = ${2*M} − 2P. Si P = ${P}, calcula el excedente del consumidor.`,c:[(M-P)**2],ans:`${(M-P)**2}`,ex:`Q = ${Q}. La demanda corta el eje de precios en ${M}. EC = ½·${Q}·(${M} − ${P}) = ${(M-P)**2}.`,def:"EC = área del triángulo bajo la demanda y sobre el precio = ½·base·altura."}}),
+G("M1","Equilibrio de mercado",()=>{const b=ri(1,2),d=ri(1,3),P=ri(5,20),c=ri(0,10),Q=c+d*P,a=Q+b*P;return{v:{a,b,c,d,P,Q},q:`Qd = ${a} − ${b}P y Qs = ${c} + ${d}P. Halla precio y cantidad de equilibrio (P, Q).`,c:[P,Q],ans:`P = ${P}, Q = ${Q}`,ex:`Qd = Qs → ${a} − ${b}P = ${c} + ${d}P → ${a-c} = ${b+d}P → P = ${P}. Luego Q = ${c} + ${d}·${P} = ${Q}.`,def:"Equilibrio: precio donde Qd = Qs."}}),
+G("M1","Escasez con precio máximo",()=>{const b=ri(1,2),d=ri(1,3),P=ri(6,20),c=ri(0,10),Q=c+d*P,a=Q+b*P,Pm=P-ri(1,4),qd=a-b*Pm,qs=c+d*Pm;return{v:{a,b,c,d,Pm,qd,qs},q:`Qd = ${a} − ${b}P y Qs = ${c} + ${d}P. Se fija un precio máximo de $${Pm}. ¿Cuánta escasez hay (Qd − Qs)?`,c:[qd-qs],ans:`${qd-qs}`,ex:`Qd = ${a} − ${b}·${Pm} = ${qd}; Qs = ${c} + ${d}·${Pm} = ${qs}. Como Qd > Qs hay escasez de ${qd} − ${qs} = ${qd-qs}.`,def:"Escasez: Qd > Qs, se calcula Qd − Qs al precio dado."}}),
+G("M2","Elasticidad-precio puntual",()=>{const k=[1,2,4][ri(0,2)],b=ri(1,3),P=10*k,Q=10*b,a=Q+b*P;return{v:{a,b,P,Q,k},q:`Q = ${a} − ${b}P. Calcula la elasticidad-precio puntual de la demanda en P = ${P} (con signo).`,c:[-k],ans:`Ed = −${k}`,ex:`Q = ${a} − ${b}·${P} = ${Q}. Ed = (P/Q)·(ΔQ/ΔP) = (${P}/${Q})·(−${b}) = −${k}. Como ∣Ed∣ ${k>1?"> 1 es elástica":"= 1 es unitaria"}.`,def:"Ed = (P/Q)·(ΔQ/ΔP); ΔQ/ΔP es la pendiente de la ecuación de demanda."}}),
+G("M2","Excedente del consumidor",()=>{const M=ri(6,12),P=ri(1,M-2),Q=2*(M-P);return{v:{M,P,Q},q:`Q = ${2*M} − 2P. Si P = ${P}, calcula el excedente del consumidor.`,c:[(M-P)**2],ans:`${(M-P)**2}`,ex:`Q = ${Q}. La demanda corta el eje de precios en ${M}. EC = ½·${Q}·(${M} − ${P}) = ${(M-P)**2}.`,def:"EC = área del triángulo bajo la demanda y sobre el precio = ½·base·altura."}}),
 F("M2","Impuesto por unidad","Qd = 100 − 2P y Qs = 20 + 3P. Se aplica un impuesto de $5 por unidad. Calcula la recaudación.",[310],"$310","Con impuesto al productor: 100 − 2Pc = 5 + 3Pc → Pc = 19 y Q = 62. Recaudación = 5·62 = 310.","Recaudación = t × Q transada después del impuesto."),
 F("M5","Elasticidad-renta (fideos)","Cuando el ingreso sube de $600.000 a $800.000, el consumo de fideos baja de 12 a 8 unidades. Calcula la elasticidad-renta arco.",[-1.4],"Er = −1,4 (bien inferior)","%ΔQ = (8−12)/10 = −0,4; %ΔM = (800−600)/700 = 0,2857. Er = −0,4/0,2857 = −1,4.","Elasticidad-arco: cambios divididos por el promedio de los dos valores."),
-G("M3","TMS en una canasta",()=>{const x=ri(1,4),k=ri(1,5),y=x*k;return{q:`U = x·y. Calcula la TMS (MUx/MUy) en la canasta (x, y) = (${x}, ${y}).`,c:[k],ans:`${k}`,ex:`MUx = y y MUy = x, entonces TMS = y/x = ${y}/${x} = ${k}.`,def:"TMS = MUx/MUy: cuánto y se sacrifica por una unidad más de x."}}),
-G("M4","Canasta óptima Cobb-Douglas",()=>{const Px=[1,2,4][ri(0,2)],Py=[1,2,5][ri(0,2)],r=ri(2,8),M=2*Px*Py*r,x=Py*r,y=Px*r;return{q:`U = x·y, M = $${M}, Px = $${Px}, Py = $${Py}. Halla la canasta óptima (x, y).`,c:[x,y],ans:`x = ${x}, y = ${y}`,ex:`TMS = y/x = Px/Py y Pxx + Pyy = M. Con U = xy: x* = M/(2Px) = ${M}/${2*Px} = ${x}; y* = M/(2Py) = ${M}/${2*Py} = ${y}.`,def:"Óptimo interior: TMS = Px/Py sobre la restricción presupuestaria."}}),
-G("M4","Interceptos del presupuesto",()=>{const Px=[1,2,5][ri(0,2)],Py=[2,4,10][ri(0,2)],r=ri(1,5),M=Px*Py*r;return{q:`M = $${M}, Px = $${Px}, Py = $${Py}. Halla los interceptos de la recta presupuestaria (de x y de y).`,c:[Py*r,Px*r],ans:`x = ${Py*r}, y = ${Px*r}`,ex:`Intercepto de x = M/Px = ${M}/${Px} = ${Py*r}. Intercepto de y = M/Py = ${M}/${Py} = ${Px*r}.`,def:"Recta: M = Px·x + Py·y; interceptos M/Px y M/Py; pendiente −Px/Py."}}),
+G("M3","TMS en una canasta",()=>{const x=ri(1,4),k=ri(1,5),y=x*k;return{v:{x,y,k},q:`U = x·y. Calcula la TMS (MUx/MUy) en la canasta (x, y) = (${x}, ${y}).`,c:[k],ans:`${k}`,ex:`MUx = y y MUy = x, entonces TMS = y/x = ${y}/${x} = ${k}.`,def:"TMS = MUx/MUy: cuánto y se sacrifica por una unidad más de x."}}),
+G("M4","Canasta óptima Cobb-Douglas",()=>{const Px=[1,2,4][ri(0,2)],Py=[1,2,5][ri(0,2)],r=ri(2,8),M=2*Px*Py*r,x=Py*r,y=Px*r;return{v:{Px,Py,M,x,y},q:`U = x·y, M = $${M}, Px = $${Px}, Py = $${Py}. Halla la canasta óptima (x, y).`,c:[x,y],ans:`x = ${x}, y = ${y}`,ex:`TMS = y/x = Px/Py y Pxx + Pyy = M. Con U = xy: x* = M/(2Px) = ${M}/${2*Px} = ${x}; y* = M/(2Py) = ${M}/${2*Py} = ${y}.`,def:"Óptimo interior: TMS = Px/Py sobre la restricción presupuestaria."}}),
+G("M4","Interceptos del presupuesto",()=>{const Px=[1,2,5][ri(0,2)],Py=[2,4,10][ri(0,2)],r=ri(1,5),M=Px*Py*r;return{v:{Px,Py,M},q:`M = $${M}, Px = $${Px}, Py = $${Py}. Halla los interceptos de la recta presupuestaria (de x y de y).`,c:[Py*r,Px*r],ans:`x = ${Py*r}, y = ${Px*r}`,ex:`Intercepto de x = M/Px = ${M}/${Px} = ${Py*r}. Intercepto de y = M/Py = ${M}/${Py} = ${Px*r}.`,def:"Recta: M = Px·x + Py·y; interceptos M/Px y M/Py; pendiente −Px/Py."}}),
 F("M4","Complementos perfectos","U = min{2x, y}, M = $10.000, pan (x) $500 y vienesa (y) $1.000. Halla la canasta óptima (x, y).",[4,8],"x = 4, y = 8","Proporción fija: y = 2x. 500x + 1.000·2x = 10.000 → 2.500x = 10.000 → x = 4 y y = 8.","Complementos perfectos: se iguala lo que está dentro del min."),
 F("M4","Sustitutos perfectos","U = x + 2y, M = $12.000, café (x) $1.000 y bebida (y) $1.500. ¿Cuántas bebidas (y) compra?",[8],"y = 8 (y no compra café)","Utilidad por peso: x → 1/1.000 = 0,001; y → 2/1.500 = 0,00133. Gana y: 12.000/1.500 = 8.","Sustitutos perfectos: se compra el bien con mayor utilidad por peso."),
 F("M4","Pizzas y bebidas (Ayud. III)","U = x·y, M = $12.000, bebida (y) $1.000. El precio de la pizza (x) sube de $3.000 a $6.000. Da la nueva canasta óptima (x, y).",[1,6],"x = 1, y = 6","x* = 12.000/(2·6.000) = 1 y y* = 12.000/(2·1.000) = 6. Las bebidas no cambian (6 antes y 6 ahora).","Con Cobb-Douglas U = xy el gasto se reparte mitad y mitad."),
-G("M5","Demanda individual",()=>{const Px=[1000,2000,3000,4000][ri(0,3)],r=ri(1,3),M=24000*r;return{q:`U = x·y, M = $${M} y Py = $1.000. Si Px = $${Px}, ¿cuántas unidades de x compra?`,c:[12000*r/Px],ans:`x = ${12000*r/Px}`,ex:`x* = M/(2Px) = ${M}/${2*Px} = ${12000*r/Px}.`,def:"Demanda individual: relación entre Px y la cantidad óptima x*."}}),
+G("M5","Demanda individual",()=>{const Px=[1000,2000,3000,4000][ri(0,3)],r=ri(1,3),M=24000*r;return{v:{Px,M},q:`U = x·y, M = $${M} y Py = $1.000. Si Px = $${Px}, ¿cuántas unidades de x compra?`,c:[12000*r/Px],ans:`x = ${12000*r/Px}`,ex:`x* = M/(2Px) = ${M}/${2*Px} = ${12000*r/Px}.`,def:"Demanda individual: relación entre Px y la cantidad óptima x*."}}),
 F("M5","Canasta inicial (Ayud. V)","Un estudiante tiene $80.000, completos (x1) y churrascos (x2) a $4.000 cada uno y U = x1·x2. Halla la canasta óptima inicial (x1, x2).",[10,10],"(10, 10), U = 100","x1* = 80.000/(2·4.000) = 10 y x2* = 10. Utilidad = 10·10 = 100.","Óptimo Cobb-Douglas: x* = M/(2Px)."),
 F("M5","Nueva canasta (Ayud. V)","El precio del completo baja a $1.000 (churrasco $4.000, ingreso $80.000). Halla la nueva canasta óptima (x1, x2).",[40,10],"(40, 10)","x1* = 80.000/(2·1.000) = 40 y x2* = 80.000/(2·4.000) = 10. Efecto total: x1 +30 y x2 sin cambio.","El efecto total mide el cambio entre el óptimo inicial y el final."),
 F("M5","Efecto sustitución Hicks (x1)","En el mismo ejercicio, la canasta de Hicks mantiene U = 100 con precios nuevos (1.000 y 4.000). ¿Cuánto vale el efecto sustitución sobre x1?",[10],"ES Hicks = +10 (de 10 a 20)","Con TMS = x2/x1 = 1/4 → x1 = 4·x2 y x1·x2 = 100 → x2 = 5, x1 = 20. ES = 20 − 10 = 10; ER = 40 − 20 = 20.","Hicks: se compensa para mantener la misma utilidad."),
@@ -603,8 +603,8 @@ function cardOf(b){
   if(SUBJ==="teo")return{g:b.g,t:b.n,def:b.d,body:"<i>Ejemplo:</i> "+esc(b.c.replace(/^~/,""))};
   const q=b.mk();
   if(q.en){const es=ENG_ES[EB.indexOf(b)];return{g:b.g,t:q.it.n,def:q.def,body:"<i>Ejemplo:</i> "+esc(q.s)+"<br><b>Respuesta:</b> "+esc(q.ans)+"<br>"+esc(q.ex)+(es?"<br><br>🇨🇱 <b>En español:</b> "+esc(es[0])+"<br>💬 <b>Por qué:</b> "+esc(es[1]):"")}}
-  if(q.w==="m"){const r=q.o.find(o=>o.ok);return{g:b.g,t:q.q,def:q.def,body:"<i>Idea clave:</i> "+esc(q.exp)+"<br><i>Respuesta:</i> "+esc(r.t)}}
-  return{g:b.g,t:q.it.n,def:q.def,body:"<i>Ejemplo resuelto paso a paso:</i> "+esc(q.q)+"<br><b>Resultado:</b> "+esc(q.ans)+"<br>"+esc(q.ex)}}
+  if(q.w==="m"){const r=q.o.find(o=>o.ok);return{q,g:b.g,t:q.q,def:q.def,body:"<i>Idea clave:</i> "+esc(q.exp)+"<br><i>Respuesta:</i> "+esc(r.t)}}
+  return{q,g:b.g,t:q.it.n,def:q.def,body:"<i>Ejemplo resuelto paso a paso:</i> "+esc(q.q)+"<br><b>Resultado:</b> "+esc(q.ans)+"<br>"+esc(q.ex)}}
 const revCards=()=>REVC[SUBJ]||(REVC[SUBJ]=bank(SUBJ).map(cardOf)),subKs=()=>SUBJ==="eng"?EK:SUBJ==="alg"?AK:SUBJ==="mic"?MK:SUBJ==="mat"?CK:TK;
 function revFill(){const cs=revCards();let o='<option value="*">Toda la materia</option>';
   subKs().forEach(k=>{o+=`<optgroup label="${esc(L[k])}"><option value="${k}">Toda la unidad: ${esc(L[k])}</option>`+cs.map((c,i)=>c.g===k?`<option value="${k}:${i}">${esc(c.t.slice(0,60))}</option>`:"").join("")+"</optgroup>"});
@@ -629,7 +629,7 @@ M3:{i:"La utilidad ordena las preferencias. La TMS (tasa marginal de sustitució
 M4:{i:"La elección óptima es la canasta que maximiza la utilidad sin gastar más que el ingreso. La restricción presupuestaria es M = Px·x + Py·y.",p:"El consumidor está dispuesto a cambiar y por x a razón TMS, y el mercado le exige cambiarlos a razón Px/Py. Mientras TMS ≠ Px/Py le conviene cambiar canasta; el punto donde se igualan (tangencia) es el óptimo. Además debe gastar todo el ingreso, por eso está sobre la recta.",s:["Interceptos: x = M/Px (con y = 0) e y = M/Py (con x = 0).","Condición de tangencia: TMS = Px/Py.","Despeja una variable en función de la otra.","Reemplaza en la restricción M = Px·x + Py·y y resuelve.","Con U = x·y: x* = M/(2Px), y* = M/(2Py)."],e:["Igualar TMS al cociente al revés (Py/Px).","Resolver solo la tangencia y olvidar la restricción.","Calcular un intercepto dividiendo por el precio equivocado."]},
 M5:{i:"La demanda individual muestra cuánto compra una persona de un bien según su precio. Cuando el precio cambia hay dos efectos: sustitución (se compra más del bien que ahora es relativamente barato) e ingreso (cambia el poder de compra).",p:"Si baja el precio de x, el consumidor puede comprar lo mismo y le sobra dinero (efecto ingreso) y además x ahora es más barato que y (efecto sustitución). Para un bien normal ambos empujan a comprar más. La demanda individual sale de repetir la elección óptima para distintos precios.",s:["Resuelve la elección óptima con precio Px como variable.","Obtén x*(Px) (con U = xy: x* = M/(2Px)).","Reemplaza el precio pedido para saber la cantidad comprada.","Para separar efectos: sustitución = cambio manteniendo el poder de compra original; ingreso = lo que falta para llegar al nuevo óptimo."],e:["Reemplazar un precio sin haber despejado x* primero.","Decir que el efecto ingreso es siempre positivo (en bienes inferiores es negativo).","Mezclar M (ingreso) con el precio."]},
 C1:{i:"La derivada f′(x) es la pendiente de la recta tangente: mide qué tan rápido cambia f en cada punto. Las reglas (producto, cociente, cadena) permiten derivar combinaciones de funciones sin usar el límite cada vez.",p:"Cada regla sale de la definición con límite. Producto: cambian f y g a la vez, por eso se suman dos términos (f′g + fg′). Cadena: una función dentro de otra se deriva «de afuera hacia adentro» porque el cambio de adentro se transmite al de afuera. La tangente es la mejor recta que imita a f cerca del punto.",s:["Identifica la estructura: ¿suma, producto, cociente o función compuesta?","Producto: (fg)′ = f′g + fg′. Cociente: (f/g)′ = (f′g − fg′)/g². Cadena: (f(g))′ = f′(g)·g′.","Evalúa f′ en el punto pedido.","Tangente: y = f(a) + f′(a)(x − a) → m = f′(a), b = f(a) − m·a.","Implícita: deriva ambos lados respecto de x, recordando y′ en cada término con y, y despeja y′."],e:["Derivar el producto como f′·g′.","Olvidar multiplicar por la derivada de adentro en la cadena.","Signo mal en el numerador del cociente."]},
-C2:{i:"En razones de cambio relacionadas varias magnitudes cambian con el tiempo y están ligadas por una ecuación (área, Pitágoras, ingreso…). Se conoce la rapidez de unas y se pide la de otra.",p:"Si dos cantidades están ligadas por una ecuación, sus rapideces también lo están. Al derivar la ecuación respecto de t con la regla de la cadena aparece una relación entre las razones dx/dt, dy/dt. Se reemplazan los valores numéricos al final, porque antes de derivar las cantidades son variables que cambian.",s:["Dibuja y asigna variables a lo que cambia.","Escribe la ecuación que las relaciona.","Deriva ambos lados respecto de t.","Recién ahora reemplaza los valores del instante pedido.","Despeja la razón buscada y revisa unidades y signo (crece +, decrece −)."],e:["Reemplazar los números antes de derivar.","Olvidar la derivada respecto de t (dx/dt) de cada variable.","Usar el dato de un instante distinto al pedido."]},
+C2:{i:"Aquí las cantidades cambian con el tiempo t. A veces vienen escritas directamente con t (ventas en el mes t) y se derivan de una vez. Otras veces están ligadas por una ecuación (área, Pitágoras, ingreso…). Se conoce la rapidez de unas y se pide la de otra.",p:"Si dos cantidades están ligadas por una ecuación, sus rapideces también lo están. Al derivar la ecuación respecto de t con la regla de la cadena aparece una relación entre las razones dx/dt, dy/dt. Se reemplazan los valores numéricos al final, porque antes de derivar las cantidades son variables que cambian.",s:["Dibuja y asigna variables a lo que cambia.","Escribe la ecuación que las relaciona.","Deriva ambos lados respecto de t.","Recién ahora reemplaza los valores del instante pedido.","Despeja la razón buscada y revisa unidades y signo (crece +, decrece −)."],e:["Reemplazar los números antes de derivar.","Olvidar la derivada respecto de t (dx/dt) de cada variable.","Usar el dato de un instante distinto al pedido."]},
 C3:{i:"La aproximación lineal estima f(x) cerca de un punto a usando la recta tangente: f(x) ≈ f(a) + f′(a)(x − a). El diferencial df = f′(x)dx estima el cambio de f.",p:"Cerca de a, la curva casi coincide con su tangente, y la recta es fácil de evaluar. Por eso funciona mejor cuanto más cerca está x de a. Elegir a con valor exacto conocido (como 49 para √50) hace que f(a) y f′(a) se calculen a mano.",s:["Elige una función f y un punto a cercano con f(a) fácil.","Calcula f(a) y f′(a).","Aplica f(x) ≈ f(a) + f′(a)(x − a).","Para un cambio: Δf ≈ f′(x)·dx."],e:["Elegir un a lejano del valor pedido.","Olvidar (x − a) y multiplicar por x.","Confundir Δx con dx (se usan iguales en la aproximación)."]},
 C4:{i:"La regla de L′Hôpital calcula límites que dan una forma indeterminada 0/0 o ∞/∞ derivando numerador y denominador por separado.",p:"Una forma 0/0 no dice nada del valor del límite. Cerca del punto, cada función se parece a su recta tangente, y el cociente de las funciones pasa a ser el cociente de sus pendientes (derivadas). Por eso se deriva cada parte, no el cociente completo.",s:["Evalúa el límite: ¿da 0/0 o ∞/∞? Si no, no se usa la regla.","Deriva el numerador y el denominador por separado.","Evalúa de nuevo el límite.","Si sigue indeterminado, repite.","Verifica que el resultado sea el valor del límite."],e:["Aplicar la regla cuando no es indeterminado.","Derivar como cociente (regla del cociente) en vez de por separado.","Dejar de aplicar la regla en el primer paso aunque siga indeterminado."]},
 C5:{i:"Tres teoremas para funciones continuas: Bolzano garantiza una raíz, Rolle un punto de pendiente 0 y el teorema del valor medio un punto donde la pendiente instantánea iguala a la media.",p:"Bolzano: si una función continua pasa de negativa a positiva debe cruzar el 0. Rolle: si sale y vuelve a la misma altura, en algún punto sube y baja, y ahí la tangente es horizontal. Valor medio: es Rolle inclinado; existe un punto donde la tangente es paralela a la cuerda que une los extremos.",s:["Comprueba condiciones: continua en [a,b] y derivable en (a,b).","Bolzano: f(a)·f(b) < 0 ⇒ existe c con f(c) = 0.","Rolle: además f(a) = f(b) ⇒ existe c con f′(c) = 0.","Valor medio: f′(c) = (f(b) − f(a))/(b − a); resuelve para c y verifica que esté dentro de (a,b)."],e:["No verificar continuidad/derivabilidad.","Olvidar revisar que c quede dentro del intervalo abierto.","Confundir la pendiente media con f′(a)."]},
@@ -680,25 +680,31 @@ const dDER="Derivada: f′(a)=lím[h→0] (f(a+h)−f(a))/h, la pendiente de la 
 dTAN="Recta tangente en (a,f(a)): y=f(a)+f′(a)(x−a). La normal tiene pendiente −1/f′(a).",
 dIMP="Derivada implícita: deriva ambos lados respecto de x, tratando y como y(x) (regla de la cadena), y despeja y′.",
 dRAZ="Razones de cambio relacionadas: escribe la ecuación que une las variables, deriva respecto al tiempo t (cadena), reemplaza los valores del instante dado y despeja lo pedido. Signo negativo = disminuye.",
+dTIE="Cambio en el tiempo: «a qué razón cambia» significa derivar respecto de t. 1) Si la cantidad ya está escrita con t, se deriva directo. 2) Si depende de otra cosa que cambia con t, se usa la cadena: dC/dt = (dC/dx)·(dx/dt). Los números del instante se reemplazan al final.",
 dMAR="Funciones marginales = derivadas: I′ ingreso marginal, C′ costo marginal, U′=I′−C′ (cambio aproximado por una unidad más).",
 dLIN="Aproximación lineal: f(x)≈L(x)=f(a)+f′(a)(x−a), con a cercano a x y f(a) fácil de calcular. Diferencial: Δf≈f′(x)·Δx.",
 dLHO="L'Hôpital: si lím f/g da 0/0 o ∞/∞, entonces lím f/g = lím f′/g′ (si existe). Las formas 0·∞, ∞−∞, 1^∞, 0⁰ y ∞⁰ se transforman antes (cociente o logaritmo).",
 dTEO="Bolzano: f continua en [a,b] con f(a)·f(b)<0 ⇒ hay raíz en (a,b); si f′ no cambia de signo es única. Rolle: f(a)=f(b) ⇒ f′(c)=0. Valor medio: f′(c)=(f(b)−f(a))/(b−a).";
 const TB=[
-G("C1","Derivada de un polinomio en un punto",()=>{const a=ri(1,5),n=ri(2,4),b=nz(-5,5),x0=ri(1,3),v=a*n*x0**(n-1)+b;return{q:`f(x) = ${a}x^${n} + (${b})x. Calcula f′(${x0}).`,c:[v],ans:`f′(${x0}) = ${v}`,ex:`f′(x) = ${a*n}x^${n-1} + (${b}). En x = ${x0}: ${a*n}·${x0**(n-1)} + (${b}) = ${v}.`,def:dDER}}),
-G("C1","Regla del producto",()=>{const a=ri(1,4),b=ri(1,4),x0=ri(1,3),v=2*x0*(x0+b)+(x0*x0+a);return{q:`f(x) = (x² + ${a})(x + ${b}). Calcula f′(${x0}).`,c:[v],ans:`${v}`,ex:`f′ = 2x(x+${b}) + (x²+${a})·1. En x = ${x0}: ${2*x0*(x0+b)} + ${x0*x0+a} = ${v}.`,def:dDER}}),
-G("C1","Regla del cociente",()=>{const a=ri(1,4),b=ri(1,3),d=ri(1,3),x0=b+d,v=-(a+b)/(d*d);return{q:`f(x) = (x + ${a})/(x − ${b}). Calcula f′(${x0}).`,c:[v],ans:fr(v),ex:`f′ = [(x−${b}) − (x+${a})]/(x−${b})² = −${a+b}/(x−${b})². En x = ${x0}: −${a+b}/${d*d} = ${fr(v)}.`,def:dDER}}),
-G("C1","Regla de la cadena",()=>{const a=ri(1,3),b=nz(-2,2),n=ri(2,4),x0=ri(0,2),u=a*x0+b,v=n*a*u**(n-1);return{q:`f(x) = (${a}x + (${b}))^${n}. Calcula f′(${x0}).`,c:[v],ans:`${v}`,ex:`f′ = ${n}·(${a}x+(${b}))^${n-1}·${a}. En x = ${x0}: u = ${u}, f′ = ${n}·${u}^${n-1}·${a} = ${v}.`,def:dDER}}),
-G("C1","Recta tangente",()=>{const k=nz(-4,4),x0=ri(1,3),m=2*x0+k,b=-x0*x0;return{q:`Recta tangente a f(x) = x² + (${k})x en x = ${x0}, escrita y = mx + b. Da m y b.`,c:[m,b],ans:`m = ${m}, b = ${b}`,ex:`f′(x) = 2x + (${k}) → m = f′(${x0}) = ${m}. f(${x0}) = ${x0*x0+k*x0}. b = f(${x0}) − m·${x0} = ${b}.`,def:dTAN}}),
+G("C1","Derivada de un polinomio en un punto",()=>{const a=ri(1,5),n=ri(2,4),b=nz(-5,5),x0=ri(1,3),v=a*n*x0**(n-1)+b;return{v:{a,n,b,x0},q:`f(x) = ${a}x^${n} + (${b})x. Calcula f′(${x0}).`,c:[v],ans:`f′(${x0}) = ${v}`,ex:`f′(x) = ${a*n}x^${n-1} + (${b}). En x = ${x0}: ${a*n}·${x0**(n-1)} + (${b}) = ${v}.`,def:dDER}}),
+G("C1","Regla del producto",()=>{const a=ri(1,4),b=ri(1,4),x0=ri(1,3),v=2*x0*(x0+b)+(x0*x0+a);return{v:{a,b,x0},q:`f(x) = (x² + ${a})(x + ${b}). Calcula f′(${x0}).`,c:[v],ans:`${v}`,ex:`f′ = 2x(x+${b}) + (x²+${a})·1. En x = ${x0}: ${2*x0*(x0+b)} + ${x0*x0+a} = ${v}.`,def:dDER}}),
+G("C1","Regla del cociente",()=>{const a=ri(1,4),b=ri(1,3),d=ri(1,3),x0=b+d,v=-(a+b)/(d*d);return{v:{a,b,d,x0},q:`f(x) = (x + ${a})/(x − ${b}). Calcula f′(${x0}).`,c:[v],ans:fr(v),ex:`f′ = [(x−${b}) − (x+${a})]/(x−${b})² = −${a+b}/(x−${b})². En x = ${x0}: −${a+b}/${d*d} = ${fr(v)}.`,def:dDER}}),
+G("C1","Regla de la cadena",()=>{const a=ri(1,3),b=nz(-2,2),n=ri(2,4),x0=ri(0,2),u=a*x0+b,v=n*a*u**(n-1);return{v:{a,b,n,x0,u},q:`f(x) = (${a}x + (${b}))^${n}. Calcula f′(${x0}).`,c:[v],ans:`${v}`,ex:`f′ = ${n}·(${a}x+(${b}))^${n-1}·${a}. En x = ${x0}: u = ${u}, f′ = ${n}·${u}^${n-1}·${a} = ${v}.`,def:dDER}}),
+G("C1","Recta tangente",()=>{const k=nz(-4,4),x0=ri(1,3),m=2*x0+k,b=-x0*x0;return{v:{k,x0,m,b},q:`Recta tangente a f(x) = x² + (${k})x en x = ${x0}, escrita y = mx + b. Da m y b.`,c:[m,b],ans:`m = ${m}, b = ${b}`,ex:`f′(x) = 2x + (${k}) → m = f′(${x0}) = ${m}. f(${x0}) = ${x0*x0+k*x0}. b = f(${x0}) − m·${x0} = ${b}.`,def:dTAN}}),
 F("C1","Derivada con el límite (Taller 2)","Con f(x) = 5x − x², usa la definición de derivada como límite para calcular f′(1).",[3],"f′(1) = 3","[f(1+h) − f(1)]/h = [5(1+h) − (1+h)² − 4]/h = (3h − h²)/h = 3 − h → 3.",dDER),
 F("C1","Tangente de eˣ·cos(x) (Taller 2)","Recta tangente a y = eˣ·cos(x) en (0, 1), escrita y = mx + b. Da m y b.",[1,1],"m = 1, b = 1","y′ = eˣcos(x) − eˣsen(x). En 0: 1 − 0 = 1. Recta: y = x + 1.",dTAN),
 F("C1","Derivada de una suma con tan (Taller 2)","f(x) = x + 4tan(x). Calcula f′(0).",[5],"f′(0) = 5","f′ = 1 + 4sec²(x). En 0: 1 + 4·1 = 5.",dDER),
 F("C1","Derivada de xˣ (Taller 3)","f(x) = xˣ. Calcula f′(1).",[1],"f′(1) = 1","Con logaritmos: f′ = xˣ(ln x + 1). En 1: 1·(0+1) = 1.",dDER),
 F("C1","Derivada implícita (Taller 3)","Curva 4x³ + xy² + y³ = 6. Calcula dy/dx en el punto (1, 1).",[-2.6],"y′ = −13/5 = −2,6","12x² + y² + 2xy·y′ + 3y²·y′ = 0. En (1,1): 13 + 5y′ = 0 → y′ = −13/5.",dIMP),
 F("C1","Composición con datos (Taller 2)","h(x) = (2x²−1)f(4x) + f(4x)/g(4x), con f(2)=1/4, f′(2)=−1/4, g(2)=1/2, g′(2)=−1. Calcula h′(1/2).",[3],"h′(1/2) = 3","En x=1/2, 4x=2. Producto: 4x·f + (2x²−1)·4f′ = 1/2 + 1/2. Cociente: [4f′g − f·4g′]/g² = (−1/2+1)/(1/4) = 2. Total = 3.",dDER),
-G("C2","Razón de cambio del área de un rectángulo",()=>{const x=ri(3,8),y=ri(3,8),dx=ri(1,3),dy=nz(-3,3),v=dx*y+dy*x;return{q:`Un rectángulo tiene lados x = ${x} cm e y = ${y} cm. El lado x crece a ${dx} cm/s y el lado y cambia a ${dy} cm/s. ¿A qué razón cambia el área (cm²/s)?`,c:[v],ans:`${v} cm²/s`,ex:`A = x·y → A′ = x′y + xy′ = ${dx}·${y} + ${x}·(${dy}) = ${v}.`,def:dRAZ}}),
-G("C2","Razón de cambio de la distancia (Pitágoras)",()=>{const k=ri(1,3),a=ri(1,4),b=ri(1,4),v=(3*a+4*b)/5;return{q:`Dos autos parten de un cruce: uno va al este (x = ${3*k} km, a ${a} km/h) y otro al norte (y = ${4*k} km, a ${b} km/h). ¿A qué razón aumenta la distancia entre ellos (km/h)?`,c:[v],ans:`${fr(v)} km/h`,ex:`z² = x² + y² → z′ = (x·x′ + y·y′)/z. Aquí z = ${5*k}: z′ = (${3*k}·${a} + ${4*k}·${b})/${5*k} = ${fr(v)}.`,def:dRAZ}}),
-G("C2","Ingreso marginal",()=>{const a=ri(20,60)*10,b=ri(1,5),x0=ri(5,20),v=a-2*b*x0;return{q:`La demanda es p = ${a} − ${b}x. Calcula el ingreso marginal I′(${x0}).`,c:[v],ans:`${v}`,ex:`I = p·x = ${a}x − ${b}x² → I′ = ${a} − ${2*b}x. En x = ${x0}: ${v}.`,def:dMAR}}),
+G("C2","Ventas que cambian con el tiempo",()=>{const a=ri(10,40)*10,b=ri(6,12)*5,c=ri(1,4),t=ri(2,6),v=b-2*c*t;return{v:{a,b,c,t},q:`Una tienda vende V(t) = ${a} + ${b}t − ${c}t² unidades al mes, donde t son los meses desde que abrió. ¿A qué razón están cambiando las ventas en el mes t = ${t}?`,c:[v],ans:`${v} unidades por mes`,ex:`Como V ya depende del tiempo, se deriva respecto de t: V′(t) = ${b} − ${2*c}t. En t = ${t}: V′ = ${b} − ${2*c*t} = ${v}.`,def:dTIE}}),
+G("C2","Costo cuando la producción cambia con el tiempo",()=>{const F0=ri(2,9)*100,c=ri(2,8),k=ri(1,3),x1=ri(2,6)*10,r=ri(2,6),t=ri(3,10),x=x1+r*t,v=(c+2*k*x)*r;return{v:{F0,c,k,x1,r,t},q:`El costo de producir x unidades es C(x) = ${F0} + ${c}x + ${k}x² (dólares). La producción crece con el tiempo según x(t) = ${x1} + ${r}t, con t en días. ¿A qué razón cambia el costo en el día t = ${t}?`,c:[v],ans:`${v} dólares por día`,ex:`x(${t}) = ${x} y dx/dt = ${r}. Por la cadena dC/dt = C′(x)·dx/dt = (${c} + ${2*k}·${x})·${r} = ${v}.`,def:dTIE}}),
+G("C2","Ingreso que cambia con el tiempo",()=>{const a=ri(30,60)*10,b=ri(1,3),x0=ri(2,8)*5,r=ri(2,8),v=(a-2*b*x0)*r;return{v:{a,b,x0,r},q:`El precio de un producto es p = ${a} − ${b}x dólares. Hoy se venden x = ${x0} unidades y las ventas aumentan ${r} unidades por semana. ¿A qué razón cambia el ingreso (dólares por semana)?`,c:[v],ans:`${v} dólares por semana`,ex:`I = ${a}x − ${b}x² → dI/dt = (${a} − ${2*b}x)·dx/dt = (${a} − ${2*b*x0})·${r} = ${v}.`,def:dTIE}}),
+G("C2","Globo que se infla con el tiempo",()=>{const r=ri(2,6),dr=ri(1,3),v=4*r*r*dr;return{v:{r,dr},q:`Un globo esférico se infla y su radio crece ${dr} cm por segundo. ¿A qué razón crece el volumen cuando el radio es ${r} cm? Escribe el número que va delante de π. (V = (4/3)πr³)`,c:[v],ans:`${v}π cm³/s`,ex:`dV/dt = 4πr²·dr/dt = 4π·${r*r}·${dr} = ${v}π.`,def:dTIE}}),
+G("C2","Escalera que resbala",()=>{const k=ri(1,2),L=5*k,x=3*k,y=4*k,dx=[.4,.8,1.2][ri(0,2)],v=-Math.round(x*dx/y*100)/100;return{v:{L,x,y,dx},q:`Una escalera de ${L} m está apoyada en un muro. Su base se aleja a ${dx} m/s. Cuando la base está a ${x} m del muro, ¿a qué razón cambia la altura de la punta (m/s)? Incluye el signo.`,c:[v],ans:`${v} m/s (la punta baja)`,ex:`x² + y² = ${L*L} → 2x·x′ + 2y·y′ = 0 → y′ = −x·x′/y = −${x}·${dx}/${y} = ${v}.`,def:dTIE}}),
+G("C2","Razón de cambio del área de un rectángulo",()=>{const x=ri(3,8),y=ri(3,8),dx=ri(1,3),dy=nz(-3,3),v=dx*y+dy*x;return{v:{x,y,dx,dy},q:`Un rectángulo tiene lados x = ${x} cm e y = ${y} cm. El lado x crece a ${dx} cm/s y el lado y cambia a ${dy} cm/s. ¿A qué razón cambia el área (cm²/s)?`,c:[v],ans:`${v} cm²/s`,ex:`A = x·y → A′ = x′y + xy′ = ${dx}·${y} + ${x}·(${dy}) = ${v}.`,def:dRAZ}}),
+G("C2","Razón de cambio de la distancia (Pitágoras)",()=>{const k=ri(1,3),a=ri(1,4),b=ri(1,4),v=(3*a+4*b)/5;return{v:{k,a,b},q:`Dos autos parten de un cruce: uno va al este (x = ${3*k} km, a ${a} km/h) y otro al norte (y = ${4*k} km, a ${b} km/h). ¿A qué razón aumenta la distancia entre ellos (km/h)?`,c:[v],ans:`${fr(v)} km/h`,ex:`z² = x² + y² → z′ = (x·x′ + y·y′)/z. Aquí z = ${5*k}: z′ = (${3*k}·${a} + ${4*k}·${b})/${5*k} = ${fr(v)}.`,def:dRAZ}}),
+G("C2","Ingreso marginal",()=>{const a=ri(20,60)*10,b=ri(1,5),x0=ri(5,20),v=a-2*b*x0;return{v:{a,b,x0},q:`La demanda es p = ${a} − ${b}x. Calcula el ingreso marginal I′(${x0}).`,c:[v],ans:`${v}`,ex:`I = p·x = ${a}x − ${b}x² → I′ = ${a} − ${2*b}x. En x = ${x0}: ${v}.`,def:dMAR}}),
 F("C2","Ingreso marginal (Taller 3)","p(x) = 600 − 0,05x. Calcula I′(1000).",[500],"I′(1000) = 500","I = 600x − 0,05x² → I′ = 600 − 0,1x. En 1000: 500 dólares por equipo adicional.",dMAR),
 F("C2","Utilidad marginal (Taller 3)","I(x) = 600x − 0,05x² y C(x) = 0,000002x³ − 0,03x² + 400x + 80000. Calcula U′(1000).",[154],"U′(1000) = 154","C′ = 0,000006x² − 0,06x + 400 → C′(1000) = 346. U′ = I′ − C′ = 500 − 346 = 154.",dMAR),
 F("C2","Precio que cambia con la demanda (Taller 3)","x² + 3xp + p² = 79 (x en cientos). Cuando x = 3 aumenta 0,19 por mes, ¿con qué rapidez cambia p (dólares/mes)?",[-0.21],"p′ = −0,21 (el precio baja 21 centavos por mes)","Con x=3: 9+9p+p²=79 → p=5. Derivando: x′(2x+3p) + p′(3x+2p) = 0 → 0,19·21 + p′·19 = 0 → p′ = −0,21.",dRAZ),
@@ -707,8 +713,8 @@ F("C3","Raíz cúbica (Taller 4)","Con aproximación lineal estima ∛1001.",[10
 F("C3","Inverso (Taller 4)","Con aproximación lineal estima 1/4,002.",[0.249875],"≈ 0,249875","f(x)=1/x, a=4: f(a)=0,25, f′(a)=−1/16. L = 0,25 − (1/16)(0,002) = 0,249875.",dLIN,false,.00005),
 F("C3","Exponencial (Taller 4)","Con aproximación lineal estima e^(−0,015).",[0.985],"≈ 0,985","f(x)=eˣ, a=0: f(0)=1 y f′(0)=1. L = 1 + (−0,015) = 0,985.",dLIN,false,.0003),
 F("C3","Linealizar P = √(20q+q³) (Taller 4)","Linealiza P en q=5 y estima el q que da P = 15,1.",[5+0.6/19],"q ≈ 5,0316","P(5)=15; P′=(20+3q²)/(2P) = 95/30 = 19/6. L = 15 + (19/6)(q−5). Con L=15,1: q−5 = 0,6/19 ≈ 0,0316.",dLIN,false,.002),
-G("C3","Estimar una raíz cuadrada",()=>{const a=ri(4,10),d=[1,2,-1,-2][ri(0,3)],N=a*a+d,v=a+d/(2*a);return{q:`Usa aproximación lineal (sin calculadora) para estimar √${N}.`,c:[v],tol:.002,ans:`≈ ${v.toFixed(4)}`,ex:`f(x)=√x, a=${a*a}: f(a)=${a}, f′(a)=1/(2·${a}). L = ${a} + (${d})/(${2*a}) = ${v.toFixed(4)}.`,def:dLIN}}),
-G("C3","Cambio aproximado con diferencial",()=>{const x0=ri(4,10),dx=[.1,.2,.5][ri(0,2)],v=Math.round((2*x0+3)*dx*1000)/1000;return{q:`f(x) = x² + 3x. Si x pasa de ${x0} a ${x0+dx}, ¿cuánto cambia aproximadamente f? (usa df = f′(x)dx)`,c:[v],tol:.0006,ans:`≈ ${v}`,ex:`f′(x) = 2x + 3 = ${2*x0+3} en x = ${x0}. df = ${2*x0+3}·${dx} = ${v}.`,def:dLIN}}),
+G("C3","Estimar una raíz cuadrada",()=>{const a=ri(4,10),d=[1,2,-1,-2][ri(0,3)],N=a*a+d,v=a+d/(2*a);return{v:{a,d,N},q:`Usa aproximación lineal (sin calculadora) para estimar √${N}.`,c:[v],tol:.002,ans:`≈ ${v.toFixed(4)}`,ex:`f(x)=√x, a=${a*a}: f(a)=${a}, f′(a)=1/(2·${a}). L = ${a} + (${d})/(${2*a}) = ${v.toFixed(4)}.`,def:dLIN}}),
+G("C3","Cambio aproximado con diferencial",()=>{const x0=ri(4,10),dx=[.1,.2,.5][ri(0,2)],v=Math.round((2*x0+3)*dx*1000)/1000;return{v:{x0,dx},q:`f(x) = x² + 3x. Si x pasa de ${x0} a ${x0+dx}, ¿cuánto cambia aproximadamente f? (usa df = f′(x)dx)`,c:[v],tol:.0006,ans:`≈ ${v}`,ex:`f′(x) = 2x + 3 = ${2*x0+3} en x = ${x0}. df = ${2*x0+3}·${dx} = ${v}.`,def:dLIN}}),
 F("C4","Límite en el infinito (Taller 4 a)","Calcula lím[x→∞] ( x − √(x² − x) ).",[.5],"1/2","Multiplica por el conjugado: x/(x+√(x²−x)) → ∞/∞; L'Hôpital o dividir por x da 1/(1+1) = 1/2.",dLHO),
 F("C4","Resta de fracciones (Taller 4 b)","Calcula lím[x→0] ( (eˣ−x)/(1−cos²x) − cos(x)/sen²(x) ).",[1],"1","Como 1−cos²x = sen²x, queda (eˣ − x − cos x)/sen²x. Es 0/0; con L'Hôpital dos veces: (eˣ + cos x)/(2cos 2x) → 2/2 = 1.",dLHO),
 F("C4","Cociente al cuadrado (Taller 4 c)","Calcula lím[x→0] (eˣ − e⁻ˣ)² / x².",[4],"4","Es 0/0. (eˣ−e⁻ˣ)/x → 2 por L'Hôpital, así que el cuadrado da 2² = 4.",dLHO),
@@ -716,13 +722,13 @@ F("C4","xˣ cuando x→0⁺ (Taller 4 d)","Calcula lím[x→0⁺] xˣ.",[1],"1",
 F("C4","Diferencia de fracciones (Taller 4 e)","Calcula lím[x→0⁺] ( 1/x − 1/(eˣ−1) ).",[.5],"1/2","Une: (eˣ−1−x)/(x(eˣ−1)) → 0/0. L'Hôpital dos veces: eˣ/(eˣ+eˣ+xeˣ) → 1/2.",dLHO),
 F("C4","Forma 1^∞ (Taller 4 f)","lím[x→∞] (1 + 2/x)^(3x) = e^k. ¿Cuánto vale k?",[6],"k = 6","ln y = 3x·ln(1+2/x) = 3 ln(1+2/x)/(1/x) → (L'Hôpital) 3·2 = 6. Entonces y → e⁶.",dLHO),
 F("C4","Forma ∞⁰ (Taller 4 g)","Calcula lím[x→∞] (eˣ + x)^(1/x) (escribe e ≈ 2,718).",[Math.E],"e ≈ 2,718","ln y = ln(eˣ+x)/x → ∞/∞. L'Hôpital: (eˣ+1)/(eˣ+x) → 1. Entonces y → e¹.",dLHO,false,.006),
-G("C4","0/0 con exponencial",()=>{const a=ri(2,5),b=ri(1,4),v=a/b;return{q:`Calcula lím[x→0] (e^(${a}x) − 1)/(${b}x).`,c:[v],ans:fr(v),ex:`Es 0/0. L'Hôpital: ${a}e^(${a}x)/${b} → ${a}/${b} = ${fr(v)}.`,def:dLHO}}),
-G("C4","0/0 con coseno",()=>{const a=ri(2,4),v=a*a/2;return{q:`Calcula lím[x→0] (1 − cos(${a}x))/x².`,c:[v],ans:fr(v),ex:`Es 0/0. L'Hôpital: ${a}sen(${a}x)/(2x) sigue 0/0; otra vez: ${a*a}cos(${a}x)/2 → ${a*a}/2 = ${fr(v)}.`,def:dLHO}}),
-G("C4","0/0 con potencia",()=>{const n=ri(2,6);return{q:`Calcula lím[x→1] (x^${n} − 1)/(x − 1).`,c:[n],ans:`${n}`,ex:`Es 0/0. L'Hôpital: ${n}x^${n-1}/1 → ${n}.`,def:dLHO}}),
-G("C4","∞/∞ con polinomios",()=>{const a=ri(1,4),c=ri(1,4),v=a/c;return{q:`Calcula lím[x→∞] (${a}x² + 3x)/(${c}x² − 5).`,c:[v],ans:fr(v),ex:`Es ∞/∞. L'Hôpital: (${2*a}x+3)/(${2*c}x) sigue ∞/∞; otra vez: ${2*a}/${2*c} = ${fr(v)}.`,def:dLHO}}),
+G("C4","0/0 con exponencial",()=>{const a=ri(2,5),b=ri(1,4),v=a/b;return{v:{a,b},q:`Calcula lím[x→0] (e^(${a}x) − 1)/(${b}x).`,c:[v],ans:fr(v),ex:`Es 0/0. L'Hôpital: ${a}e^(${a}x)/${b} → ${a}/${b} = ${fr(v)}.`,def:dLHO}}),
+G("C4","0/0 con coseno",()=>{const a=ri(2,4),v=a*a/2;return{v:{a},q:`Calcula lím[x→0] (1 − cos(${a}x))/x².`,c:[v],ans:fr(v),ex:`Es 0/0. L'Hôpital: ${a}sen(${a}x)/(2x) sigue 0/0; otra vez: ${a*a}cos(${a}x)/2 → ${a*a}/2 = ${fr(v)}.`,def:dLHO}}),
+G("C4","0/0 con potencia",()=>{const n=ri(2,6);return{v:{n},q:`Calcula lím[x→1] (x^${n} − 1)/(x − 1).`,c:[n],ans:`${n}`,ex:`Es 0/0. L'Hôpital: ${n}x^${n-1}/1 → ${n}.`,def:dLHO}}),
+G("C4","∞/∞ con polinomios",()=>{const a=ri(1,4),c=ri(1,4),v=a/c;return{v:{a,c},q:`Calcula lím[x→∞] (${a}x² + 3x)/(${c}x² − 5).`,c:[v],ans:fr(v),ex:`Es ∞/∞. L'Hôpital: (${2*a}x+3)/(${2*c}x) sigue ∞/∞; otra vez: ${2*a}/${2*c} = ${fr(v)}.`,def:dLHO}}),
 F("C5","Valor medio (Taller 4)","f(1) = 10 y f′(x) ≥ 2 en [1,4]. ¿Cuál es el valor más chico posible de f(4)?",[16],"f(4) ≥ 16","Valor medio: f(4) − f(1) = f′(c)·3 ≥ 2·3 = 6. Entonces f(4) ≥ 10 + 6 = 16.",dTEO),
 F("C5","Bolzano (Taller 4)","Para f(x) = x³ − 3x + 1 calcula f(1) y f(2) para aplicar Bolzano en [1,2].",[-1,3],"f(1) = −1 y f(2) = 3","Cambio de signo ⇒ hay una raíz en (1,2). Como f′ = 3x²−3 > 0 en (1,2), es creciente y la raíz es única.",dTEO),
-G("C5","Valor c del teorema del valor medio",()=>{const a=ri(0,4),b=a+ri(2,6),v=(a+b)/2;return{q:`f(x) = x² en [${a}, ${b}]. Halla c que cumple el teorema del valor medio.`,c:[v],ans:`c = ${fr(v)}`,ex:`f′(c) = 2c = (f(${b}) − f(${a}))/(${b}−${a}) = ${b+a}. Entonces c = ${fr(v)}.`,def:dTEO}})
+G("C5","Valor c del teorema del valor medio",()=>{const a=ri(0,4),b=a+ri(2,6),v=(a+b)/2;return{v:{a,b},q:`f(x) = x² en [${a}, ${b}]. Halla c que cumple el teorema del valor medio.`,c:[v],ans:`c = ${fr(v)}`,ex:`f′(c) = 2c = (f(${b}) − f(${a}))/(${b}−${a}) = ${b+a}. Entonces c = ${fr(v)}.`,def:dTEO}})
 ];
 RES.mat={entra:["Plantear y resolver problemas de razones de cambio relacionadas.","Utilizar aproximación lineal para estimar funciones.","Utilizar la regla de L'Hôpital para calcular límites.","La PEP 1 cubre las Clases 1 a 6: derivada, álgebra de derivadas, derivadas de orden superior e implícitas, razones de cambio, aproximaciones lineales y diferenciales, teoremas relevantes y L'Hôpital.","El profesor pidió centrarse en las tres habilidades de arriba."],
 res:["<b>Derivar:</b> suma, producto (f′g+fg′), cociente ((f′g−fg′)/g²), cadena (f′(g)·g′). Notables: (xⁿ)′=nxⁿ⁻¹, (eˣ)′=eˣ, (ln x)′=1/x, (sen)′=cos, (cos)′=−sen, (tan)′=sec². Tangente: y=f(a)+f′(a)(x−a).","<b>Implícita:</b> deriva ambos lados respecto de x con y=y(x) y despeja y′. Para xˣ o potencias variables usa logaritmos.","<b>Razones de cambio:</b> 1) ecuación que une las variables, 2) deriva respecto de t, 3) reemplaza los valores del instante, 4) despeja la razón pedida e interpreta con unidades y signo.","<b>Aproximación lineal:</b> f(x)≈f(a)+f′(a)(x−a), con a cerca de x y f(a) fácil. Diferencial: Δf≈f′(x)·Δx. Ejemplos: ∛1001≈10+1/300; √(a²+d)≈a+d/(2a).","<b>L'Hôpital:</b> si lím f/g es 0/0 o ∞/∞, lím f/g = lím f′/g′ (se puede repetir). Para 0·∞ o ∞−∞ reescribe como cociente; para 1^∞, 0⁰, ∞⁰ usa ln y al final e^(límite).","<b>Teoremas:</b> Bolzano (cambio de signo ⇒ raíz), Rolle (f(a)=f(b) ⇒ f′(c)=0), valor medio (f′(c)=(f(b)−f(a))/(b−a)); si f′>0 hay a lo más una raíz."]};
@@ -1461,7 +1467,7 @@ function renderRoom(){
   fillLb();
 }
 renderRoom();
-document.addEventListener("keydown",e=>{if(e.target.tagName==="TEXTAREA"||e.ctrlKey||e.metaKey)return;const nx=$("nx");if(e.key==="Enter"&&nx){nx.click();return}const k=+e.key;if(k>=1&&k<=4){const b=document.querySelectorAll(".o")[k-1];if(b&&!b.disabled)b.click()}});
+document.addEventListener("keydown",e=>{if(/^(TEXTAREA|INPUT|SELECT)$/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey||document.querySelector(".pp-ov")||$("app").style.display==="none")return;const nx=$("nx");if(e.key==="Enter"&&nx){nx.click();return}const k=+e.key;if(k>=1&&k<=4){const b=document.querySelectorAll(".o")[k-1];if(b&&!b.disabled)b.click()}});
 AV=miAv();chipUpdate();
 if(!PROF.set)showOnb();
 </script><script>
@@ -2373,7 +2379,7 @@ function panel(){var a=$("app");if(!a||!$("f"))return;var d=$("mejoras");
 var oq=window.openQuiz;window.openQuiz=function(){var r=oq.apply(this,arguments);try{panel()}catch(e){}return r};
 /* atajos: 1-9 o A-D eligen una opción; Enter, espacio o → pasan a la siguiente */
 document.addEventListener("keydown",function(e){
-  if(e.ctrlKey||e.metaKey||e.altKey||document.getElementById("crop"))return;
+  if(e.ctrlKey||e.metaKey||e.altKey||document.getElementById("crop")||document.querySelector(".pp-ov"))return;
   var a=$("app");if(!a||a.style.display==="none")return;
   var t=e.target&&e.target.tagName;if(t==="INPUT"||t==="TEXTAREA"||t==="SELECT")return;
   var nx=$("nx");
@@ -2508,13 +2514,45 @@ upd();
 #deep .bar2 .btn{margin:0;flex:none}
 #deep .bar2 span{flex:1;text-align:right;font-size:12px;color:var(--mut)}
 </style>
+<style>
+#deep .how{margin:0 0 14px;padding:12px 14px}#deep .how ol{margin:6px 0 0;padding-left:20px}#deep .how li{margin:4px 0}
+#deep .prog{height:8px;border-radius:6px;background:var(--bd);overflow:hidden;margin:8px 0 4px}#deep .prog i{display:block;height:100%;background:#2e9e5b}
+#deep .easy{border-left:5px solid var(--ac)}
+#deep details.cp{margin:0 0 10px;border:1px solid var(--bd);border-radius:14px;background:var(--card);scroll-margin-top:10px}
+#deep details.cp>summary{display:flex;gap:10px;align-items:center;border:0;background:none;padding:12px;margin:0;font-size:16px;line-height:1.35}
+#deep details.cp>summary i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--ac);color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px}
+#deep details.cp>summary span{flex:1}
+#deep details.cp>summary::after{content:"▾";color:var(--mut)}
+#deep details.cp[open]>summary::after{content:"▴"}
+#deep details.cp.ok{border:2px solid #2e9e5b}#deep details.cp.ok>summary i{background:#2e9e5b}
+#deep .cpb{padding:0 12px 12px}
+#deep .cpb h4{margin:16px 0 6px;font-size:15px;color:var(--ac)}
+#deep .cpb p{margin:4px 0;line-height:1.65}
+#deep .pst{border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin:0 0 8px;background:var(--bg)}
+#deep .pst b{display:block;margin-bottom:2px}
+#deep .dact button{min-height:44px}#deep .dact button.si{border-color:#2e9e5b;color:#2e9e5b}
+.pp-mat{white-space:pre-wrap;overflow-wrap:anywhere;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;line-height:1.7;background:var(--card);border:1px dashed var(--ac);border-radius:10px;padding:8px 10px;margin:8px 0 0}
+.pp-txt{white-space:pre-wrap;line-height:1.65}
+.pp-top{position:sticky;top:calc(-12px - env(safe-area-inset-top,0px));z-index:2;background:var(--bg);display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 0}
+.pp-top .btn{margin:0;width:auto;flex:none}.pp-top span{flex:1;text-align:right;color:var(--mut);font-size:13px}
+.pp-bar{width:100%;height:6px;border-radius:4px;background:var(--bd);overflow:hidden}.pp-bar i{display:block;height:100%;background:#2e9e5b;transition:width .25s}
+.pp-sol .card{margin:0 0 12px}.pp-sol .pp-act{border:2px solid var(--ac)}.pp-sol .pp-ok{border-left:5px solid #2e9e5b}
+.pp-keys{display:flex;gap:6px;margin:8px 0}.pp-keys button{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:inherit;font-size:20px;touch-action:manipulation}
+.pp-msg{color:#d97706;font-weight:600;min-height:1em}
+</style>
 <script>(function(){
 var $=function(i){return document.getElementById(i)};
 var SL={teo:"teoria-administrativa",eng:"ingles-1",alg:"algebra-lineal-1",mic:"microeconomia",mat:"matematicas-adm-economia-2"};
+var SIMPLE={"a":"Trata de qué hace un administrador (planear, organizar, dirigir y controlar) y de cómo saber si lo hace bien: lograr la meta y no desperdiciar recursos.","b":"Trata de las habilidades que necesita un jefe y de cómo cambian según el nivel que ocupa en la empresa.","c":"Trata de los distintos “papeles” que cumple un jefe en su día: representar, informar y decidir.","d":"Trata de de dónde viene la administración y qué elementos fueron marcando sus distintas teorías.","e":"Trata de mirar las cosas como un todo: partes conectadas que trabajan para un mismo fin.","f":"Trata de las piezas de un sistema (lo que entra, se transforma y sale) aplicadas a una empresa.","g":"Trata de cómo se comportan los sistemas: qué pasa cuando las partes se juntan o se desordenan.","h":"Trata de cómo aparecen las ideas de negocio y cómo reconocer una buena oportunidad.","i":"Trata de cómo se arma y funciona un equipo que emprende junto.","j":"Trata de cómo una empresa crea valor para sus clientes y gana dinero con eso.","k":"Trata de los 9 bloques del Canvas, un mapa de una sola hoja para dibujar un negocio."};
+window.PEPSIMPLE=function(k){return (GUIA[k]&&GUIA[k].i)||SIMPLE[k]||""};
 var d=document.createElement("div");d.id="deep";d.style.display="none";
 d.innerHTML='<div class="bar2"><button class="btn s" id="dback" onclick="deepBack()">← Repaso</button><span id="dpos"></span></div><div id="dc"></div>';
 $("rev").parentNode.insertBefore(d,$("rev").nextSibling);
 var cur=null;
+function ld(k){try{return JSON.parse(localStorage.getItem(k)||"{}")}catch(e){return{}}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function key(c){return SUBJ+"|"+c.g+"|"+c.t}
+function barra(a,t){return '<div class="prog"><i style="width:'+(t?Math.round(a/t*100):0)+'%"></i></div><small>'+a+' de '+t+' conceptos entendidos</small>'}
 function plain(h){var t=document.createElement("div");t.innerHTML=h;return t}
 function nombre(){return $("ttl").textContent.replace(/^\S+\s/,"").replace(" · PEP 1","")}
 function pdfHref(){var sl=SL[SUBJ];return sl?(/^https?:/.test(location.protocol)?"":LINK)+"PEPtalk-"+sl+".pdf?v=0.5.0":"#"}
@@ -2522,92 +2560,75 @@ window.deepBack=function(){if(cur)deepHome();else openRev()};
 function show(){try{hide3()}catch(e){}d.style.display="block"}
 window.openDeep=function(k){show();if(k)deepUnit(k);else deepHome()};
 window.deepHome=function(){
-  cur=null;show();var all=subKs(),cs=revCards(),h="";
+  cur=null;show();var all=subKs(),cs=revCards(),E=ld("pep1_ent"),h="",n=cs.filter(function(c){return E[key(c)]}).length,u=ld("pep1_ult")[SUBJ]||"";
   $("dback").textContent="← Repaso";$("dpos").textContent="";
   h+='<div class="cover"><small>PEPTALK · REPASO PROFUNDO</small><h2>'+esc(nombre())+'</h2><p>Material de estudio completo · PEP 1<br>Ingeniería Comercial · USACH</p><div class="st">'+all.length+' unidades · '+cs.length+' conceptos</div></div>';
+  h+='<div class="card how"><b>¿Cómo usar este repaso?</b><ol><li>Elige una unidad.</li><li>Abre un concepto y léelo de arriba hacia abajo: qué es, ejemplo y solución paso a paso.</li><li>Resuélvelo tú y marca <b>Ya lo entendí</b>: se abre el siguiente.</li></ol>'+barra(n,cs.length)+
+    (all.indexOf(u)>=0?'<button class="btn" style="width:100%" onclick="deepUnit(\''+u+'\')">▶ Continuar: '+esc(L[u])+'</button>':'')+'</div>';
   var rs=plain(resumen()).querySelectorAll(".card");
   if(rs[1])h+='<div class="h3">Qué entra en la PEP 1</div><div class="card">'+rs[1].innerHTML.replace(/<h2>[^<]*<\/h2>/,"")+'</div>';
   h+='<div class="h3">Índice de unidades</div>';
-  all.forEach(function(u,i){var n=cs.filter(function(x){return x.g===u}).length;h+='<button class="idx" onclick="deepUnit(\''+u+'\')"><i>'+(i+1)+'</i><span><b>'+esc(L[u])+'</b><small>'+esc(S[u])+' · '+n+' conceptos</small></span></button>'});
+  all.forEach(function(u,i){var m=cs.filter(function(x){return x.g===u}),a=m.filter(function(c){return E[key(c)]}).length;
+    h+='<button class="idx" onclick="deepUnit(\''+u+'\')"><i>'+(i+1)+'</i><span><b>'+esc(L[u])+'</b><small>'+(a===m.length?"✅ Completa":a+" de "+m.length+" entendidos")+'</small></span></button>'});
   if(rs[0])h+='<details><summary>📌 Resumen de toda la materia</summary><div class="card">'+rs[0].innerHTML.replace(/<h2>[^<]*<\/h2>/,"")+'</div></details>';
-  h+='<div class="dnav"><button class="btn" onclick="deepUnit(\''+all[0]+'\')">Empezar por la unidad 1 →</button></div>';
   h+='<a class="btn s" href="'+pdfHref()+'" download="PEPtalk-'+(SL[SUBJ]||"")+'.pdf" target="_blank" rel="noopener" style="display:flex;box-sizing:border-box;align-items:center;justify-content:center;text-align:center;text-decoration:none">📄 Bajar este repaso en PDF</a>';
   $("dc").innerHTML=h;if(window.mgInit)mgInit($("dc"));window.scrollTo(0,0)};
-window.deepUnit=function(k){
-  show();cur=k;var all=subKs(),n=all.indexOf(k),cs=revCards(),h="",mine=cs.filter(function(c){return c.g===k});
-  $("dback").textContent="← Índice";$("dpos").textContent="Unidad "+(n+1)+" de "+all.length;
-  h+='<div class="uh"><div class="n">Unidad '+(n+1)+' de '+all.length+'</div><h2>'+esc(L[k])+'</h2><small>📖 '+esc(S[k])+' · '+mine.length+' conceptos</small><div class="dact"><button class="btn" style="margin:0" onclick="deepQuiz(\''+k+'\')">🎯 Ponerme a prueba de esta unidad</button></div></div>';
-  if(SUBJ==="eng")h+=conH(k);
-  if(SUBJ!=="teo")h+='<details open><summary>🧠 Guía del tema</summary>'+guiaH(k).replace(/<h3>[^<]*<\/h3>/,"")+'</details>';
-  var q=0;
-  cs.forEach(function(c,i){if(c.g!==k)return;q++;
-    h+='<div class="card"><div class="cn">Concepto '+q+' de '+mine.length+'</div><div class="ct">'+esc(c.t)+'</div><div class="sec"><span class="lb">Definición y regla</span>'+esc(c.def)+'</div><div class="sec">'+c.body+'</div>'+(window.mgHost?mgHost(c):"")+
-    '<div class="dact"><button onclick="deepSimple(this,'+i+')">💡 Explícamelo más simple</button><button onclick="deepQuiz(\''+k+'\')">🎯 Ponerme a prueba</button></div><div class="dsimple" style="display:none"></div></div>'});
-  h+='<div class="dnav">'+(n>0?'<button class="btn s" onclick="deepUnit(\''+all[n-1]+'\')">← Anterior</button>':'')+(n<all.length-1?'<button class="btn" onclick="deepUnit(\''+all[n+1]+'\')">Siguiente unidad →</button>':'<button class="btn" onclick="deepQuiz(\''+k+'\')">🎯 Ponerme a prueba</button>')+'</div>';
-  $("dc").innerHTML=h;if(window.mgInit)mgInit($("dc"));window.scrollTo(0,0)};
-window.deepSimple=function(btn,i){
-  var box=btn.parentNode.nextSibling;
-  if(box.style.display!=="none"){box.style.display="none";btn.textContent="💡 Explícamelo más simple";return}
-  var c=revCards()[i],k=c.g,o="";
-  if(SUBJ==="teo"){
-    o+='<h4>🧩 La idea en simple</h4><p>'+esc(c.def)+'.</p><h4>👀 Piénsalo así</h4><p>'+c.body+'</p>';
-    var otros=revCards().filter(function(x){return x.g===k&&x!==c}).slice(0,5).map(function(x){return esc(x.t)});
-    if(otros.length)o+='<h4>🔗 Va junto con</h4><p>'+otros.join(" · ")+'<br><small>Cada uno responde a una pregunta distinta dentro de “'+esc(L[k])+'”.</small></p>'}
+function h4(t){return "<h4>"+t+"</h4>"}
+/* contenido de un concepto, ordenado de lo más simple a lo más difícil */
+function cuerpo(c,item){
+  var q=c.q,h=h4("📘 Qué es")+"<p>"+esc(c.def)+"</p>",sol=q&&PEPSOL(q);
+  if(sol){
+    h+=h4("📝 Ejemplo")+'<p class="pp-txt">'+esc(q.q)+"</p>"+h4("🎯 Qué te piden y con qué datos")+"<p>"+esc(sol.d)+"</p>"+h4("🪜 Solución, paso a paso");
+    sol.s.forEach(function(s,n){h+='<div class="pst"><b>'+(n+1)+". "+esc(s[0])+"</b><p>"+esc(s[1])+'</p><p class="pp-mat">'+esc(s.length>3?s[2].replace("___",function(){return PEPfmt(s[3])}):s[2])+"</p></div>"});
+    h+=h4("✅ Respuesta")+"<p><b>"+esc(q.ans)+"</b></p>"}
+  else if(q&&q.w==="m"){
+    var ok=q.o.filter(function(o){return o.ok})[0];
+    h+=h4("📝 La pregunta")+"<p>"+esc(q.q)+"</p>"+h4("✅ La respuesta correcta")+"<p><b>"+esc(ok.t)+"</b></p>"+h4("🧠 Por qué")+"<p>"+esc(q.exp)+"</p>"+h4("⚠️ No te confundas");
+    q.o.filter(function(o){return !o.ok}).forEach(function(o){h+='<div class="pst"><b>❌ '+esc(o.t)+"</b><p>"+esc(o.x.why||"")+"</p></div>"})}
   else{
-    plain(guiaH(k)).querySelectorAll(".sec").forEach(function(sx){var t=(sx.querySelector("b")||{}).textContent||"";
-      if(/Por qué/i.test(t))return;
-      var ic=/Qué es/i.test(t)?"🧩 ":/Paso/i.test(t)?"🪜 ":/Error/i.test(t)?"⚠️ ":"💡 ";
-      o+='<h4>'+ic+esc(t)+'</h4>'+sx.innerHTML.replace(/^<b>[^<]*<\/b>(<br>)?/,"")});
-    o+='<h4>👀 Ahora mira el ejemplo con eso en mente</h4><p>'+c.body+'</p>'}
-  box.innerHTML=o;box.style.display="block";btn.textContent="🙈 Ocultar explicación"};
+    h+=h4("👀 Míralo en un ejemplo")+"<p>"+c.body+"</p>";
+    if(SUBJ==="teo"){var o=revCards().filter(function(x){return x.g===c.g&&x!==c}),j=revCards().filter(function(x){return x.g===c.g}).indexOf(c);
+      if(o.length){h+=h4("⚖️ No lo confundas con");[0,1].forEach(function(n){var x=o[(j+n)%o.length];if(x&&(n===0||o.length>1))h+='<div class="pst"><b>'+esc(x.t)+"</b><p>"+esc(x.def)+"</p></div>"})}}}
+  h+=window.mgHost?mgHost(c):"";
+  h+=h4("🗣️ Comprueba que lo entendiste")+"<p>"+(sol?"Toca «Resolverlo yo» y completa cada paso sin mirar la solución.":"Explica «"+esc(c.t)+"» con tus palabras, como a un compañero. Si te trabas, vuelve al ejemplo.")+"</p>";
+  return h}
+window.deepUnit=function(k){
+  show();cur=k;var all=subKs(),n=all.indexOf(k),cs=revCards(),mine=cs.filter(function(c){return c.g===k}),items=bank(SUBJ),h="",E=ld("pep1_ent");
+  var U=ld("pep1_ult");U[SUBJ]=k;sv("pep1_ult",U);
+  $("dback").textContent="← Índice";$("dpos").textContent="Unidad "+(n+1)+" de "+all.length;
+  h+='<div class="uh"><div class="n">Unidad '+(n+1)+' de '+all.length+'</div><h2>'+esc(L[k])+'</h2><small>📖 '+esc(S[k])+' · '+mine.length+' conceptos</small></div>';
+  var t=PEPSIMPLE(k);if(t)h+='<div class="card easy"><b>👋 De qué trata, en simple</b><p style="margin:6px 0 0">'+t+'</p></div>';
+  if(SUBJ!=="teo")h+='<details><summary>🧠 Guía del tema: por qué se hace así y errores típicos (toca para abrir)</summary>'+guiaH(k).replace(/<h3>[^<]*<\/h3>/,"")+'</details>';
+  if(SUBJ==="eng")h+=conH(k);
+  h+='<div id="dprog"></div>';
+  mine.forEach(function(c,i){h+='<details class="cp"><summary><i>'+(i+1)+'</i><span>'+esc(c.t)+'</span></summary><div class="cpb"></div></details>'});
+  h+='<div class="dnav">'+(n>0?'<button class="btn s" onclick="deepUnit(\''+all[n-1]+'\')">← Anterior</button>':'')+(n<all.length-1?'<button class="btn" onclick="deepUnit(\''+all[n+1]+'\')">Siguiente unidad →</button>':'')+'</div><button class="btn" style="width:100%" onclick="deepQuiz(\''+k+'\')">🎯 Ponerme a prueba de esta unidad</button>';
+  $("dc").innerHTML=h;
+  var ds=[].slice.call($("dc").querySelectorAll("details.cp"));
+  function pinta(){var E=ld("pep1_ent");$("dprog").innerHTML=barra(mine.filter(function(c){return E[key(c)]}).length,mine.length);ds.forEach(function(x,i){x.classList.toggle("ok",!!E[key(mine[i])])})}
+  ds.forEach(function(det,i){
+    var c=mine[i],item=items[cs.indexOf(c)];
+    function llenar(){
+      var b=det.querySelector(".cpb");if(b.firstChild)return;
+      b.innerHTML=cuerpo(c,item);
+      var a=document.createElement("div");a.className="dact";
+      function boton(t,fn){var x=document.createElement("button");x.textContent=t;x.onclick=fn;a.appendChild(x);return x}
+      if(c.q&&PEPSOL(c.q)){boton("🪜 Resolverlo yo",function(){pasoAPaso(c.q,item)});if(c.q.v)boton("🎲 Con otros números",function(){pasoAPaso(item.mk(),item)})}
+      var m=boton("",function(){var E=ld("pep1_ent");if(E[key(c)])delete E[key(c)];else E[key(c)]=1;sv("pep1_ent",E);est();pinta();
+        if(E[key(c)]){det.open=false;var s=ds[i+1];if(s){s.open=true;llenar.next[i+1]();s.scrollIntoView({block:"start"})}}});
+      function est(){var on=!!ld("pep1_ent")[key(c)];m.textContent=on?"✅ Entendido":"○ Ya lo entendí";m.className=on?"si":""}
+      est();b.appendChild(a);if(window.mgInit)mgInit(b)}
+    llenar.next=ds.next||(ds.next=[]);ds.next[i]=llenar;
+    det.addEventListener("toggle",function(){if(det.open)llenar()})});
+  pinta();
+  var first=mine.findIndex(function(c){return !E[key(c)]});if(first>=0){ds[first].open=true;ds.next[first]()}
+  window.scrollTo(0,0)};
 window.deepQuiz=function(k){d.style.display="none";quizTema(k)};
 ["openRev","openSubj","openQuiz","goHome","openProf"].forEach(function(n){var f=window[n];if(typeof f!=="function")return;window[n]=function(){d.style.display="none";cur=null;return f.apply(this,arguments)}});
 })()</script>
-<style>
-#deep .how{margin:0 0 14px;padding:12px 14px}#deep .how ol{margin:6px 0 0;padding-left:20px}#deep .how li{margin:4px 0}
-#deep .prog{height:8px;border-radius:6px;background:var(--bd);overflow:hidden;margin:8px 0 4px}#deep .prog i{display:block;height:100%;background:#2e9e5b}
-#deep .easy{border-left:5px solid var(--ac)}
-#deep .card.ok{border:2px solid #2e9e5b}
-#deep .dact button.si{border-color:#2e9e5b;color:#2e9e5b}
-</style>
-<script>(function(){
-var SIMPLE={"a": "Trata de qué hace un administrador (planear, organizar, dirigir y controlar) y de cómo saber si lo hace bien: lograr la meta y no desperdiciar recursos.", "b": "Trata de las habilidades que necesita un jefe y de cómo cambian según el nivel que ocupa en la empresa.", "c": "Trata de los distintos “papeles” que cumple un jefe en su día: representar, informar y decidir.", "d": "Trata de de dónde viene la administración y qué elementos fueron marcando sus distintas teorías.", "e": "Trata de mirar las cosas como un todo: partes conectadas que trabajan para un mismo fin.", "f": "Trata de las piezas de un sistema (lo que entra, se transforma y sale) aplicadas a una empresa.", "g": "Trata de cómo se comportan los sistemas: qué pasa cuando las partes se juntan o se desordenan.", "h": "Trata de cómo aparecen las ideas de negocio y cómo reconocer una buena oportunidad.", "i": "Trata de cómo se arma y funciona un equipo que emprende junto.", "j": "Trata de cómo una empresa crea valor para sus clientes y gana dinero con eso.", "k": "Trata de los 9 bloques del Canvas, un mapa de una sola hoja para dibujar un negocio."};
-window.PEPSIMPLE=function(k){return (GUIA[k]&&GUIA[k].i)||SIMPLE[k]||""};
-function ld(){try{return JSON.parse(localStorage.getItem("pep1_ent")||"{}")}catch(e){return{}}}
-function sv(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-function key(c){return SUBJ+"|"+c.g+"|"+c.t}
-function barra(a,t){return '<div class="prog"><i style="width:'+(t?Math.round(a/t*100):0)+'%"></i></div><small>'+a+' de '+t+' conceptos entendidos</small>'}
-var home=window.deepHome,unit=window.deepUnit;
-window.deepHome=function(){home.apply(this,arguments);
-  var dc=document.getElementById("dc"),E=ld(),cs=revCards(),ks=subKs(),n=cs.filter(function(c){return E[key(c)]}).length;
-  var u="";try{u=JSON.parse(localStorage.getItem("pep1_ult")||"{}")[SUBJ]||""}catch(e){}
-  var h='<div class="card how"><b>¿Cómo usar este repaso?</b><ol><li>Elige una unidad y lee <b>De qué trata</b>.</li><li>Lee cada concepto. Si cuesta, toca <b>Explícamelo más simple</b>.</li><li>Marca <b>Ya lo entendí</b> y al final ponte a prueba.</li></ol>'+barra(n,cs.length)+
-    (ks.indexOf(u)>=0?'<button class="btn" style="width:100%" onclick="deepUnit(\''+u+'\')">▶ Continuar: '+esc(L[u])+'</button>':'')+'</div>';
-  dc.querySelector(".cover").insertAdjacentHTML("afterend",h);
-  dc.querySelectorAll(".idx").forEach(function(b,i){var m=cs.filter(function(c){return c.g===ks[i]}),a=m.filter(function(c){return E[key(c)]}).length;
-    b.querySelector("small").textContent=a===m.length?"✅ Completa":a+" de "+m.length+" entendidos"})};
-window.deepUnit=function(k){unit.apply(this,arguments);
-  var dc=document.getElementById("dc"),cs=revCards(),mine=cs.filter(function(c){return c.g===k});
-  var U={};try{U=JSON.parse(localStorage.getItem("pep1_ult")||"{}")}catch(e){}U[SUBJ]=k;sv("pep1_ult",JSON.stringify(U));
-  var uh=dc.querySelector(".uh"),t=window.PEPSIMPLE(k);
-  uh.insertAdjacentHTML("afterend",(t?'<div class="card easy"><b>👋 De qué trata, en simple</b><p style="margin:6px 0 0">'+t+'</p></div>':'')+'<div id="dprog"></div>');
-  var g=dc.querySelector("details");if(g){g.open=false;g.querySelector("summary").textContent="🪜 Cómo se resuelve, paso a paso (toca para abrir)"}
-  function pinta(){var E=ld();document.getElementById("dprog").innerHTML=barra(mine.filter(function(c){return E[key(c)]}).length,mine.length)}
-  var tarjetas=[].filter.call(dc.querySelectorAll(".card"),function(x){return x.querySelector(".cn")});
-  tarjetas.forEach(function(card,i){var c=mine[i];card.querySelector(".lb").textContent="Qué es";
-    var secs=card.querySelectorAll(".sec");if(secs[1])secs[1].insertAdjacentHTML("afterbegin",'<span class="lb">Míralo en un ejemplo</span>');
-    var b=document.createElement("button");
-    function est(){var on=!!ld()[key(c)];b.textContent=on?"✅ Entendido":"○ Ya lo entendí";b.className=on?"si":"";card.classList.toggle("ok",on)}
-    b.onclick=function(){var E=ld();if(E[key(c)])delete E[key(c)];else E[key(c)]=1;sv("pep1_ent",JSON.stringify(E));est();pinta()};
-    card.querySelector(".dact").appendChild(b);est()});
-  pinta()};
-var simp=window.deepSimple;
-window.deepSimple=function(btn,i){simp.apply(this,arguments);var box=btn.parentNode.nextSibling;
-  if(box.style.display!=="none")box.insertAdjacentHTML("beforeend",'<h4>🗣️ Comprueba que lo entendiste</h4><p>Cierra los ojos y explica “'+esc(revCards()[i].t)+'” con tus palabras, como si se lo contaras a un amigo. Si te trabas, vuelve a leer el ejemplo.</p>')};
-})()</script>
 <script>/* ===== NOVEDADES: pantalla que aparece una vez después de actualizar ===== */
 (function(){try{
-var CL={"0.5.1":{"t":"PEPtalk 0.5.1","n":["⚡ <b>Más fluida</b>: mejor respuesta al tocar y al deslizar la pantalla.","📱 <b>Más compatible</b>: corregido un error en iPhone y iPad con iOS antiguo.","🆕 Las novedades muestran <b>solo lo de esta actualización</b>.","🪜 <b>Paso a paso</b> en ejercicios de mate: cuando te equivocas y en Repaso profundo.","👀 Quiz y repaso <b>más fáciles de leer</b>.","🎵 <b>Reproductor de YouTube</b> (con internet): actívalo en Mi perfil.","💻 La app <b>se ajusta a tu pantalla</b>: celular, tablet o PC.","🟢 También puedes escuchar con <b>Spotify</b> desde Mi perfil."]}};
+var CL={"0.5.2":{"t":"PEPtalk 0.5.2","n":["📚 <b>Repaso profundo renovado</b>: un concepto a la vez, con ejemplos largos y explicados.","🪜 <b>Paso a paso más claro</b>: cada paso dice qué se hace y por qué.","⌨️ Arreglado el <b>teclado</b> en el paso a paso.","⏱️ Nuevos ejercicios de <b>razón de cambio en el tiempo</b>."]},"0.5.1":{"t":"PEPtalk 0.5.1","n":["⚡ <b>Más fluida</b>: mejor respuesta al tocar y al deslizar la pantalla.","📱 <b>Más compatible</b>: corregido un error en iPhone y iPad con iOS antiguo.","🆕 Las novedades muestran <b>solo lo de esta actualización</b>.","🪜 <b>Paso a paso</b> en ejercicios de mate: cuando te equivocas y en Repaso profundo.","👀 Quiz y repaso <b>más fáciles de leer</b>.","🎵 <b>Reproductor de YouTube</b> (con internet): actívalo en Mi perfil.","💻 La app <b>se ajusta a tu pantalla</b>: celular, tablet o PC.","🟢 También puedes escuchar con <b>Spotify</b> desde Mi perfil."]}};
 var MIA=document.querySelector('meta[name="app-version"]').content;
 function vc(a,b){function n(v){return String(v||"0").replace(/^0\.6\.([0-2])$/,function(m,x){return"0.5.0."+(+x+1)}).split(".")}a=n(a);b=n(b);for(var i=0;i<Math.max(a.length,b.length);i++){var x=+a[i]||0,y=+b[i]||0;if(x!==y)return x>y?1:-1}return 0}
 function g(k){try{return localStorage.getItem(k)||""}catch(e){return ""}}
@@ -2640,41 +2661,570 @@ var hm=document.getElementById("home");if(hm){var a=document.createElement("p");
 .pp-ov{position:fixed;top:0;right:0;bottom:0;left:0;z-index:140;background:var(--bg);color:var(--tx);overflow:auto;overscroll-behavior:contain;padding:calc(12px + env(safe-area-inset-top,0px)) 14px calc(24px + env(safe-area-inset-bottom,0px))}
 .pp-in{max-width:620px;margin:0 auto}.pp-in input{width:100%;box-sizing:border-box;font:inherit;font-size:18px;padding:12px;border-radius:12px;border:2px solid var(--bd);background:var(--bg);color:var(--tx)}
 </style>
+<script>/* Soluciones explicadas paso a paso. Cada paso: [título, explicación sencilla, operación (con ___ si se pregunta), número que va en ___] */
+(function(){
+var p=function(n){return n<0?"("+n+")":""+n};
+var R=function(d,s){return{d:d,s:s}};
+var S={};
+/* ---------- ÁLGEBRA ---------- */
+S["Parámetros libres"]=function(){return R("Te piden cuántas variables quedan «libres». Datos: ρ(A)=ρ(A|B)=2 y hay 4 incógnitas.",[
+["Revisar que el sistema tenga solución","El rango de A y el de la matriz ampliada (A|B) son iguales. Eso significa que no aparece ninguna contradicción, así que el sistema sí tiene solución.","ρ(A) = ρ(A|B) = 2"],
+["Comparar el rango con las incógnitas","El rango dice cuántas ecuaciones aportan información nueva. Hay 4 incógnitas pero solo ___ ecuaciones útiles, así que no alcanza para fijarlas todas.","Ecuaciones útiles = ρ = ___",2],
+["Contar las libres","Cada ecuación útil permite despejar una variable. Las que sobran se pueden elegir como quieras.","Libres = incógnitas − ρ = 4 − 2 = ___",2],
+["Interpretar","Como puedes darles cualquier valor real a esas 2 variables, hay infinitas soluciones.","Ejemplo: z = s, w = t, y de ahí salen x e y."]])};
+S["Valor de k con infinitas soluciones"]=function(q){var v=q.v,m=v.m,c=v.p;return R("Buscas el número k que hace que las dos ecuaciones digan exactamente lo mismo.",[
+["Escribir la matriz ampliada","Se anotan solo los números: coeficientes de x, de y, y al final el resultado.","F₁ = (1  "+m+" | "+c+")     F₂ = (2  "+2*m+" | k)"],
+["Mirar cómo se relacionan las filas","Los coeficientes de la segunda fila son los de la primera multiplicados por un número.","F₂ tiene los coeficientes de F₁ multiplicados por ___",2],
+["Hacer cero abajo","Restamos 2 veces la fila 1 a la fila 2. Así desaparece la x en la segunda ecuación (y aquí también la y).","F₂ − 2F₁ = (2−2   "+2*m+"−2·"+m+" | k−2·"+c+") = (0  0 | k − ___)",2*c],
+["Leer la última fila","La fila dice 0 = k − "+2*c+". Para que no sea una contradicción, el lado derecho también tiene que ser 0.","k − "+2*c+" = 0   →   k = ___",2*c],
+["Comprobar","Con k = "+2*c+" queda 0 = 0: hay una sola ecuación útil para 2 incógnitas (infinitas soluciones). Con otro k quedaría 0 = algo distinto de 0 (sin solución).","ρ(A) = ρ(A|B) = 1 < 2"]])};
+S["Sin solución (caso directo)"]=function(){return R("Te piden cuántas soluciones tiene x + y = 2 ; 2x + 2y = 5.",[
+["Escribir la matriz ampliada","Solo los coeficientes y el resultado de cada ecuación.","F₁ = (1 1 | 2)     F₂ = (2 2 | 5)"],
+["Eliminar la x de la fila 2","Restamos dos veces la fila 1. En el último número queda 5 − 2·2.","F₂ − 2F₁ = (0 0 | ___)",1],
+["Leer lo que dice esa fila","La fila significa 0·x + 0·y = 1. Ningún par de números puede lograrlo.","0 = 1  →  ¡contradicción!"],
+["Concluir con los rangos","A tiene 1 fila no nula y (A|B) tiene 2. Como son distintos, el sistema es incompatible: no tiene ninguna solución.","ρ(A) = 1 ≠ ρ(A|B) = 2"]])};
+S["Sistema con parámetro m (P1)"]=function(){return R("Te dicen cómo queda la última fila y preguntan cuántas soluciones hay cuando m = 10.",[
+["Reemplazar m = 10","En la última fila aparece 10 − m. Se calcula con el valor dado.","10 − m = 10 − 10 = ___",0],
+["Escribir la fila resultante","El lado derecho es el dato b = −81/19, que no es cero.","(0  0  0 | −81/19)"],
+["Traducir la fila a ecuación","Dice 0x + 0y + 0z = −81/19. El lado izquierdo siempre vale 0, así que es imposible.","0 = −81/19   (falso)"],
+["Concluir","A tiene 2 filas no nulas y (A|B) tiene 3. Los rangos son distintos, entonces no hay solución.","ρ(A) = 2 ≠ ρ(A|B) = 3"]])};
+S["Valores de m con solución única (P1)"]=function(){return R("Ahora te preguntan para qué valores de m el sistema tiene exactamente una solución.",[
+["Recordar la condición","Solución única: los dos rangos deben ser iguales al número de incógnitas, que aquí es 3.","ρ(A) = ρ(A|B) = ___",3],
+["Mirar el pivote de la última fila","Para tener la tercera fila útil, el número 10 − m no puede ser cero.","10 − m ≠ 0"],
+["Despejar m","Se despeja como una ecuación, pero con ≠.","m ≠ ___",10],
+["Escribir la respuesta","Sirve cualquier número real excepto ese. Con m = 10 ya vimos que no hay solución.","m ∈ ℝ \\ {10}"]])};
+S["Parámetro m en det(A) (P2)"]=function(){return R("Buscas el valor de m que hace que A NO tenga inversa. Dato: det(A) = −(m+2)².",[
+["Recordar la regla","Una matriz tiene inversa solo si su determinante es distinto de cero. Por lo tanto, NO la tiene cuando vale cero.","det(A) = ___",0],
+["Plantear la ecuación","Se iguala la expresión del determinante a cero.","−(m+2)² = 0"],
+["Resolver","Un cuadrado vale cero solo si lo de adentro vale cero.","m + 2 = 0   →   m = ___",-2],
+["Interpretar","Para m = −2 no hay inversa. Para cualquier otro m, sí la hay.","A invertible ⇔ m ≠ −2"]])};
+S["Determinante de A (m=0)"]=function(){return R("Calcular det(A) con A = (0 0 2; −2 4 0; 0 1 −1), filas separadas por «;».",[
+["Elegir la fila más fácil","La fila 1 tiene dos ceros, así que solo un término de la suma sobrevive.","Fila 1 = (0  0  2)"],
+["Signo del lugar (1,3)","El signo de cada lugar es (−1) elevado a fila + columna. Aquí 1 + 3 = 4, que es par.","(−1)⁴ = ___",1],
+["Sacar el menor","Se tapa la fila 1 y la columna 3. Queda la matriz 2×2 (−2 4; 0 1). Su determinante es diagonal principal menos la otra.","(−2)·1 − 4·0 = ___",-2],
+["Multiplicar todo","Número × signo × menor.","det(A) = 2 · 1 · (−2) = ___",-4],
+["Revisar","Coincide con la fórmula −(m+2)² para m = 0: −(2)² = −4. Y como no es 0, A tiene inversa.","✔"]])};
+S["Inversa por Gauss-Jordan"]=function(){return R("Hallar A⁻¹ formando (A | I) y transformando la izquierda en la identidad. Te piden la fila 3 del resultado.",[
+["Armar (A | I)","A la izquierda va A y a la derecha la identidad.","F₁ (0 0 2 | 1 0 0)\nF₂ (−2 4 0 | 0 1 0)\nF₃ (0 1 −1 | 0 0 1)"],
+["Ordenar las filas","Se necesita un número distinto de 0 arriba a la izquierda. Ponemos F₂ primero, luego F₃ y al final la antigua F₁.","F₁ (−2 4 0 | 0 1 0)\nF₂ (0 1 −1 | 0 0 1)\nF₃ (0 0 2 | 1 0 0)"],
+["Dejar un 1 en la fila 3","Se divide toda la fila 3 por 2 (los dos lados).","F₃ ÷ 2 = (0 0 1 | ___ 0 0)",0.5],
+["Limpiar la columna 3","A la fila 2 le sumamos la fila 3 para eliminar el −1.","F₂ + F₃ = (0 1 0 | 1/2 0 1)"],
+["Dejar un 1 en la fila 1","Se divide la fila 1 por −2.","F₁ ÷ (−2) = (1 −2 0 | 0 −1/2 0)"],
+["Limpiar la columna 2","A la fila 1 le sumamos 2 veces la fila 2.","F₁ + 2F₂ = (1 0 0 | 1 −1/2 ___)",2],
+["Leer la inversa","La izquierda ya es la identidad, así que la derecha es A⁻¹. La fila 3 es (1/2  0  0).","A⁻¹ = (1 −1/2 2; 1/2 0 1; 1/2 0 0)"]])};
+S["Inversa 2×2"]=function(q){var v=q.v;return R("Hallar la inversa de (a b; c d) con a="+v.a+", b="+v.b+", c="+v.c+", d="+v.d+".",[
+["Multiplicar la diagonal principal","Son los números de arriba-izquierda y abajo-derecha.","a·d = "+v.a+"·"+v.d+" = ___",v.a*v.d],
+["Multiplicar la otra diagonal","Arriba-derecha por abajo-izquierda.","b·c = "+v.b+"·"+v.c+" = ___",v.b*v.c],
+["Restar: el determinante","Si da 0 no existe inversa. Si no, seguimos.","det = "+v.a*v.d+" − "+v.b*v.c+" = ___",v.D],
+["Armar la matriz cambiada","Se intercambian a y d, y a b y c solo se les cambia el signo (no se mueven).","("+v.d+"  "+(-v.b)+"; "+(-v.c)+"  "+v.a+")"],
+["Dividir por el determinante","Cada uno de los 4 números se multiplica por 1/det.","A⁻¹ = (1/"+p(v.D)+") · ("+v.d+" "+(-v.b)+"; "+(-v.c)+" "+v.a+")"],
+["Escribir el resultado","Esas son las cuatro entradas, leídas por filas.",q.ans]])};
+S["Determinante de la inversa"]=function(){return R("Sabes que det(A) = 4 y quieres det(A⁻¹).",[
+["Partir de la definición de inversa","Una matriz por su inversa da la identidad.","A · A⁻¹ = I"],
+["Aplicar determinante a ambos lados","El determinante de un producto es el producto de los determinantes, y det(I) = 1.","det(A) · det(A⁻¹) = ___",1],
+["Reemplazar el dato","det(A) es 4.","4 · det(A⁻¹) = 1"],
+["Despejar","El 4 pasa dividiendo.","det(A⁻¹) = 1/4 = ___",0.25]])};
+S["Valor de k que anula el determinante"]=function(){return R("Buscar k para que (1 2; 2 k) no tenga inversa.",[
+["Condición","No hay inversa cuando el determinante es cero.","det = 0"],
+["Calcular el determinante","Diagonal principal menos la otra. La segunda diagonal es 2·2.","det = 1·k − 2·2 = k − ___",4],
+["Igualar a cero y despejar","El 4 pasa sumando.","k − 4 = 0   →   k = ___",4],
+["Comprobar","Con k = 4 la fila 2 (2 4) es el doble de la fila 1 (1 2): filas repetidas en proporción, determinante 0.","✔"]])};
+S["Determinante de B (P3)"]=function(){return R("Dato: det(B⁻¹) = 3. Buscas det(B).",[
+["Recordar la relación","Los determinantes de una matriz y su inversa son números recíprocos.","det(B) · det(B⁻¹) = ___",1],
+["Reemplazar","Se pone el dato.","det(B) · 3 = 1"],
+["Despejar","El 3 pasa dividiendo.","det(B) = ___",1/3]])};
+S["Determinante de C⁻¹ (P3)"]=function(){return R("Dato: det(C) = 1/9. Buscas det(C⁻¹).",[
+["Recordar la regla","El determinante de la inversa es 1 dividido por el determinante.","det(C⁻¹) = 1 / det(C)"],
+["Reemplazar","Queda una fracción dentro de otra.","1 / (1/9)"],
+["Resolver","Dividir por 1/9 es lo mismo que multiplicar por 9.","1 · 9 = ___",9]])};
+S["Propiedades con potencias"]=function(){return R("A es 3×3 con det(A) = −3. Buscas det(A²).",[
+["Escribir A² como producto","A² significa A multiplicada por sí misma.","det(A²) = det(A · A)"],
+["Separar los determinantes","El determinante de un producto es el producto.","det(A) · det(A)"],
+["Reemplazar y multiplicar","Menos por menos da más.","(−3) · (−3) = ___",9]])};
+S["Escalar por matriz"]=function(q){var v=q.v;return R("A es 3×3, det(A) = "+v.k+". Buscas det("+v.m+"A).",[
+["Entender qué hace multiplicar la matriz",v.m+"A multiplica TODOS los números, o sea las 3 filas.","Filas multiplicadas por "+v.m+": ___",3],
+["Cada fila aporta un factor","Cada fila multiplicada hace que el determinante se multiplique por "+v.m+" una vez.","det("+v.m+"A) = "+v.m+"³ · det(A)"],
+["Calcular la potencia","Ojo: no es "+v.m+"·3, es "+v.m+"·"+v.m+"·"+v.m+".",v.m+"³ = ___",Math.pow(v.m,3)],
+["Multiplicar por det(A)","Cuida el signo.",Math.pow(v.m,3)+" · "+p(v.k)+" = ___",Math.pow(v.m,3)*v.k]])};
+S["Ecuación con matrices (P3)"]=function(){return R("C⁻¹ = 3A²Bᵗ (3×3), det(B) = 1/3, det(C⁻¹) = 9. Buscas det(A).",[
+["Aplicar determinante a los dos lados","Así pasamos de una ecuación de matrices a una de números.","det(C⁻¹) = det(3A²Bᵗ)"],
+["Sacar el 3","En una matriz 3×3 el escalar sale elevado a 3.","3³ = ___",27],
+["Separar el producto","det(A²) = det(A)², y la traspuesta no cambia el determinante: det(Bᵗ) = det(B).","9 = 27 · det(A)² · det(B)"],
+["Reemplazar det(B)","27 multiplicado por 1/3.","27 · 1/3 = ___",9],
+["Despejar det(A)²","Queda 9 = 9 · det(A)².","det(A)² = ___",1],
+["Sacar la raíz","Hay dos números cuyo cuadrado es 1.","det(A) = 1  ó  det(A) = −1"]])};
+S["Matriz triangular"]=function(){return R("Calcular det(2 5 1; 0 −3 4; 0 0 5).",[
+["Mirar la forma","Debajo de la diagonal hay solo ceros: es triangular.","diagonal: 2, −3, 5"],
+["Usar el atajo","En una triangular el determinante es el producto de la diagonal. Primero los dos primeros.","2 · (−3) = ___",-6],
+["Multiplicar el último","Por el tercer número de la diagonal.","(−6) · 5 = ___",-30]])};
+S["Determinante 2×2"]=function(q){var v=q.v;return R("Calcular el determinante de ("+v.a+" "+v.b+"; "+v.c+" "+v.d+").",[
+["Diagonal principal","De arriba-izquierda a abajo-derecha.",p(v.a)+" · "+p(v.d)+" = ___",v.a*v.d],
+["Diagonal secundaria","De arriba-derecha a abajo-izquierda.",p(v.b)+" · "+p(v.c)+" = ___",v.b*v.c],
+["Restar en ese orden","Principal menos secundaria. Restar un negativo es sumar.",p(v.a*v.d)+" − "+p(v.b*v.c)+" = ___",v.a*v.d-v.b*v.c]])};
+S["Cofactor C₂₃"]=function(){return R("Cofactor C₂₃ de A = (1 2 3; 4 5 6; 7 8 10): fila 2, columna 3.",[
+["Tapar fila y columna","Se borra la fila 2 (4 5 6) y la columna 3 (3, 6, 10).","Queda (1 2; 7 8)"],
+["Determinante de lo que queda","Ese es el menor M₂₃.","1·8 − 2·7 = ___",-6],
+["Ver el signo","Es (−1) elevado a 2+3 = 5, que es impar.","(−1)⁵ = ___",-1],
+["Multiplicar signo por menor","Menos por menos da más.","C₂₃ = (−1)·(−6) = ___",6]])};
+S["Cofactor desde la adjunta (P4)"]=function(){return R("Tienes Adj(A) = (−4 0 −2; 0 −2 −1; 0 0 2) y quieres el cofactor C₃₂.",[
+["Recordar qué es la adjunta","Es la matriz de cofactores traspuesta: filas y columnas cambiadas.","Adj(A) = Cᵗ"],
+["Invertir los índices","C₃₂ (fila 3, columna 2) quedó en la adjunta en la fila 2, columna…","(Adj A) fila 2, columna ___",3],
+["Leer ese número","La fila 2 es (0  −2  −1).","C₃₂ = ___",-1]])};
+S["Adjunta 2×2"]=function(q){var v=q.v;return R("Hallar Adj(A) con A = ("+v.a+" "+v.b+"; "+v.c+" "+v.d+").",[
+["Cofactor C₁₁","Tapa fila 1 y columna 1: queda el número de abajo a la derecha. Signo +.","C₁₁ = ___",v.d],
+["Cofactor C₁₂","Queda el número c, pero con signo cambiado.","C₁₂ = −("+v.c+") = ___",-v.c],
+["Cofactor C₂₁","Queda el número b, con signo cambiado.","C₂₁ = −("+v.b+") = ___",-v.b],
+["Cofactor C₂₂","Queda a, con signo +.","C₂₂ = ___",v.a],
+["Trasponer","La fila 1 de cofactores pasa a ser la columna 1.","C = ("+v.d+" "+(-v.c)+"; "+(-v.b)+" "+v.a+")  →  Adj = ("+v.d+" "+(-v.b)+"; "+(-v.c)+" "+v.a+")"]])};
+S["Determinante de la adjunta"]=function(){return R("A es 3×3 con det(A) = 2. Buscas det(Adj A).",[
+["Recordar la regla","Para una matriz n×n, el determinante de la adjunta es det(A) elevado a n−1.","det(Adj A) = det(A)ⁿ⁻¹"],
+["Identificar n","La matriz es 3×3.","n − 1 = ___",2],
+["Calcular","Se eleva el 2.","2² = ___",4]])};
+S["Cramer 2×2"]=function(q){var v=q.v;return R("Resolver el sistema con Cramer. a="+v.a+", b="+v.b+", c="+v.c+", d="+v.d+"; resultados e="+v.e+" y f="+v.f+".",[
+["Determinante del sistema Δ","Solo con los coeficientes de x e y: a·d − b·c.","Δ = "+p(v.a)+"·"+p(v.d)+" − "+p(v.b)+"·"+p(v.c)+" = ___",v.D],
+["Determinante Δx","Se reemplaza la columna de x por los resultados e, f.","Δx = "+p(v.e)+"·"+p(v.d)+" − "+p(v.b)+"·"+p(v.f)+" = ___",v.Dx],
+["Determinante Δy","Ahora se reemplaza la columna de y.","Δy = "+p(v.a)+"·"+p(v.f)+" − "+p(v.e)+"·"+p(v.c)+" = ___",v.Dy],
+["Calcular x","x es Δx dividido por Δ.","x = "+p(v.Dx)+" / "+p(v.D)+" = ___",v.x],
+["Calcular y","Lo mismo con Δy.","y = "+p(v.Dy)+" / "+p(v.D)+" = ___",v.y],
+["Comprobar","Reemplaza en la primera ecuación: debe dar "+v.e+".",p(v.a)+"·"+p(v.x)+" + "+p(v.b)+"·"+p(v.y)+" = "+v.e+" ✔"]])};
+S["Cramer 3×3 (P4b)"]=function(){return R("Ya te dan det(A)=1 y los tres determinantes con columnas cambiadas: 2, 7 y −4.",[
+["Regla de Cramer","Cada incógnita es el determinante de su columna cambiada dividido por det(A).","xᵢ = det(Aᵢ)/det(A)"],
+["x","Columna 1 cambiada.","x = 2/1 = ___",2],
+["y","Columna 2 cambiada.","y = 7/1 = ___",7],
+["z","Columna 3 cambiada. El signo se mantiene.","z = −4/1 = ___",-4]])};
+S["Cramer con Δ dados"]=function(){return R("Δ = 3, Δx = 6, Δy = −9, Δz = 0.",[
+["Verificar que se puede usar","Cramer solo sirve si Δ no es cero.","Δ = 3 ≠ 0 ✔"],
+["x","Δx dividido por Δ.","6 / 3 = ___",2],
+["y","Δy dividido por Δ.","−9 / 3 = ___",-3],
+["z","Cero dividido por algo distinto de cero es cero (sí hay solución).","0 / 3 = ___",0]])};
+/* ---------- MICROECONOMÍA ---------- */
+S["Equilibrio de mercado"]=function(q){var v=q.v;return R("Buscas el precio donde lo que se quiere comprar es igual a lo que se quiere vender.",[
+["Plantear la igualdad","En equilibrio Qd = Qs.",v.a+" − "+v.b+"P = "+v.c+" + "+v.d+"P"],
+["Juntar los números","Pasamos el "+v.c+" al otro lado restando.",v.a+" − "+v.c+" = ___",v.a-v.c],
+["Juntar las P","−"+v.b+"P pasa al otro lado sumando.",v.b+"P + "+v.d+"P = ___ P",v.b+v.d],
+["Despejar P","Se divide.","P = "+(v.a-v.c)+" / "+(v.b+v.d)+" = ___",v.P],
+["Hallar la cantidad","Se reemplaza P en cualquiera de las dos; usamos la oferta.","Q = "+v.c+" + "+v.d+"·"+v.P+" = ___",v.Q],
+["Comprobar con la demanda","Debe dar lo mismo.",v.a+" − "+v.b+"·"+v.P+" = "+v.Q+" ✔"]])};
+S["Escasez con precio máximo"]=function(q){var v=q.v;return R("El precio no puede pasar de $"+v.Pm+". Quieres saber cuántas unidades faltan.",[
+["Cuánto quieren comprar","Se reemplaza P = "+v.Pm+" en la demanda.","Qd = "+v.a+" − "+v.b+"·"+v.Pm+" = ___",v.qd],
+["Cuánto quieren vender","Se reemplaza el mismo precio en la oferta.","Qs = "+v.c+" + "+v.d+"·"+v.Pm+" = ___",v.qs],
+["Comparar","Como el precio está bajo el equilibrio, se quiere comprar más de lo que se vende.",v.qd+" > "+v.qs],
+["Calcular la escasez","Lo que falta es la diferencia.",v.qd+" − "+v.qs+" = ___",v.qd-v.qs]])};
+S["Elasticidad-precio puntual"]=function(q){var v=q.v;return R("Medir cuánto reacciona la cantidad ante el precio justo en P = "+v.P+".",[
+["Hallar la cantidad en ese precio","Se reemplaza en la demanda.","Q = "+v.a+" − "+v.b+"·"+v.P+" = ___",v.Q],
+["Hallar la pendiente","Es el número que acompaña a P, con su signo.","ΔQ/ΔP = ___",-v.b],
+["Aplicar la fórmula","Ed = (P/Q) · (ΔQ/ΔP).","Ed = ("+v.P+"/"+v.Q+") · (−"+v.b+")"],
+["Calcular","Primero multiplica y después divide.","Ed = ___",-v.k],
+["Interpretar","Se mira el valor sin signo: "+v.k+". "+(v.k>1?"Es mayor que 1: demanda elástica.":"Es igual a 1: elasticidad unitaria."),"Si el precio sube 1%, la cantidad baja "+v.k+"%."]])};
+S["Excedente del consumidor"]=function(q){var v=q.v;return R("Calcular el área del triángulo entre la demanda y el precio $"+v.P+".",[
+["Cantidad comprada (base)","Se reemplaza el precio en la demanda.","Q = "+2*v.M+" − 2·"+v.P+" = ___",v.Q],
+["Precio máximo","Es el precio donde nadie compra: Q = 0.","0 = "+2*v.M+" − 2P  →  P = ___",v.M],
+["Altura","Lo que estaban dispuestos a pagar menos lo que pagan.",v.M+" − "+v.P+" = ___",v.M-v.P],
+["Área del triángulo","Base por altura dividido 2.","½ · "+v.Q+" · "+(v.M-v.P)+" = ___",(v.M-v.P)*(v.M-v.P)]])};
+S["Impuesto por unidad"]=function(){return R("Qd = 100 − 2P, Qs = 20 + 3P, impuesto de $5 por unidad. Buscas cuánto recauda el Estado.",[
+["Entender el impuesto","El consumidor paga Pc, pero el productor se queda con 5 menos: Pc − 5.","Qs = 20 + 3(Pc − 5)"],
+["Ordenar la nueva oferta","Se multiplica el paréntesis: 3·(−5) = −15.","Qs = ___ + 3Pc",5],
+["Nuevo equilibrio","Se iguala con la demanda y se junta las Pc.","100 − 2Pc = 5 + 3Pc  →  95 = 5Pc  →  Pc = ___",19],
+["Nueva cantidad","Se reemplaza en la demanda.","Q = 100 − 2·19 = ___",62],
+["Recaudación","Impuesto por cada unidad vendida.","5 · 62 = ___",310]])};
+S["Elasticidad-renta (fideos)"]=function(){return R("El ingreso sube de 600.000 a 800.000 y el consumo baja de 12 a 8.",[
+["Cambio en la cantidad","Final menos inicial.","ΔQ = 8 − 12 = ___",-4],
+["Cantidad promedio","En elasticidad arco se divide por el promedio.","(12 + 8)/2 = ___",10],
+["Cambio porcentual de Q","Cambio dividido por promedio.","%ΔQ = −4/10 = ___",-0.4],
+["Cambio porcentual del ingreso","Sube 200.000 sobre un promedio de 700.000.","%ΔM = 200/700 = 2/7 ≈ 0,2857"],
+["Dividir","Elasticidad = %ΔQ / %ΔM.","Er = −0,4 / (2/7) = ___",-1.4],
+["Interpretar","Es negativa: cuando sube el ingreso consume menos. Es un bien inferior.","Er < 0 → inferior"]])};
+S["TMS en una canasta"]=function(q){var v=q.v;return R("Con U = x·y, hallar la TMS en (x, y) = ("+v.x+", "+v.y+").",[
+["Utilidad marginal de x","Se deriva U respecto de x (y se trata como número).","UMx = y = ___",v.y],
+["Utilidad marginal de y","Ahora respecto de y.","UMy = x = ___",v.x],
+["Dividir","TMS = UMx / UMy.",v.y+" / "+v.x+" = ___",v.k],
+["Interpretar","Para tener 1 unidad más de x está dispuesto a dejar "+v.k+" de y sin perder utilidad.","TMS = "+v.k]])};
+S["Canasta óptima Cobb-Douglas"]=function(q){var v=q.v;return R("Gastar $"+v.M+" para lograr la mayor utilidad U = x·y, con Px = "+v.Px+" y Py = "+v.Py+".",[
+["Condición de óptimo","La TMS (y/x) debe ser igual al cociente de precios.","y/x = "+v.Px+"/"+v.Py],
+["Consecuencia","Al combinarlo con el presupuesto, con U = xy se gasta la mitad del dinero en cada bien.","Mitad del ingreso = "+v.M+"/2 = ___",v.M/2],
+["Cantidad de x","La mitad del dinero dividida por el precio de x.","x = "+v.M/2+" / "+v.Px+" = ___",v.x],
+["Cantidad de y","La otra mitad dividida por el precio de y.","y = "+v.M/2+" / "+v.Py+" = ___",v.y],
+["Comprobar el gasto","Debe sumar todo el ingreso.",v.Px+"·"+v.x+" + "+v.Py+"·"+v.y+" = "+v.M+" ✔"]])};
+S["Interceptos del presupuesto"]=function(q){var v=q.v;return R("Cuánto se puede comprar de cada bien si se gasta todo en uno solo. M="+v.M+", Px="+v.Px+", Py="+v.Py+".",[
+["Escribir la recta","Lo gastado en x más lo gastado en y es el ingreso.",v.Px+"·x + "+v.Py+"·y = "+v.M],
+["Intercepto de x","Si no compras y (y = 0), todo va a x.","x = "+v.M+" / "+v.Px+" = ___",v.M/v.Px],
+["Intercepto de y","Si no compras x (x = 0), todo va a y.","y = "+v.M+" / "+v.Py+" = ___",v.M/v.Py],
+["Dibujar","Une esos dos puntos con una recta: esa es la restricción presupuestaria.","("+v.M/v.Px+", 0) y (0, "+v.M/v.Py+")"]])};
+S["Complementos perfectos"]=function(){return R("U = min{2x, y}, M = 10.000, pan $500 y vienesa $1.000.",[
+["Encontrar la proporción","Con min no conviene que sobre nada: las dos partes deben ser iguales.","2x = y  →  por cada pan, ___ vienesas",2],
+["Escribir el presupuesto","Gasto en pan más gasto en vienesas.","500x + 1.000y = 10.000"],
+["Reemplazar y = 2x","Así queda una sola incógnita.","500x + 2.000x = ___ x",2500],
+["Despejar x","Dividir el ingreso.","x = 10.000 / 2.500 = ___",4],
+["Hallar y","Usar la proporción.","y = 2·4 = ___",8]])};
+S["Sustitutos perfectos"]=function(){return R("U = x + 2y, M = 12.000, café $1.000 y bebida $1.500.",[
+["Utilidad por peso del café","Cada café da 1 de utilidad y cuesta 1.000.","1/1.000 = 0,001"],
+["Utilidad por peso de la bebida","Cada bebida da 2 y cuesta 1.500.","2/1.500 ≈ 0,00133"],
+["Comparar","La bebida rinde más por cada peso, así que se gasta todo en ella y nada en café.","0,00133 > 0,001"],
+["Cuántas bebidas","Todo el ingreso dividido por su precio.","12.000 / 1.500 = ___",8]])};
+S["Pizzas y bebidas (Ayud. III)"]=function(){return R("U = x·y, M = 12.000, bebida $1.000, la pizza sube a $6.000.",[
+["Regla para U = xy","La mitad del ingreso va a cada bien.","12.000 / 2 = ___",6000],
+["Pizzas","La mitad dividida por el precio nuevo.","x = 6.000 / 6.000 = ___",1],
+["Bebidas","La otra mitad dividida por su precio.","y = 6.000 / 1.000 = ___",6],
+["Comparar con antes","Antes x = 6.000/3.000 = 2 e y = 6. Bajan las pizzas; las bebidas no cambian.","(2, 6) → (1, 6)"]])};
+S["Demanda individual"]=function(q){var v=q.v;return R("Con U = x·y, M = "+v.M+" y Px = "+v.Px+", hallar cuánto x compra.",[
+["Regla para U = xy","La mitad del dinero va a x.",v.M+" / 2 = ___",v.M/2],
+["Dividir por el precio","Cuántas unidades alcanzan.","x = "+v.M/2+" / "+v.Px+" = ___",v.M/2/v.Px],
+["Qué significa","Este es un punto de la demanda: a ese precio, esa cantidad. Si cambias Px y repites, dibujas la curva.","(Px, x) = ("+v.Px+", "+v.M/2/v.Px+")"]])};
+S["Canasta inicial (Ayud. V)"]=function(){return R("M = 80.000, ambos bienes a $4.000 y U = x1·x2.",[
+["Mitad del ingreso a cada bien","Es la regla de Cobb-Douglas con exponentes iguales.","80.000 / 2 = ___",40000],
+["x1","Mitad dividida por su precio.","40.000 / 4.000 = ___",10],
+["x2","Igual, porque cuestan lo mismo.","40.000 / 4.000 = ___",10],
+["Utilidad alcanzada","Se reemplaza en U.","U = 10 · 10 = ___",100]])};
+S["Nueva canasta (Ayud. V)"]=function(){return R("Ahora el completo cuesta $1.000 y el churrasco sigue en $4.000.",[
+["x1 con el precio nuevo","La mitad del ingreso (40.000) dividida por 1.000.","40.000 / 1.000 = ___",40],
+["x2","Su precio no cambió.","40.000 / 4.000 = ___",10],
+["Efecto total","Comparando con (10, 10): cambia solo x1.","40 − 10 = ___",30]])};
+S["Efecto sustitución Hicks (x1)"]=function(){return R("Hicks: con los precios nuevos, mantener la utilidad inicial U = 100.",[
+["Condición de óptimo","TMS = x2/x1 igual a Px1/Px2 = 1.000/4.000.","x2/x1 = 1/4  →  x1 = ___ · x2",4],
+["Mantener la utilidad","x1·x2 = 100, reemplazando x1 = 4x2.","4·x2² = 100  →  x2 = ___",5],
+["Hallar x1","Cuatro veces x2.","x1 = 4·5 = ___",20],
+["Efecto sustitución","Canasta de Hicks menos canasta inicial.","ES = 20 − 10 = ___",10],
+["Efecto renta","Lo que falta hasta la canasta final (40).","ER = 40 − 20 = ___",20]])};
+S["Efecto sustitución Slutsky (x1)"]=function(){return R("Slutsky: dar el ingreso justo para poder comprar la canasta original (10, 10) con los precios nuevos.",[
+["Costo de la canasta original","Con precios 1.000 y 4.000.","1.000·10 + 4.000·10 = ___",50000],
+["x1 con ese ingreso","La mitad dividida por 1.000.","25.000 / 1.000 = ___",25],
+["Efecto sustitución","Menos la cantidad inicial.","ES = 25 − 10 = ___",15],
+["Efecto renta","Hasta la canasta final.","ER = 40 − 25 = ___",15]])};
+S["Excedente de Martina (Ayud. V)"]=function(){return R("Pagaría 5.000, 4.000, 3.000 y 2.000 por cada completo; cuestan 2.500.",[
+["Cuántos compra","Compra mientras lo que pagaría sea mayor que el precio. El de 2.000 no le conviene.","Completos comprados = ___",3],
+["Ganancia del primero","Lo que pagaría menos el precio.","5.000 − 2.500 = ___",2500],
+["Ganancia del segundo","Igual.","4.000 − 2.500 = ___",1500],
+["Ganancia del tercero","Igual.","3.000 − 2.500 = ___",500],
+["Sumar","Ese total es el excedente.","2.500 + 1.500 + 500 = ___",4500]])};
+S["Demanda de mercado (Ayud. V)"]=function(){return R("Tres consumidores, mismo precio P = 4.",[
+["Consumidor A","Reemplaza P en su demanda.","10 − 4 = ___",6],
+["Consumidor B","Ojo con el 2 que multiplica.","20 − 2·4 = ___",12],
+["Consumidor C","Multiplica por 5 antes de restar.","30 − 5·4 = ___",10],
+["Sumar cantidades","La demanda de mercado suma cantidades al mismo precio.","6 + 12 + 10 = ___",28]])};
+S["Excedente de mercado (Ayud. V)"]=function(){return R("Se suma el triángulo de excedente de cada consumidor con P = 4.",[
+["Precios máximos","El precio donde cada uno deja de comprar (q = 0).","A: 10, B: 10, C: ___",6],
+["Excedente de A","½ · cantidad · (precio máximo − precio).","½·6·(10−4) = ___",18],
+["Excedente de B","Lo mismo con su cantidad.","½·12·(10−4) = ___",36],
+["Excedente de C","Su precio máximo es menor.","½·10·(6−4) = ___",10],
+["Total","Se suman.","18 + 36 + 10 = ___",64]])};
+/* ---------- MATEMÁTICAS II ---------- */
+S["Derivada de un polinomio en un punto"]=function(q){var v=q.v,A=v.a*v.n,X=Math.pow(v.x0,v.n-1);return R("Primero se deriva y recién después se reemplaza x = "+v.x0+".",[
+["Derivar el primer término","El exponente "+v.n+" baja multiplicando y el nuevo exponente es uno menos.","("+v.a+"x^"+v.n+")′ = ___ · x^"+(v.n-1),A],
+["Derivar el segundo término","La derivada de un número por x es el número.","("+v.b+"x)′ = ___",v.b],
+["Juntar la derivada","Se suman las dos partes.","f′(x) = "+A+"x^"+(v.n-1)+" + "+p(v.b)],
+["Reemplazar x","Primero la potencia.",v.x0+"^"+(v.n-1)+" = ___",X],
+["Calcular","Multiplica y suma.","f′("+v.x0+") = "+A+"·"+X+" + "+p(v.b)+" = ___",A*X+v.b]])};
+S["Regla del producto"]=function(q){var v=q.v,x=v.x0;return R("Hay dos factores multiplicados: se usa (u·w)′ = u′w + u·w′.",[
+["Nombrar los factores","Separa la función en dos partes.","u = x² + "+v.a+"     w = x + "+v.b],
+["Derivar cada uno","El número solo desaparece al derivar.","u′ = 2x     w′ = ___",1],
+["Armar la fórmula","Derivada del primero por el segundo, más el primero por la derivada del segundo.","f′ = 2x(x+"+v.b+") + (x²+"+v.a+")·1"],
+["Primer término en x = "+x,"Reemplaza.","2·"+x+"·("+x+"+"+v.b+") = ___",2*x*(x+v.b)],
+["Segundo término","Reemplaza.",x+"² + "+v.a+" = ___",x*x+v.a],
+["Sumar","Ese es el resultado.","f′("+x+") = ___",2*x*(x+v.b)+x*x+v.a]])};
+S["Regla del cociente"]=function(q){var v=q.v;return R("Hay una división: (u/w)′ = (u′w − u·w′)/w². El orden de la resta importa.",[
+["Nombrar y derivar","Arriba u, abajo w. Ambas derivadas valen 1.","u = x+"+v.a+",  w = x−"+v.b+",  u′ = w′ = 1"],
+["Armar la fórmula","Cuida los paréntesis.","f′ = [1·(x−"+v.b+") − (x+"+v.a+")·1] / (x−"+v.b+")²"],
+["Simplificar arriba","Las x se cancelan y quedan solo números.","x − "+v.b+" − x − "+v.a+" = ___",-(v.a+v.b)],
+["Denominador en x = "+v.x0,"Primero la resta y luego el cuadrado.","("+v.x0+" − "+v.b+")² = ___",v.d*v.d],
+["Dividir","Puedes escribirlo como fracción.","f′("+v.x0+") = −"+(v.a+v.b)+"/"+v.d*v.d+" = ___",-(v.a+v.b)/(v.d*v.d)]])};
+S["Regla de la cadena"]=function(q){var v=q.v,u=v.u,P=Math.pow(u,v.n-1);return R("Es una función dentro de otra: algo elevado a "+v.n+".",[
+["Identificar adentro y afuera","Adentro está el paréntesis; afuera la potencia.","u = "+v.a+"x + "+p(v.b)+"     f = u^"+v.n],
+["Derivar lo de adentro","Solo queda el número que acompaña a x.","u′ = ___",v.a],
+["Aplicar la cadena","Deriva la potencia dejando el adentro igual y multiplica por u′.","f′ = "+v.n+"·u^"+(v.n-1)+"·"+v.a],
+["Valor de adentro en x = "+v.x0,"Calcula u.","u = "+v.a+"·"+v.x0+" + "+p(v.b)+" = ___",u],
+["Resultado","Reemplaza u.","f′ = "+v.n+" · "+p(u)+"^"+(v.n-1)+" · "+v.a+" = ___",v.n*P*v.a]])};
+S["Recta tangente"]=function(q){var v=q.v,y=v.x0*v.x0+v.k*v.x0;return R("La tangente es y = mx + b. Necesitas la pendiente m y el corte b.",[
+["Derivar","La derivada entrega la pendiente en cualquier punto.","f′(x) = 2x + "+p(v.k)],
+["Pendiente en x = "+v.x0,"Reemplaza en la derivada.","m = 2·"+v.x0+" + "+p(v.k)+" = ___",v.m],
+["Altura del punto","Se reemplaza en la función ORIGINAL, no en la derivada.","f("+v.x0+") = "+v.x0+"² + "+p(v.k)+"·"+v.x0+" = ___",y],
+["Hallar b","La recta pasa por ese punto: f(x₀) = m·x₀ + b.","b = "+p(y)+" − "+p(v.m)+"·"+v.x0+" = ___",v.b],
+["Escribir la recta","Junta m y b.",q.ans]])};
+S["Derivada con el límite (Taller 2)"]=function(){return R("f(x) = 5x − x². Hay que usar f′(1) = límite de [f(1+h) − f(1)]/h cuando h → 0.",[
+["Calcular f(1)","Reemplaza x = 1.","f(1) = 5 − 1 = ___",4],
+["Calcular f(1+h)","Reemplaza x por (1+h) y desarrolla el cuadrado: (1+h)² = 1 + 2h + h².","5(1+h) − (1+h)² = 4 + ___h − h²",3],
+["Restar f(1)","Los 4 se cancelan.","f(1+h) − f(1) = 3h − h²"],
+["Dividir por h","Se saca h como factor y se simplifica. Recién ahora se puede hacer h = 0.","(3h − h²)/h = 3 − h"],
+["Tomar el límite","h se hace cero.","f′(1) = 3 − 0 = ___",3]])};
+S["Tangente de eˣ·cos(x) (Taller 2)"]=function(){return R("Recta tangente a y = eˣ·cos(x) en el punto (0, 1).",[
+["Derivar con la regla del producto","(eˣ)′ = eˣ y (cos x)′ = −sen x.","y′ = eˣcos x − eˣsen x"],
+["Pendiente en x = 0","Recuerda: e⁰ = 1, cos 0 = 1, sen 0 = 0.","m = 1·1 − 1·0 = ___",1],
+["Hallar b","El punto (0, 1) está sobre el eje y, así que ahí se ve directo el corte.","b = ___",1],
+["Escribir","Recta tangente.","y = x + 1"]])};
+S["Derivada de una suma con tan (Taller 2)"]=function(){return R("f(x) = x + 4tan(x), se pide f′(0).",[
+["Derivar término a término","La derivada de x es 1 y la de tan x es sec²x.","f′ = 1 + 4·sec²x"],
+["Recordar la secante","sec x = 1/cos x, y cos 0 = 1.","sec²(0) = ___",1],
+["Reemplazar","Primero la multiplicación.","f′(0) = 1 + 4·1 = ___",5]])};
+S["Derivada de xˣ (Taller 3)"]=function(){return R("La x está en la base y en el exponente: se usa logaritmo.",[
+["Aplicar ln a ambos lados","El exponente baja multiplicando.","y = xˣ  →  ln y = x · ln x"],
+["Derivar","Izquierda: y′/y. Derecha: regla del producto.","y′/y = 1·ln x + x·(1/x) = ln x + ___",1],
+["Despejar y′","Multiplica por y = xˣ.","y′ = xˣ (ln x + 1)"],
+["Evaluar en 1","ln 1 = 0.","y′(1) = 1·(0 + 1) = ___",1]])};
+S["Derivada implícita (Taller 3)"]=function(){return R("4x³ + xy² + y³ = 6. Se quiere dy/dx en (1, 1). y depende de x.",[
+["Derivar 4x³","Normal, porque solo tiene x.","(4x³)′ = ___x²",12],
+["Derivar xy²","Es un producto. Al derivar y² aparece y′ por la cadena.","(xy²)′ = y² + 2xy·y′"],
+["Derivar y³ y el 6","El 6 es constante y da 0.","(y³)′ = 3y²·y′      (6)′ = ___",0],
+["Armar la ecuación","Junta todo.","12x² + y² + 2xy·y′ + 3y²·y′ = 0"],
+["Reemplazar x = 1, y = 1","Los números sin y′ suman 13.","13 + ___ y′ = 0",5],
+["Despejar","El 13 pasa restando y el 5 dividiendo.","y′ = ___",-2.6]])};
+S["Composición con datos (Taller 2)"]=function(){return R("h(x) = (2x²−1)·f(4x) + f(4x)/g(4x). Datos: f(2)=1/4, f′(2)=−1/4, g(2)=1/2, g′(2)=−1.",[
+["Ver qué número entra en f y g","Se evalúa en x = 1/2 y adentro está 4x.","4 · 1/2 = ___",2],
+["Derivar el producto","Al derivar f(4x) sale un 4 extra (cadena).","4x·f(4x) + (2x²−1)·4f′(4x)"],
+["Primer pedazo del producto","4x = 2 y f(2) = 1/4.","2 · 1/4 = ___",0.5],
+["Segundo pedazo","2x² − 1 = −1/2.","(−1/2)·4·(−1/4) = ___",0.5],
+["Numerador del cociente","4f′·g − f·4g′.","4(−1/4)(1/2) − (1/4)·4·(−1) = ___",0.5],
+["Dividir por g²","g(2)² = 1/4.","(1/2)/(1/4) = ___",2],
+["Sumar todo","Producto más cociente.","0,5 + 0,5 + 2 = ___",3]])};
+S["Ventas que cambian con el tiempo"]=function(q){var v=q.v;return R("Las ventas están escritas directamente en función del tiempo t. «Razón de cambio» = derivada respecto de t.",[
+["Entender la función","V(t) dice cuánto se vende en el mes t. No se pide cuánto se vende, sino qué tan rápido está cambiando.","V(t) = "+v.a+" + "+v.b+"t − "+v.c+"t²"],
+["Derivar el número solo","Un número fijo no cambia con el tiempo.","("+v.a+")′ = ___",0],
+["Derivar el término con t","Cada mes suma "+v.b+".","("+v.b+"t)′ = ___",v.b],
+["Derivar el término con t²","El 2 baja multiplicando.","(−"+v.c+"t²)′ = ___ · t",-2*v.c],
+["Armar V′(t)","Esta es la velocidad de las ventas en cualquier mes.","V′(t) = "+v.b+" − "+2*v.c+"t"],
+["Reemplazar el mes pedido","Recién ahora se pone t = "+v.t+".","V′("+v.t+") = "+v.b+" − "+2*v.c+"·"+v.t+" = ___",v.b-2*v.c*v.t],
+["Interpretar",(v.b-2*v.c*v.t>=0?"Es positivo: en ese mes las ventas van subiendo.":"Es negativo: en ese mes las ventas van bajando.")+" La unidad es «unidades por mes».",q.ans]])};
+S["Costo cuando la producción cambia con el tiempo"]=function(q){var v=q.v,x=v.x1+v.r*v.t,m=v.c+2*v.k*x;return R("El costo depende de la producción x, y la producción depende del tiempo t. Son dos funciones encadenadas.",[
+["Ver la cadena","Si pasa el tiempo cambia x, y al cambiar x cambia el costo.","t  →  x(t)  →  C(x)"],
+["¿Cuánto se produce en ese momento?","Reemplaza t = "+v.t+" en x(t).","x = "+v.x1+" + "+v.r+"·"+v.t+" = ___",x],
+["¿Qué tan rápido crece la producción?","Deriva x(t) respecto de t.","dx/dt = ___",v.r],
+["Costo marginal","Deriva C respecto de x. El costo fijo desaparece.","dC/dx = "+v.c+" + "+2*v.k+"x"],
+["Evaluar el costo marginal","Usa el x que calculaste.","dC/dx = "+v.c+" + "+2*v.k+"·"+x+" = ___",m],
+["Multiplicar (regla de la cadena)","Cuánto cuesta cada unidad extra por cuántas unidades extra hay por día.","dC/dt = "+m+" · "+v.r+" = ___",m*v.r],
+["Interpretar","En el día "+v.t+" el costo total está subiendo a ese ritmo.",q.ans]])};
+S["Ingreso que cambia con el tiempo"]=function(q){var v=q.v,m=v.a-2*v.b*v.x0;return R("Las ventas x cambian cada semana. Se pide cuánto cambia el ingreso cada semana (dI/dt).",[
+["Anotar lo que sabes","x es la cantidad vendida hoy y dx/dt lo rápido que crece.","x = "+v.x0+",   dx/dt = "+v.r+" por semana"],
+["Escribir el ingreso","Ingreso = precio × cantidad.","I = ("+v.a+" − "+v.b+"x)·x = "+v.a+"x − "+v.b+"x²"],
+["Derivar respecto de t","Como x cambia con el tiempo, cada vez que derivas una x aparece dx/dt.","dI/dt = ("+v.a+" − "+2*v.b+"x) · dx/dt"],
+["Calcular el paréntesis","Reemplaza x = "+v.x0+".",v.a+" − "+2*v.b+"·"+v.x0+" = ___",m],
+["Multiplicar por dx/dt","No te saltes este factor: es el que convierte «por unidad» en «por semana».","dI/dt = "+p(m)+" · "+v.r+" = ___",m*v.r],
+["Interpretar",m>=0?"El ingreso aumenta esa cantidad de dólares por semana.":"Sale negativo: el ingreso disminuye.",q.ans]])};
+S["Globo que se infla con el tiempo"]=function(q){var v=q.v;return R("El radio crece cada segundo y se pide qué tan rápido crece el volumen.",[
+["Variables que cambian","El radio r y el volumen V dependen del tiempo.","r = "+v.r+" cm,   dr/dt = "+v.dr+" cm/s,   dV/dt = ?"],
+["Ecuación que las une","Volumen de una esfera. Todavía NO reemplaces números.","V = (4/3)·π·r³"],
+["Derivar respecto de t","El 3 baja, se cancela con el denominador y aparece dr/dt.","dV/dt = ___ · π · r² · dr/dt",4],
+["Elevar el radio","Ahora sí se reemplaza.",v.r+"² = ___",v.r*v.r],
+["Multiplicar","El número que acompaña a π.","4 · "+v.r*v.r+" · "+v.dr+" = ___",4*v.r*v.r*v.dr],
+["Respuesta","Se deja π al lado. Es en centímetros cúbicos por segundo.",q.ans]])};
+S["Escalera que resbala"]=function(q){var v=q.v;return R("La base se aleja de la pared y la punta de arriba baja. Se pide dy/dt.",[
+["Dibujar y nombrar","La pared, el suelo y la escalera forman un triángulo rectángulo. x es la distancia al muro, y la altura.","x² + y² = "+v.L+"²"],
+["Altura en ese instante","Con x = "+v.x+", usa Pitágoras.","y = √("+v.L*v.L+" − "+v.x*v.x+") = ___",v.y],
+["Derivar respecto de t","El largo de la escalera no cambia, así que su derivada es 0.","2x·dx/dt + 2y·dy/dt = ___",0],
+["Reemplazar","Pon los datos del instante.","2·"+v.x+"·"+v.dx+" + 2·"+v.y+"·dy/dt = 0"],
+["Primer producto","Calcula la parte conocida.","2 · "+v.x+" · "+v.dx+" = ___",Math.round(2*v.x*v.dx*100)/100],
+["Despejar dy/dt","Pasa restando y luego dividiendo.","dy/dt = ___",-Math.round(v.x*v.dx/v.y*100)/100],
+["Interpretar","El signo menos significa que la altura disminuye: la escalera está bajando.",q.ans]])};
+S["Razón de cambio del área de un rectángulo"]=function(q){var v=q.v;return R("Los dos lados cambian con el tiempo y se pide cómo cambia el área.",[
+["Anotar datos","x′ significa dx/dt: cuánto cambia x cada segundo.","x = "+v.x+", y = "+v.y+", x′ = "+v.dx+", y′ = "+v.dy],
+["Ecuación que une","Área del rectángulo.","A = x · y"],
+["Derivar respecto de t","Es un producto y ambos cambian: regla del producto.","A′ = x′·y + x·y′"],
+["Primer término","Efecto de que cambie x.",v.dx+" · "+v.y+" = ___",v.dx*v.y],
+["Segundo término","Efecto de que cambie y. Cuida el signo.",v.x+" · "+p(v.dy)+" = ___",v.x*v.dy],
+["Sumar","Positivo: el área crece. Negativo: se achica.",v.dx*v.y+" + "+p(v.x*v.dy)+" = ___",v.dx*v.y+v.x*v.dy]])};
+S["Razón de cambio de la distancia (Pitágoras)"]=function(q){var v=q.v,x=3*v.k,y=4*v.k,z=5*v.k;return R("Dos autos se alejan en direcciones perpendiculares. Se pide qué tan rápido crece la distancia z.",[
+["Dibujar","Este, norte y la línea que los une forman un triángulo rectángulo.","x² + y² = z²"],
+["Distancia en ese instante","Se calcula antes de usar la derivada.","z = √("+x*x+" + "+y*y+") = ___",z],
+["Derivar respecto de t","Cada variable lleva su velocidad. El 2 se cancela en toda la ecuación.","x·x′ + y·y′ = z·z′"],
+["Parte del primer auto","x por su velocidad.",x+" · "+v.a+" = ___",x*v.a],
+["Parte del segundo auto","y por su velocidad.",y+" · "+v.b+" = ___",y*v.b],
+["Despejar z′","Suma y divide por z.","z′ = ("+x*v.a+" + "+y*v.b+") / "+z+" = ___",(x*v.a+y*v.b)/z]])};
+S["Ingreso marginal"]=function(q){var v=q.v;return R("Ingreso marginal = derivada del ingreso respecto de la cantidad x (aquí no hay tiempo).",[
+["Escribir el ingreso","Precio por cantidad. Multiplica el precio por x.","I(x) = "+v.a+"x − "+v.b+"x²"],
+["Derivar","El exponente 2 baja multiplicando.","I′(x) = "+v.a+" − ___ x",2*v.b],
+["Reemplazar","Con x = "+v.x0+".",2*v.b+" · "+v.x0+" = ___",2*v.b*v.x0],
+["Restar","Resultado.",v.a+" − "+2*v.b*v.x0+" = ___",v.a-2*v.b*v.x0],
+["Interpretar","Es lo que cambia aproximadamente el ingreso al vender una unidad más.",q.ans]])};
+S["Ingreso marginal (Taller 3)"]=function(){return R("p(x) = 600 − 0,05x. Hallar I′(1000).",[
+["Ingreso","Precio por cantidad.","I = 600x − 0,05x²"],
+["Derivar","0,05 por 2.","I′ = 600 − ___ x",0.1],
+["Reemplazar x = 1000","Multiplica.","0,1 · 1000 = ___",100],
+["Restar","Ingreso marginal.","600 − 100 = ___",500],
+["Interpretar","El equipo adicional aporta cerca de 500 dólares.","I′(1000) = 500"]])};
+S["Utilidad marginal (Taller 3)"]=function(){return R("Utilidad = ingreso − costo, así que U′ = I′ − C′. Se evalúa en 1000.",[
+["Ingreso marginal","Deriva 600x − 0,05x².","I′ = 600 − 0,1·1000 = ___",500],
+["Costo marginal","Deriva cada término del costo. El 80.000 desaparece.","C′ = 0,000006x² − 0,06x + 400"],
+["Primer término","1000² = 1.000.000.","0,000006 · 1.000.000 = ___",6],
+["Segundo término","Multiplica.","0,06 · 1000 = ___",60],
+["Costo marginal","Junta.","6 − 60 + 400 = ___",346],
+["Utilidad marginal","Resta.","500 − 346 = ___",154]])};
+S["Precio que cambia con la demanda (Taller 3)"]=function(){return R("x² + 3xp + p² = 79. x y p cambian con el tiempo. Con x = 3 y x′ = 0,19, hallar p′.",[
+["Hallar p en ese instante","Reemplaza x = 3 en la ecuación original: 9 + 9p + p² = 79. La solución positiva es:","p = ___",5],
+["Derivar respecto de t","x² → 2x·x′. 3xp es producto → 3x′p + 3xp′. p² → 2p·p′.","2x·x′ + 3x′p + 3x·p′ + 2p·p′ = 0"],
+["Agrupar","Junta lo que multiplica a x′ y a p′.","x′(2x + 3p) + p′(3x + 2p) = 0"],
+["Coeficiente de x′","Con x = 3 y p = 5.","2·3 + 3·5 = ___",21],
+["Coeficiente de p′","Con los mismos valores.","3·3 + 2·5 = ___",19],
+["Despejar p′","0,19 · 21 + 19·p′ = 0.","p′ = −3,99 / 19 = ___",-0.21],
+["Interpretar","El precio baja 0,21 dólares (21 centavos) por mes.","p′ = −0,21"]])};
+S["Oferta que cambia con el precio (Taller 3)"]=function(){return R("x² + 5x√p − p² = 44. Con p = 16 y p′ = −0,30, hallar x′.",[
+["Hallar x en ese instante","√16 = 4, queda x² + 20x − 256 = 44. La solución positiva es:","x = ___",10],
+["Derivar respecto de t","La derivada de √p es p′/(2√p).","2x·x′ + 5x′√p + 5x·p′/(2√p) − 2p·p′ = 0"],
+["Lo que multiplica a x′","2x + 5√p.","2·10 + 5·4 = ___",40],
+["Lo que multiplica a p′","5x/(2√p) − 2p.","50/8 − 32 = ___",-25.75],
+["Ecuación","Queda lineal.","40x′ − 25,75·p′ = 0"],
+["Despejar","Con p′ = −0,30.","x′ = 25,75·(−0,30)/40 ≈ ___",-0.193125],
+["Interpretar","La oferta disminuye cerca de 193 unidades por semana (x está en miles).","x′ ≈ −0,193"]])};
+var lin=function(d,f,a,fa,fa_txt,der,fp,fp_txt,dx,res,resTxt){return R(d,[
+["Elegir la función y el punto a","Se busca un número a cercano donde todo sea fácil de calcular.",f+",   a = "+a],
+["Valor de la función en a","Este es el punto de partida.","f(a) = "+fa_txt],
+["Derivar","La derivada dice cuánto cambia f al movernos un poco.",der],
+["Pendiente en a","Reemplaza a en la derivada.","f′(a) = "+fp_txt],
+["Cuánto nos movimos","Valor pedido menos a. Puede ser negativo.","x − a = ___",dx],
+["Fórmula","Punto de partida + pendiente × lo que te moviste. Calcula y escribe el resultado.","L(x) = f(a) + f′(a)(x − a) = "+resTxt.split(" = ")[0].split(" ≈ ")[0]+" ≈ ___",res,a===1000?.0004:a===4?.00005:.0003]])};
+S["Raíz cúbica (Taller 4)"]=function(){return lin("Estimar ∛1001 sin calculadora.","f(x) = x^(1/3)",1000,10,"10","f′(x) = 1/(3·x^(2/3))",1/300,"1/300",1,10+1/300,"10 + 1/300 ≈ 10,0033")};
+S["Inverso (Taller 4)"]=function(){return lin("Estimar 1/4,002.","f(x) = 1/x",4,.25,"0,25","f′(x) = −1/x²",-1/16,"−1/16",.002,.249875,"0,25 − (1/16)(0,002) = 0,249875")};
+S["Exponencial (Taller 4)"]=function(){return lin("Estimar e^(−0,015).","f(x) = eˣ",0,1,"1","f′(x) = eˣ",1,"1",-.015,.985,"1 + 1·(−0,015) = 0,985")};
+S["Linealizar P = √(20q+q³) (Taller 4)"]=function(){return R("Linealizar en q = 5 y hallar el q que da P = 15,1.",[
+["Valor en 5","20·5 + 5³ = 225.","P(5) = √225 = ___",15],
+["Derivar (cadena)","Derivada de la raíz: lo de adentro derivado, dividido por dos veces la raíz.","P′ = (20 + 3q²)/(2√(20q+q³))"],
+["Pendiente en 5","(20 + 75)/30.","P′(5) = 95/30 = 19/6"],
+["Recta","Punto de partida más pendiente por avance.","L(q) = 15 + (19/6)(q − 5)"],
+["Igualar a 15,1","Resta 15 a ambos lados.","(19/6)(q − 5) = ___",0.1],
+["Despejar","Multiplica por 6/19.","q = 5 + 0,6/19 ≈ ___",5+.6/19]])};
+S["Estimar una raíz cuadrada"]=function(q){var v=q.v,a2=v.a*v.a;return R("Estimar √"+v.N+" usando el cuadrado perfecto más cercano.",[
+["Elegir a","Busca un número cercano a "+v.N+" con raíz exacta.","a = ___",a2],
+["Raíz en a","Exacta.","f(a) = √"+a2+" = ___",v.a],
+["Derivar","Derivada de la raíz cuadrada.","f′(x) = 1/(2√x)"],
+["Pendiente en a","Dos veces la raíz, abajo.","f′(a) = 1/___",2*v.a],
+["Cuánto te moviste","Número pedido menos a.",v.N+" − "+a2+" = ___",v.d],
+["Juntar","f(a) + pendiente × movimiento.","√"+v.N+" ≈ "+v.a+" + "+p(v.d)+"/"+2*v.a+" ≈ ___",Math.round((v.a+v.d/(2*v.a))*10000)/10000]])};
+S["Cambio aproximado con diferencial"]=function(q){var v=q.v,dx=v.dx,s=2*v.x0+3;return R("Estimar cuánto cambia f = x² + 3x con df = f′(x)·dx.",[
+["Derivar","Término a término.","f′(x) = 2x + ___",3],
+["Pendiente en el punto inicial","x = "+v.x0+".","f′("+v.x0+") = 2·"+v.x0+" + 3 = ___",s],
+["Cambio en x","Final menos inicial.","dx = ___",dx],
+["Multiplicar","Cambio aproximado.","df = "+s+" · "+String(dx).replace(".",",")+" = ___",Math.round(s*dx*1000)/1000]])};
+S["Límite en el infinito (Taller 4 a)"]=function(){return R("lím (x − √(x² − x)) cuando x → ∞. Es ∞ − ∞.",[
+["Multiplicar por el conjugado","Arriba y abajo por (x + √(x²−x)) para quitar la resta.","[x² − (x² − x)] / (x + √(x²−x))"],
+["Simplificar arriba","Los x² se cancelan.","numerador = x"],
+["Dividir todo por x","Dentro de la raíz se divide por x².","1 / (1 + √(1 − 1/x))"],
+["Tomar el límite","1/x se va a 0.","1 / (1 + 1) = ___",.5]])};
+S["Resta de fracciones (Taller 4 b)"]=function(){return R("lím x→0 de (eˣ−x)/(1−cos²x) − cos x/sen²x.",[
+["Igualar denominadores","1 − cos²x = sen²x.","(eˣ − x − cos x) / sen²x"],
+["Probar x = 0","Arriba: 1 − 0 − 1. Abajo: 0. Es 0/0.","numerador en 0 = ___",0],
+["Primera vez L'Hôpital","Deriva arriba y abajo por separado.","(eˣ − 1 + sen x) / (2 sen x cos x)   → sigue 0/0"],
+["Segunda vez","2 sen x cos x = sen 2x, su derivada es 2cos 2x.","(eˣ + cos x) / (2cos 2x)"],
+["Evaluar","(1+1)/2.","límite = ___",1]])};
+S["Cociente al cuadrado (Taller 4 c)"]=function(){return R("lím x→0 (eˣ − e⁻ˣ)²/x².",[
+["Reescribir","Todo está al cuadrado.","[(eˣ − e⁻ˣ)/x]²"],
+["L'Hôpital a lo de adentro","Es 0/0. La derivada de −e⁻ˣ es +e⁻ˣ.","(eˣ + e⁻ˣ)/1"],
+["Evaluar en 0","1 + 1.","adentro = ___",2],
+["Elevar al cuadrado","No lo olvides.","2² = ___",4]])};
+S["xˣ cuando x→0⁺ (Taller 4 d)"]=function(){return R("Forma 0⁰: se usa logaritmo.",[
+["Tomar ln","El exponente baja.","ln y = x · ln x"],
+["Volverlo fracción","Para usar L'Hôpital.","ln x / (1/x)   (es −∞/∞)"],
+["Derivar arriba y abajo","(ln x)′ = 1/x y (1/x)′ = −1/x².","(1/x)/(−1/x²) = −x"],
+["Límite del logaritmo","Con x → 0.","ln y → ___",0],
+["Volver atrás","y = e elevado a ese límite.","e⁰ = ___",1]])};
+S["Diferencia de fracciones (Taller 4 e)"]=function(){return R("lím x→0⁺ (1/x − 1/(eˣ−1)). Es ∞ − ∞.",[
+["Sumar las fracciones","Denominador común.","(eˣ − 1 − x) / (x(eˣ − 1))   → 0/0"],
+["L'Hôpital","Abajo se usa regla del producto.","(eˣ − 1) / (eˣ − 1 + x·eˣ)   → sigue 0/0"],
+["Otra vez","Deriva de nuevo.","eˣ / (eˣ + eˣ + x·eˣ)"],
+["Evaluar en 0","1/(1+1+0).","límite = ___",.5]])};
+S["Forma 1^∞ (Taller 4 f)"]=function(){return R("lím (1 + 2/x)^(3x) = e^k.",[
+["Tomar ln","El exponente baja.","ln y = 3x · ln(1 + 2/x)"],
+["Escribir como fracción","Para tener 0/0.","3·ln(1 + 2/x) / (1/x)"],
+["L'Hôpital","Tras simplificar las derivadas de 1/x queda:","3 · 2/(1 + 2/x)"],
+["Límite","2/x se va a 0.","3 · 2 = ___",6],
+["Concluir","El límite del ln es k.","y → e⁶, así que k = 6"]])};
+S["Forma ∞⁰ (Taller 4 g)"]=function(){return R("lím (eˣ + x)^(1/x) cuando x → ∞.",[
+["Tomar ln","El exponente 1/x divide.","ln y = ln(eˣ + x)/x   (∞/∞)"],
+["L'Hôpital","Derivada del ln: la de adentro dividida por lo de adentro.","(eˣ + 1)/(eˣ + x)"],
+["Aplicar dos veces más","Cada vez desaparece la parte no exponencial.","eˣ/(eˣ + 1)  →  eˣ/eˣ"],
+["Límite del logaritmo","Queda:","ln y → ___",1],
+["Volver atrás","e elevado a 1.","y → e ≈ 2,718"]])};
+S["0/0 con exponencial"]=function(q){var v=q.v;return R("lím x→0 (e^("+v.a+"x) − 1)/("+v.b+"x).",[
+["Probar x = 0","e⁰ = 1, así que arriba queda 1 − 1.","numerador = ___",0],
+["Derivar arriba","Por la cadena sale el "+v.a+".","(e^("+v.a+"x) − 1)′ = ___ · e^("+v.a+"x)",v.a],
+["Derivar abajo","Por separado.","("+v.b+"x)′ = ___",v.b],
+["Evaluar","e⁰ = 1.","límite = "+v.a+"/"+v.b+" = ___",v.a/v.b]])};
+S["0/0 con coseno"]=function(q){var v=q.v;return R("lím x→0 (1 − cos("+v.a+"x))/x².",[
+["Probar x = 0","cos 0 = 1: queda 0/0.","1 − 1 = ___",0],
+["Primera derivada","Abajo 2x. Arriba sale "+v.a+" por la cadena.",v.a+"·sen("+v.a+"x) / (2x)   → sigue 0/0"],
+["Segunda derivada","Vuelve a salir un "+v.a+".","___ · cos("+v.a+"x) / 2",v.a*v.a],
+["Evaluar","cos 0 = 1.","límite = "+v.a*v.a+"/2 = ___",v.a*v.a/2]])};
+S["0/0 con potencia"]=function(q){var v=q.v;return R("lím x→1 (x^"+v.n+" − 1)/(x − 1).",[
+["Probar x = 1","Arriba y abajo dan lo mismo.","1 − 1 = ___",0],
+["Derivar arriba","El exponente baja.","(x^"+v.n+" − 1)′ = ___ · x^"+(v.n-1),v.n],
+["Derivar abajo","La derivada de x − 1.","___",1],
+["Evaluar en x = 1","Cualquier potencia de 1 es 1.","límite = ___",v.n]])};
+S["∞/∞ con polinomios"]=function(q){var v=q.v;return R("lím x→∞ ("+v.a+"x² + 3x)/("+v.c+"x² − 5).",[
+["Reconocer la forma","Arriba y abajo crecen sin límite.","∞/∞  → se puede usar L'Hôpital"],
+["Primera derivada","Deriva cada parte.","("+2*v.a+"x + 3) / ("+2*v.c+"x)   → sigue ∞/∞"],
+["Segunda derivada","Quedan solo números.",2*v.a+" / ___",2*v.c],
+["Resultado","Simplifica.",2*v.a+"/"+2*v.c+" = ___",v.a/v.c]])};
+S["Valor medio (Taller 4)"]=function(){return R("f(1) = 10 y la pendiente siempre es al menos 2 en [1, 4].",[
+["Teorema del valor medio","Hay un c donde la pendiente instantánea es la media.","f(4) − f(1) = f′(c)·(4 − 1)"],
+["Largo del intervalo","Resta los extremos.","4 − 1 = ___",3],
+["Peor caso","La pendiente más chica es 2.","f(4) − 10 ≥ 2·3 = ___",6],
+["Despejar","Suma 10.","f(4) ≥ ___",16]])};
+S["Bolzano (Taller 4)"]=function(){return R("f(x) = x³ − 3x + 1 en [1, 2].",[
+["Evaluar en 1","1 − 3 + 1.","f(1) = ___",-1],
+["Evaluar en 2","8 − 6 + 1.","f(2) = ___",3],
+["Aplicar Bolzano","f es continua y cambia de negativo a positivo: cruza el cero.","Hay una raíz en (1, 2)"],
+["¿Es única?","f′ = 3x² − 3 es positiva en (1, 2): la función solo sube.","Raíz única ✔"]])};
+S["Valor c del teorema del valor medio"]=function(q){var v=q.v,a=v.a,b=v.b;return R("f(x) = x² en ["+a+", "+b+"]. Buscar c donde la tangente es paralela a la cuerda.",[
+["Valor al inicio","Eleva al cuadrado.","f("+a+") = ___",a*a],
+["Valor al final","Igual.","f("+b+") = ___",b*b],
+["Pendiente media","Cambio en y dividido cambio en x.","("+b*b+" − "+a*a+") / ("+b+" − "+a+") = ___",a+b],
+["Igualar con la derivada","f′(c) = 2c.","2c = "+(a+b)],
+["Despejar","Y revisa que c quede dentro del intervalo.","c = ___",(a+b)/2]])};
+window.PEPSOL=function(q){try{var f=q&&q.it&&S[q.it.n];return f?f(q):null}catch(e){console.log(e);return null}};
+})();
+</script>
 <script>/* ===== PASO A PASO ===== */
-(function(){try{
+(function(){
 function el(t,txt,c){var e=document.createElement(t);if(txt!=null)e.textContent=txt;if(c)e.className=c;return e}
-function pasos(x){return String(x).replace(/<br\s*\/?>/g,". ").replace(/<\/?(b|i|u|strong|em|sub|sup|small)>/g,"").replace(/\s*→\s*/g,"\n").replace(/([.;])\s+(?=\S)/g,"$1\n").split("\n").filter(function(s){return s.trim()})}
-function num(s){s=s.trim().replace(/−/g,"-").replace(/\$/g,"");if(s.indexOf(",")>=0)s=s.replace(/\./g,"").replace(",",".");else if(/^-?[1-9]\d{0,2}(\.\d{3})+$/.test(s))s=s.replace(/\./g,"");var f=s.split("/");return f.length===2?f[0]/f[1]:s===""?NaN:Number(s)}
-var RE=/(=\s*\$?)([−-]?\d+(?:\.\d{3})*(?:,\d+)?)(\s*[.;]?\s*)$/;
-function abrir(q){
-  var P=pasos(q.ex),k=0,o=el("div",null,"pp-ov"),w=el("div",null,"pp-in"),x=el("button","✕ Cerrar","btn s"),list=el("div"),prog=el("p");
-  x.onclick=function(){o.remove()};
-  w.append(x,el("h2","🪜 Paso a paso"),el("div",q.q,"card"),prog,list);o.append(w);document.body.append(o);
+function fmt(n){var f=fr(n);if(f.length>7||/\.\d/.test(f))f=String(Math.round(n*1e6)/1e6);return f.replace(".",",").replace(/^-/,"−")}
+function num(s){s=String(s).replace(/−|–/g,"-").replace(/[\s$]/g,"").replace(/^[a-zA-Z′'/]*=/,"");
+  if(s.indexOf(",")>=0)s=s.replace(/\./g,"").replace(/,/g,".");else if(/^-?[1-9]\d{0,2}(\.\d{3})+$/.test(s))s=s.replace(/\./g,"");
+  var f=s.split("/");if(f.length>2||f.indexOf("")>=0)return NaN;return f.length===2?Number(f[0])/Number(f[1]):Number(f[0])}
+function cerca(a,r,t){if(t)return Math.abs(a-r)<=t;return Math.abs(a-r)<=Math.max(Math.abs(r)<1?.0006:.006,Math.abs(r)*.001)}
+window.PEPfmt=fmt;
+window.pasoAPaso=function(q,item){
+  var sol=PEPSOL(q);if(!sol)return;
+  var old=document.querySelector(".pp-ov:not(#ytguia)");if(old)old.remove();
+  var o=el("div",null,"pp-ov pp-sol"),w=el("div",null,"pp-in"),top=el("div",null,"pp-top"),x=el("button","✕ Cerrar","btn s"),cnt=el("span"),bar=el("div",null,"pp-bar"),fill=el("i"),list=el("div"),k=0;
+  var vv=window.visualViewport,ov=document.body.style.overflow;
+  function fit(){if(vv){o.style.top=vv.offsetTop+"px";o.style.height=vv.height+"px";o.style.bottom="auto"}}
+  function cerrar(){if(vv){vv.removeEventListener("resize",fit);vv.removeEventListener("scroll",fit)}document.body.style.overflow=ov;o.remove()}
+  x.onclick=cerrar;bar.append(fill);top.append(x,cnt,bar);
+  var en=el("div",null,"card");en.append(el("b","📝 El ejercicio"),el("p",q.q,"pp-txt"),el("b","🎯 Qué te piden y con qué datos"),el("p",sol.d,"pp-txt"));
+  w.append(top,el("h2","🪜 "+q.it.n),en,list);o.append(w);
+  /* lo que se escribe aquí no llega al quiz de atrás */
+  ["keydown","keyup","keypress"].forEach(function(t){o.addEventListener(t,function(e){if(t==="keydown"&&e.key==="Escape")cerrar();e.stopPropagation()})});
+  document.body.append(o);document.body.style.overflow="hidden";
+  if(vv){vv.addEventListener("resize",fit);vv.addEventListener("scroll",fit);fit()}
+  o.tabIndex=-1;o.focus({preventScroll:true});
+  function ver(node){setTimeout(function(){node.scrollIntoView({block:"nearest",behavior:"smooth"})},60)}
   function sig(){
-    if(k>=P.length){prog.textContent="Completaste los "+P.length+" pasos";var f=el("div",null,"card");f.append(el("b","✅ Respuesta final"),el("p",String(q.def||q.ans)));var c=el("button","Entendido","btn");c.onclick=x.onclick;f.append(c);list.append(f);f.scrollIntoView({block:"nearest"});return}
-    var t=P[k],m=t.match(RE),card=el("div",null,"card"),txt=el("p",m?t.replace(RE,"$1 ___$3"):t),b=el("button",m?"Comprobar":(k<P.length-1?"Entendí, siguiente paso":"Ver respuesta"),"btn");
-    prog.textContent="Paso "+(k+1)+" de "+P.length;card.append(el("b","Paso "+(k+1)),txt);
-    function listo(){card.textContent="";card.append(el("b","✔ Paso "+(k+1)),el("p",t));k++;sig()}
-    if(m){var inp=el("input"),msg=el("p"),ver=el("button","No sé, muéstrame este paso","btn s");inp.placeholder="¿Qué número va en ___?";inp.autocomplete="off";
-      b.onclick=function(){var a=num(inp.value),r=num(m[2]);if(Math.abs(a-r)<=Math.max(.005,Math.abs(r)*.01))listo();else msg.textContent="Todavía no. Revisa el signo y la operación, y prueba otra vez."};
-      inp.onkeydown=function(e){if(e.key==="Enter")b.click()};ver.onclick=listo;card.append(inp,msg,b,ver)}
-    else{b.onclick=listo;card.append(b)}
-    list.append(card);card.scrollIntoView({block:"nearest"})}
-  sig()}
-/* 1: al equivocarse en un ejercicio */
+    var n=sol.s.length;fill.style.width=k/n*100+"%";
+    if(k>=n){cnt.textContent="¡Listo! "+n+" de "+n;
+      var f=el("div",null,"card pp-fin");f.append(el("b","✅ Respuesta final"),el("p",String(q.ans),"pp-mat"));
+      var rep=el("button","🔁 Hacerlo otra vez","btn s");rep.onclick=function(){cerrar();pasoAPaso(q,item)};f.append(rep);
+      if(item&&q.v){var ot=el("button","🎲 Practicar con otros números","btn s");ot.onclick=function(){cerrar();pasoAPaso(item.mk(),item)};f.append(ot)}
+      var c=el("button","Entendido","btn");c.onclick=cerrar;f.append(c);list.append(f);ver(f);return}
+    cnt.textContent="Paso "+(k+1)+" de "+n;
+    var s=sol.s[k],ask=s.length>3,card=el("div",null,"card pp-act"),m=el("p",s[2],"pp-mat");
+    card.append(el("b",(k+1)+". "+s[0]),el("p",s[1],"pp-txt"),m);
+    function listo(){card.className="card pp-ok";m.textContent=ask?s[2].replace("___",function(){return fmt(s[3])}):s[2];
+      [].slice.call(card.querySelectorAll(".pp-z")).forEach(function(z){z.remove()});k++;sig()}
+    if(ask){
+      var z=el("div",null,"pp-z"),inp=el("input"),keys=el("div",null,"pp-keys"),msg=el("p",null,"pp-msg"),b=el("button","Comprobar","btn"),mo=el("button","No sé, muéstrame este paso","btn s"),mal=0;
+      inp.type="text";inp.setAttribute("inputmode","decimal");inp.autocomplete="off";inp.setAttribute("autocorrect","off");inp.spellcheck=false;inp.placeholder="¿Qué va en ___?";inp.enterKeyHint="done";
+      ["−","/",",","⌫"].forEach(function(t){var kb=el("button",t);kb.type="button";kb.onpointerdown=kb.onmousedown=function(e){e.preventDefault()};
+        kb.onclick=function(){var a=inp.selectionStart,e=inp.selectionEnd;if(a==null)a=e=inp.value.length;if(t==="⌫"){if(a===e&&a>0)a--;inp.setRangeText("",a,e,"end")}else inp.setRangeText(t,a,e,"end");inp.focus({preventScroll:true})};keys.append(kb)});
+      b.onclick=function(){var a=num(inp.value);
+        if(inp.value.trim()===""||isNaN(a)){msg.textContent="Escribe un número (puede ser fracción, como 1/3).";return}
+        if(cerca(a,s[3],s[4])){listo();return}
+        mal++;msg.textContent=cerca(-a,s[3],s[4])?"Casi: el número está bien pero el signo no.":mal<2?"Todavía no. Lee la explicación de arriba y prueba otra vez.":"Pista: mira bien la operación y hazla por partes. También puedes tocar «muéstrame este paso»."};
+      inp.onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();if(!e.repeat)b.click()}};
+      inp.onfocus=function(){setTimeout(function(){z.scrollIntoView({block:"nearest"})},300)};
+      mo.onclick=listo;z.append(inp,keys,msg,b,mo);card.append(z)}
+    else{var go=el("button",k<n-1?"Entendí, siguiente paso →":"Ver respuesta final","btn pp-z");go.onclick=listo;card.append(go)}
+    list.append(card);if(k)ver(card)}
+  sig()};
+/* al equivocarse en un ejercicio */
 var c=document.getElementById("c");
-if(c)new MutationObserver(function(){var f=c.querySelector("#fb .fb.ko"),q=Q[i];if(!f||!q||!q.alg||q.en||!q.ex||!c.querySelector("#nx")||c.querySelector(".pp-b"))return;
-  var b=el("button","🪜 Resolverlo paso a paso","btn pp-b");b.onclick=function(){abrir(q)};f.parentNode.insertBefore(b,f.nextSibling)}).observe(c,{childList:true,subtree:true});
-/* 2: apartado propio en el repaso profundo */
-var du=window.deepUnit;
-window.deepUnit=function(k){du.apply(this,arguments);try{
-  if(SUBJ==="teo"||SUBJ==="eng")return;
-  var qs=bank(SUBJ).filter(function(b){return b.g===k}).map(function(b){return b.mk()}).filter(function(q){return q.ex&&q.q&&!q.en&&/\d\s*(→|=)|=\s*[−-]?\d/.test(q.ex)});
-  if(!qs.length)return;
-  var s=el("details",null),h=el("summary","🪜 Ejercicios paso a paso ("+qs.length+")");s.append(h);
-  qs.forEach(function(q,n){var b=el("button",(n+1)+". "+q.it.n,"o");b.onclick=function(){abrir(q)};s.append(b)});
-  var dc=document.getElementById("dc");dc.insertBefore(s,dc.children[1]||null)}catch(e){console.log(e)}};
-}catch(e){console.log(e)}})();
+if(c)new MutationObserver(function(){var f=c.querySelector("#fb .fb.ko"),q=Q[i];if(!f||!q||!q.alg||q.en||!c.querySelector("#nx")||c.querySelector(".pp-b")||!PEPSOL(q))return;
+  var b=el("button","🪜 Resolverlo paso a paso","btn pp-b");b.onclick=function(){pasoAPaso(q,bank(SUBJ).filter(function(x){return x.g===q.it.g}).filter(function(x){return q.v&&x.mk().it.n===q.it.n})[0])};f.parentNode.insertBefore(b,f.nextSibling)}).observe(c,{childList:true,subtree:true});
+})();
 </script>
 <style>
 #ytbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#0b0e1a;color:#fff;display:flex;align-items:center;gap:6px;min-height:52px;padding:7px 10px calc(7px + env(safe-area-inset-bottom,0px))}
