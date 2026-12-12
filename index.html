@@ -2709,7 +2709,9 @@ function limpia(k,u){return S[k].f(String(u).trim())}
 function boton(t,f,c){var b=document.createElement("button");b.textContent=t;b.onclick=f;if(c)b.className=c;return b}
 function guia(k,usar){var c=S[k],o=document.createElement("div");o.className="pp-ov";o.id="ytguia";
  o.innerHTML='<div class="pp-in"><h2>🎵 Música con '+c.n+'</h2><div class="card"><b>Qué necesitas</b><ul><li>Internet.</li><li>Abrir la app desde su enlace web.</li></ul></div><div class="card"><b>Qué tienes que hacer</b><ol style="padding-left:20px;line-height:1.7"><li>'+c.pasos.join("</li><li>")+'</li><li>Vuelve aquí, pega el enlace en <b>Reproductor</b> y toca <b>Guardar y ver</b>.</li><li>Toca ▶ en el reproductor de abajo.</li></ol></div><div class="card"><b>Ten en cuenta</b><ul><li>'+c.nota+'</li><li>Si cierras el reproductor, la música se detiene.</li><li>Puede pararse al apagar la pantalla.</li></ul></div></div>';
- o.firstChild.append(boton("Usar "+c.n,function(){o.remove();usar()},"btn"),boton("← Volver",function(){o.remove()},"btn s"));document.body.append(o)}
+ var p=document.createElement("p");p.innerHTML="<b>¿En qué esquina quieres el reproductor?</b>";
+ function en(l){return function(){s("pep1_mus_lado",l);document.body.classList.toggle("ytr",l==="d");o.remove();usar()}}
+ o.firstChild.append(p,boton("↙ Usar en la izquierda",en("i"),"btn"),boton("Usar en la derecha ↘",en("d"),"btn"),boton("← Volver",function(){o.remove()},"btn s"));document.body.append(o)}
 var F=null,sonando=false,titulo="",PL="▶",PA="❚❚";
 function cmd(f){if(F&&F.contentWindow)F.contentWindow.postMessage(JSON.stringify({event:"command",func:f,args:[]}),"https://www.youtube.com")}
 window.addEventListener("message",function(e){if(!F||e.source!==F.contentWindow||e.origin!=="https://www.youtube.com")return;
@@ -2740,6 +2742,7 @@ function pintar(){
  document.body.append(d);
  if(!min)cargar()}
 try{AUD.addEventListener("play",function(){if(mode)AUD.pause()})}catch(e){}
+document.body.classList.toggle("ytr",g("pep1_mus_lado")==="d");
 window.addEventListener("online",pintar);window.addEventListener("offline",pintar);
 var op=window.openProf;
 window.openProf=function(){var res=op.apply(this,arguments);try{
@@ -2787,5 +2790,6 @@ img,video,svg,iframe{max-width:100%}
 #ytbar.sp iframe{flex:none;width:250px;height:80px}
 body.yt{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))!important}
 body.yt.ytv{padding-bottom:calc(260px + env(safe-area-inset-bottom,0px))!important}
+body.ytr #ytbar{left:auto;right:8px}
 </style>
 </body></html>
