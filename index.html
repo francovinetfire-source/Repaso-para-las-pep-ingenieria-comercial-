@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head>
-<meta name="app-version" content="0.5.7"><meta charset="utf-8">
+<meta name="app-version" content="0.6.0.0"><meta charset="utf-8">
 <script>
 /* ===== ARRANQUE: si es un archivo descargado y ya bajó una versión más nueva, abre esa ===== */
 (function(){try{
@@ -999,10 +999,39 @@ function botonesFoto(despues,cambio){const w=document.createElement("div"),a=mk(
   a.onclick=()=>elegirFoto(()=>{AV=miAv();cambio();ver()});b.onclick=()=>{quitarFoto();AV=miAv();cambio();ver()};
   w.append(a,b);despues.after(w);ver();w.ver=ver;return w}
 function chipUpdate(){pintaAv($("pchip"))}
-function saveRun(){const k=f.value,p=Math.round(sc/Q.length*100),t=Math.round((Date.now()-T0)/1000),s=PROG[SUBJ]||(PROG[SUBJ]={}),e=s[k]||(s[k]={runs:0,best:null,plat:false}),before=TIERS.filter(x=>x.ok(e)).length;
-  const r={p,ok:sc,bad:Q.length-sc,n:Q.length,t,d:Date.now()};e.runs++;e.last=r;if(!e.best||p>e.best.p||(p===e.best.p&&t<e.best.t))e.best=r;if(p===100&&t<=3600)e.plat=true;saveProg();
-  const now=TIERS.filter(x=>x.ok(e));let h=`<p style="text-align:center">⏱ ${fmtT(t)} · ✅ ${sc} · ❌ ${Q.length-sc}</p>`;
-  if(k==="*"&&now.length>before)h+=`<p style="text-align:center">🔓 ¡Trofeo desbloqueado: ${now[now.length-1].i} ${now[now.length-1].n}!</p>`;return h}
+/* ===== LOGROS: porcentaje por temas. t[tema]: 1 completado con errores, 2 perfecto. f: materia de corrido, p: de corrido sin errores */
+const METAS=[[25,"🥉"],[50,"🥈"],[75,"🥇"],[100,"🏆"]];
+const temasDe=s=>[...new Set(bank(s).map(x=>x.g))];
+function logTodo(){
+  let a=null;try{a=JSON.parse(localStorage.getItem("pep1_log")||"null")}catch(e){}
+  if(a)return a;
+  /* primera vez: se conserva lo que ya estaba completado antes de este cambio */
+  a={};Object.keys(SUBN).forEach(s=>{const P=PROG[s]||{},m=a[s]={t:{}},all=P["*"]&&P["*"].best;
+    temasDe(s).forEach(g=>{const b=P[g]&&P[g].best,nuevo=/^p[1-5]$/.test(g);let v=b?(b.p===100?2:1):0;
+      if(all&&!nuevo)v=Math.max(v,all.p===100?2:1);if(v)m.t[g]=v});
+    if(all&&s!=="teo"){m.f=1;if(all.p===100)m.p=1}});
+  logGuarda(a);return a}
+function logGuarda(a){try{localStorage.setItem("pep1_log",JSON.stringify(a))}catch(e){}}
+function logPct(s,m){let n=0,c=0,pf=0;temasDe(s).forEach(g=>{const q=cnt(s,g),v=m.t[g]||0;n+=q;if(v)c+=q;if(v===2)pf+=q});
+  return{c:n?Math.floor(c*100/n):0,p:n?Math.floor(pf*100/n):0}}
+function saveRun(){
+  const t=Math.round((Date.now()-T0)/1000),k=f.value,r={p:Math.round(sc/Q.length*100),ok:sc,bad:Q.length-sc,n:Q.length,t,d:Date.now()};
+  const sp=PROG[SUBJ]||(PROG[SUBJ]={}),e=sp[k]||(sp[k]={runs:0,best:null});
+  let h=`<p style="text-align:center">✅ ${sc} · ❌ ${Q.length-sc}</p>`;
+  const A=logTodo(),m=A[SUBJ]||(A[SUBJ]={t:{}}),antes=logPct(SUBJ,m);
+  e.runs++;e.last=r;if(!e.best||r.p>e.best.p)e.best=r;saveProg();
+  if(sc+bad.length<Q.length)return h;
+  const temas=temasDe(SUBJ),hechos=temas.filter(g=>Q.filter(q=>q.it&&q.it.g===g).length>=cnt(SUBJ,g));
+  hechos.forEach(g=>{const v=bad.some(q=>q.it&&q.it.g===g)?1:2;m.t[g]=Math.max(m.t[g]||0,v)});
+  const msg=x=>h+=`<p style="text-align:center">${x}</p>`,entera=hechos.length===temas.length;
+  if(entera&&!m.f){m.f=1;msg("🎖️ <b>Logro especial:</b> ¡completaste toda la materia de corrido!")}
+  if(entera&&!bad.length&&!m.p){m.p=1;msg("🤫 <b>¡Logro secreto!</b> Toda la materia de corrido sin equivocarte.")}
+  logGuarda(A);
+  if(hechos.length){const d=logPct(SUBJ,m);
+    METAS.forEach(([n,i])=>{if(d.p>=n&&antes.p<n)msg(`${i} ¡Felicidades! Completaste el ${n}% <b>sin equivocaciones</b>.`);
+      else if(d.c>=n&&antes.c<n)msg(`${i} ¡Felicidades! Completaste el ${n}% con equivocaciones.`)});
+    msg(`📈 Llevas <b>${d.c}%</b> de la materia (${d.p}% sin errores).`)}
+  return h}
 function bestT(){if(TEMAS)return"";const x=bestT0();return REPORT&&Q.length?x+saveRun():x}
 function logrosNav(n){const el=$("plg");if(!el)return;
   const back=(to,t)=>`<button class="btn s" onclick="logrosNav('${to}')" style="margin:0 0 8px">← ${t}</button>`;
@@ -1011,13 +1040,11 @@ function logrosNav(n){const el=$("plg");if(!el)return;
   else if(n==="s1")el.innerHTML=back("a1","Semestres")+`<h2>Año 1 · Semestre 1</h2><div class="card">Todavía no hay materias en este semestre.</div>`;
   else if(n==="s2")el.innerHTML=back("a1","Semestres")+`<h2>Año 1 · Semestre 2</h2>`+logrosHTML();
   else el.innerHTML=`<div class="subs">${bt("a1","🎓 Año 1","Semestre 1 y 2")}${[2,3,4,5].map(a=>bt("","🔒 Año "+a,"Próximamente")).join("")}</div>`}
-function logrosHTML(){return Object.keys(SUBN).map(s=>{const e=(PROG[s]||{})["*"];let h=`<div class="card"><b>${SUBN[s]}</b>`;
-  if(!e||!e.best)return h+`<div class="sec">Aún no completas el quiz con todos los temas. ¡Empieza para desbloquear trofeos!</div>`+trof({},0)+"</div>";
-  const b=e.best,nx=b.p<50?50:b.p<75?75:100,pct=Math.min(100,Math.round(b.p/nx*100));
-  h+=`<div class="sec">✅ Completaste el quiz · intentos: ${e.runs}<br>Mejor resultado: <b>${b.p}%</b> · ✅ ${b.ok} buenas · ❌ ${b.bad} malas · ⏱ ${fmtT(b.t)}</div>`;
-  h+=b.p<100?`<div class="sec">Siguiente trofeo: ${nx}% <div class="pb"><i style="width:${pct}%"></i></div></div>`:(e.plat?"":`<div class="sec">💎 Platino: repítelo perfecto en menos de 1 hora (tu mejor tiempo: ${fmtT(b.t)}).</div>`);
-  return h+trof(e)+"</div>"}).join("")}
-const trof=e=>`<div class="tr">${TIERS.map(x=>{const u=x.ok(e);return`<div class="${u?"on":""}"><span>${u?x.i:"🔒"}</span><b>${x.n}</b><small>${x.d}</small></div>`}).join("")}</div>`;
+function logrosHTML(){const A=logTodo();return Object.keys(SUBN).map(s=>{const m=A[s]||{t:{}},d=logPct(s,m),tot=temasDe(s).reduce((a,g)=>a+cnt(s,g),0);
+  const tr=METAS.map(([n,i])=>{const v=d.p>=n?2:d.c>=n?1:0;return`<div class="${v?"on":""}"><span>${v?i:"🔒"}</span><b>${n}%</b><small>${v===2?"✨ Sin equivocaciones":v?"Con equivocaciones":"Por conseguir"}</small></div>`}).join("");
+  const esp=(m.f?`<div class="sec">🎖️ <b>Logro especial:</b> toda la materia de corrido</div>`:"")+(m.p?`<div class="sec">🤫 <b>Logro secreto:</b> toda la materia de corrido sin errores</div>`:"");
+  const lista=temasDe(s).map(g=>`${m.t[g]===2?"⭐":m.t[g]?"✅":"⬜"} ${esc(L[g])} <small>(${cnt(s,g)} preg. · ${Math.round(cnt(s,g)*100/tot)}%)</small>`).join("<br>");
+  return`<div class="card"><b>${SUBN[s]}</b><div class="sec">Llevas <b>${d.c}%</b> · sin errores ${d.p}%<div class="pb"><i style="width:${d.c}%"></i></div></div><div class="tr">${tr}</div>${esp}<details><summary>Ver mis temas (✅ completado · ⭐ sin errores)</summary><p>${lista}</p></details></div>`}).join("")}
 AV=miAv();chipUpdate();
 /* ===== MÚSICA ===== */
 const TRK=["Noise · EVAN","Body · ATEEZ","Angel Bite · TXT","Sweetest Escape · TXT"];
@@ -1051,10 +1078,10 @@ function openProf(){hide3();const v=$("prof");v.style.display="block";
   $("bc").onclick=()=>{const e=$("pcols");e.style.display=e.style.display==="none"?"flex":"none"};
   logrosNav("anios");window.scrollTo(0,0)}
 let SUBJ="teo";
-const bank=s=>s==="eng"?EB:s==="alg"?AB:s==="mic"?MB:s==="mat"?TB:D,cnt=(s,k)=>bank(s).filter(x=>x.g===k).length*(s==="teo"?2:1);
+const bank=s=>s==="eng"?EB:s==="alg"?AB:s==="mic"?MB:s==="mat"?TB:D,nPreg=(s,x)=>s==="teo"&&x.c[0]!=="~"?2:1,cnt=(s,k)=>bank(s).filter(x=>x.g===k).reduce((n,x)=>n+nPreg(s,x),0);
 function setSubj(s){SUBJ=s;const ks=s==="eng"?EK:s==="alg"?AK:s==="mic"?MK:s==="mat"?CK:TK;
   $("ttl").textContent={eng:"🇬🇧 Inglés 1 · PEP 1",teo:"📚 Teoría Administrativa · PEP 1",alg:"📐 Álgebra Lineal 1 · PEP 1",mic:"💹 Principios de Microeconomía · PEP 1",mat:"∫ Matemáticas para la Adm. y Economía II · PEP 1"}[s];
-  f.innerHTML=`<option value="*">Todos los temas (${bank(s).length*(s==="teo"?2:1)} preguntas)</option>`+ks.map(k=>`<option value="${k}">${L[k]} (${cnt(s,k)})</option>`).join("")}
+  f.innerHTML=`<option value="*">Todos los temas (${bank(s).reduce((n,x)=>n+nPreg(s,x),0)} preguntas)</option>`+ks.map(k=>`<option value="${k}">${L[k]} (${cnt(s,k)})</option>`).join("")}
 setSubj("teo");
 f.onchange=()=>start();
 function start(list){
@@ -1571,7 +1598,7 @@ document.addEventListener("click",function(e){try{var o=e.target.closest&&e.targ
 <script>
 /* ===== PROGRESO: se conserva al actualizar la app + copia de seguridad ===== */
 (function(){try{
-var OKK=/^(pep1_(prof|prog|aud|theme|ts|resume|saved|lei|racha|est|hoy|meta|fav|snd)|best_[a-z0-9_]+)$/;
+var OKK=/^(pep1_(prof|prog|aud|theme|ts|resume|saved|lei|racha|est|hoy|meta|fav|snd|log)|best_[a-z0-9_]+)$/;
 function $(i){return document.getElementById(i)}
 function mkb(id,txt,cls){var b=document.createElement("button");b.id=id;b.type="button";b.className=cls;b.textContent=txt;return b}
 /* 1) pedir almacenamiento persistente (Chrome no lo borra solo) */
@@ -2113,7 +2140,7 @@ function sync0(){
   if(rp){
     var rm=Z.rs.indexOf(myid())>=0,rk=Z.rs.length,rn=Z.n||1;
     g("pzh").textContent="Partida en pausa";
-    g("pzt").textContent="Todos pausaron. El cronómetro está detenido: el tiempo en pausa no se suma a tu tiempo para el trofeo 💎 Platino (100% en menos de 1 hora).";
+    g("pzt").textContent="Todos pausaron. El cronómetro está detenido.";
     setT(g("pzp"),"⏸ Pausaron "+rn+"/"+rn+": "+nm((LIST||[]).map(function(x){return x.id})));
     setT(g("pzn"),"Listos para reanudar "+rk+"/"+rn+(rk?": "+nm(Z.rs):""));
     setT(pzr,rm?("⏳ Esperando a los demás "+rk+"/"+rn+" · toca para cancelar"):("▶ Reanudar "+rk+"/"+rn));
@@ -2125,7 +2152,7 @@ function sync0(){
   }else if(PST&&!room){
     g("pzp").textContent="";g("pzh").textContent="Quiz en pausa";
     g("pzt").textContent="⏱ Tiempo hasta ahora: "+fmt(Math.max(0,Math.round((PST-T0)/1000)))+" · pregunta "+(i+1)+" de "+Q.length;
-    g("pzn").textContent="El cronómetro está detenido: el tiempo en pausa no se suma a tu tiempo para el trofeo 💎 Platino (100% en menos de 1 hora). Tu progreso sigue guardado: tómate tu descanso.";
+    g("pzn").textContent="El cronómetro está detenido. Tu progreso sigue guardado: tómate tu descanso.";
     pzr.textContent="▶ Reanudar el quiz";pzf.style.display="none";
     if(o.style.display!=="flex"){o.style.display="flex";try{pzr.focus()}catch(e){}}
   }else{
@@ -2327,7 +2354,7 @@ window.openProf=function(){var r=op.apply(this,arguments);try{
 (function(){try{
 var LINK="https://francovinetfire-source.github.io/Repaso-para-las-pep-ingenieria-comercial-/";
 var EN_LINK=location.hostname==="francovinetfire-source.github.io";
-var OK=/^(pep1_(prof|prog|aud|theme|ts|resume|saved|hnav|ent|ult|lei|racha|est|hoy|meta|fav|snd)|best_[a-z0-9_]+)$/;
+var OK=/^(pep1_(prof|prog|aud|theme|ts|resume|saved|hnav|ent|ult|lei|racha|est|hoy|meta|fav|snd|log)|best_[a-z0-9_]+)$/;
 /* recibe el progreso que viene desde un archivo descargado */
 if(/^https?:$/.test(location.protocol)&&location.hash.indexOf("#mig=")===0){try{
  var d=JSON.parse(decodeURIComponent(location.hash.slice(5)));history.replaceState(null,"",location.pathname+location.search);
@@ -2402,7 +2429,7 @@ function aplicar(){var c=r.querySelector(".card.rm");if(!c)return;var b=c.queryS
  if(b)b.onclick=function(){abierta=!abierta;c.classList.toggle("min",!abierta)}}
 new MutationObserver(aplicar).observe(r,{childList:true});aplicar();
 /* número de versión al pie del inicio */
-var v=document.querySelector('meta[name="app-version"]').content,p=document.createElement("p");p.style.cssText="text-align:center;color:var(--mut);font-size:13px;margin:24px 0 0";p.textContent="Versión "+v;document.getElementById("home").appendChild(p);
+var v=document.querySelector('meta[name="app-version"]').content,p=document.createElement("p");p.style.cssText="text-align:center;color:var(--mut);font-size:13px;margin:24px 0 0";p.textContent="Versión "+v.replace(/^(\d+\.\d+\.\d+)\.0$/,"$1");document.getElementById("home").appendChild(p);
 }catch(e){}})();
 </script>
 <script>
@@ -2694,7 +2721,7 @@ window.deepQuiz=function(k){d.style.display="none";quizTema(k)};
 })()</script>
 <script>/* ===== NOVEDADES: pantalla que aparece una vez después de actualizar ===== */
 (function(){try{
-var CL={"0.5.7":{"t":"PEPtalk 0.5.7","n":["🎯 <b>Elige cómo estudiar</b>: en cada materia escoges tu método y estudias con el material real: Quiz, Tarjetas, Explícalo, Aprender, Con amigos o Mis errores.","⏱️ Dices cuánto tiempo tienes (5, 15 o 30 min) y qué unidad, o tocas <b>Recomiéndame uno</b>.","🃏 Las <b>Tarjetas</b> recuerdan lo que fallas y te lo vuelven a mostrar justo antes de olvidarlo.","🔎 Lo que fallas se puede guardar en tu <b>Cuaderno de errores</b>.","🎨 Arreglado: los títulos de cada tema en el Repaso ahora se leen bien."]},"0.5.6":{"t":"PEPtalk 0.5.6","n":["🎓 <b>Cómo estudiar mejor</b> ahora trae métodos de las mejores universidades y países: errores (Japón), Notas Cornell, Defiende tu respuesta (Oxford), Discutir de a dos (Harvard) y De lo concreto a lo abstracto (Singapur).","🔎 <b>Cuaderno de errores</b> en cada materia: anota por qué fallaste y la app te avisa cuándo reintentarlo.","🍅 <b>Pomodoro</b> con dos ritmos: 25/5 o 45/15 (estilo Finlandia).","🔔 Sigue la <b>repetición espaciada</b>, el Feynman y el quiz mezclado de la 0.5.5, con más color por materia."]},"0.5.3":{"t":"PEPtalk 0.5.3","n":["🗣️ <b>Resumen nuevo en todas las materias</b>: primero en idioma humano, después la idea clave.","🎛️ <b>Partes interactivas</b> en cada tema: gráficos, deslizadores y juegos.","👀 <b>Cómo leerlo</b> y 🧩 <b>un ejemplo difícil explicado fácil</b>.","📖 Está en <b>Repaso</b> y en <b>Repaso más profundo</b>.","📌 La <b>barra de temas queda fija arriba</b>: salta a cualquiera sin deslizar."]},"0.5.2":{"t":"PEPtalk 0.5.2","n":["📚 <b>Repaso profundo renovado</b>: un concepto a la vez, con ejemplos largos y explicados.","🪜 <b>Paso a paso más claro</b>: cada paso dice qué se hace y por qué.","⌨️ Arreglado el <b>teclado</b> en el paso a paso.","⏱️ Nuevos ejercicios de <b>razón de cambio en el tiempo</b>."]},"0.5.1":{"t":"PEPtalk 0.5.1","n":["⚡ <b>Más fluida</b>: mejor respuesta al tocar y al deslizar la pantalla.","📱 <b>Más compatible</b>: corregido un error en iPhone y iPad con iOS antiguo.","🆕 Las novedades muestran <b>solo lo de esta actualización</b>.","🪜 <b>Paso a paso</b> en ejercicios de mate: cuando te equivocas y en Repaso profundo.","👀 Quiz y repaso <b>más fáciles de leer</b>.","🎵 <b>Reproductor de YouTube</b> (con internet): actívalo en Mi perfil.","💻 La app <b>se ajusta a tu pantalla</b>: celular, tablet o PC.","🟢 También puedes escuchar con <b>Spotify</b> desde Mi perfil."]}};
+var CL={"0.6.0.0":{"t": "PEPtalk 0.6.0", "n": ["🏆 <b>Nuevos logros</b>: cada tema completado en el Quiz suma a tu porcentaje, con trofeos al 25, 50, 75 y 100%.", "🤫 Logros especiales por completar una materia de corrido.", "📚 Más contenido de <b>Teoría Administrativa</b>, Unidad III.", "🃏 Nuevas formas de practicar bajo Quiz y Repaso.", "👥 Salas: puedes pegar la invitación completa para unirte."]},"0.5.7":{"t":"PEPtalk 0.5.7","n":["🎯 <b>Elige cómo estudiar</b>: en cada materia escoges tu método y estudias con el material real: Quiz, Tarjetas, Explícalo, Aprender, Con amigos o Mis errores.","⏱️ Dices cuánto tiempo tienes (5, 15 o 30 min) y qué unidad, o tocas <b>Recomiéndame uno</b>.","🃏 Las <b>Tarjetas</b> recuerdan lo que fallas y te lo vuelven a mostrar justo antes de olvidarlo.","🔎 Lo que fallas se puede guardar en tu <b>Cuaderno de errores</b>.","🎨 Arreglado: los títulos de cada tema en el Repaso ahora se leen bien."]},"0.5.6":{"t":"PEPtalk 0.5.6","n":["🎓 <b>Cómo estudiar mejor</b> ahora trae métodos de las mejores universidades y países: errores (Japón), Notas Cornell, Defiende tu respuesta (Oxford), Discutir de a dos (Harvard) y De lo concreto a lo abstracto (Singapur).","🔎 <b>Cuaderno de errores</b> en cada materia: anota por qué fallaste y la app te avisa cuándo reintentarlo.","🍅 <b>Pomodoro</b> con dos ritmos: 25/5 o 45/15 (estilo Finlandia).","🔔 Sigue la <b>repetición espaciada</b>, el Feynman y el quiz mezclado de la 0.5.5, con más color por materia."]},"0.5.3":{"t":"PEPtalk 0.5.3","n":["🗣️ <b>Resumen nuevo en todas las materias</b>: primero en idioma humano, después la idea clave.","🎛️ <b>Partes interactivas</b> en cada tema: gráficos, deslizadores y juegos.","👀 <b>Cómo leerlo</b> y 🧩 <b>un ejemplo difícil explicado fácil</b>.","📖 Está en <b>Repaso</b> y en <b>Repaso más profundo</b>.","📌 La <b>barra de temas queda fija arriba</b>: salta a cualquiera sin deslizar."]},"0.5.2":{"t":"PEPtalk 0.5.2","n":["📚 <b>Repaso profundo renovado</b>: un concepto a la vez, con ejemplos largos y explicados.","🪜 <b>Paso a paso más claro</b>: cada paso dice qué se hace y por qué.","⌨️ Arreglado el <b>teclado</b> en el paso a paso.","⏱️ Nuevos ejercicios de <b>razón de cambio en el tiempo</b>."]},"0.5.1":{"t":"PEPtalk 0.5.1","n":["⚡ <b>Más fluida</b>: mejor respuesta al tocar y al deslizar la pantalla.","📱 <b>Más compatible</b>: corregido un error en iPhone y iPad con iOS antiguo.","🆕 Las novedades muestran <b>solo lo de esta actualización</b>.","🪜 <b>Paso a paso</b> en ejercicios de mate: cuando te equivocas y en Repaso profundo.","👀 Quiz y repaso <b>más fáciles de leer</b>.","🎵 <b>Reproductor de YouTube</b> (con internet): actívalo en Mi perfil.","💻 La app <b>se ajusta a tu pantalla</b>: celular, tablet o PC.","🟢 También puedes escuchar con <b>Spotify</b> desde Mi perfil."]}};
 var MIA=document.querySelector('meta[name="app-version"]').content;
 function vc(a,b){function n(v){return String(v||"0").replace(/^0\.6\.([0-2])$/,function(m,x){return"0.5.0."+(+x+1)}).split(".")}a=n(a);b=n(b);for(var i=0;i<Math.max(a.length,b.length);i++){var x=+a[i]||0,y=+b[i]||0;if(x!==y)return x>y?1:-1}return 0}
 function g(k){try{return localStorage.getItem(k)||""}catch(e){return ""}}
