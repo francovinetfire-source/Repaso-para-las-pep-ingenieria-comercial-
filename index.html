@@ -159,7 +159,8 @@ function hnav(id,quieto){var L=["hY","hS","hS1","hM"];if(L.indexOf(id)<0)id="hY"
 <div id="player"><button onclick="loadT(TI-1,!AUD.paused||!AUD.src?true:false)" title="Anterior" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 6h2v12H6zM9.5 12 18 6v12z"/></svg></button><button id="mpl" onclick="togglePlay()" title="Pausar / reproducir" aria-label="Reproducir o pausar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button><button onclick="loadT(TI+1,true)" title="Siguiente" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 6h2v12h-2zM6 18V6l8.5 6z"/></svg></button><div class="mqx pz" id="mq"><div class="mqi" id="mqi"><span id="mt" class="mqu">Noise · EVAN</span></div></div><button id="mlo" onclick="toggleLoop()" title="Repetir en bucle" aria-label="Repetir en bucle" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg></button></div>
 <button id="fsb" title="Pantalla completa" aria-label="Pantalla completa" onclick="toggleFS()">⛶</button><button id="pchip" onclick="openProf()" title="Mi perfil y logros"></button>
 <div id="prof" style="display:none"></div>
-<div id="mode" style="display:none"><button class="btn s" onclick="goHome()" style="margin:0 0 8px">← Materias</button><h1 id="mttl"></h1><div class="subs"><button class="sub" onclick="openQuiz()"><b>🧠 Quiz</b><br>Preguntas para estudiar</button><button class="sub" onclick="openRev()"><b>📖 Repaso de materia</b><br>Contenido y resumen</button></div><a id="pdfA" class="btn s pdfbtn" href="#" download target="_blank" rel="noopener" style="display:flex;text-align:center;text-decoration:none;margin:14px 0 0">📄 Descargar PDF de esta materia</a></div>
+<div id="mode" style="display:none"><button class="btn s" onclick="goHome()" style="margin:0 0 8px">← Materias</button><h1 id="mttl"></h1><div class="subs"><button class="sub" onclick="openQuiz()"><b>🧠 Quiz</b><br>Preguntas para estudiar</button><button class="sub" onclick="openRev()"><b>📖 Repaso de materia</b><br>Contenido y resumen</button></div><h2>Otros métodos de estudio</h2><div class="subs"><button class="sub" onclick="openMet('tar')"><b>🃏 Tarjetas</b><br>Voltea y memoriza</button><button class="sub" onclick="openMet('vf')"><b>⚖️ Verdadero o falso</b><br>Decide rápido</button><button class="sub" onclick="openMet('par')"><b>🧩 Emparejar</b><br>Une cada par</button><button class="sub" onclick="openMet('esc')"><b>✍️ Escribir</b><br>Responde de memoria</button></div><a id="pdfA" class="btn s pdfbtn" href="#" download target="_blank" rel="noopener" style="display:flex;text-align:center;text-decoration:none;margin:14px 0 0">📄 Descargar PDF de esta materia</a></div>
+<div id="otm" style="display:none"><button class="btn s" onclick="openSubj(SUBJ)" style="margin:0 0 8px">← Métodos</button><h1 id="otmt"></h1><select id="otmf" aria-label="Tema" onchange="metStart()"></select><div id="otmc"></div></div>
 <div id="rev" style="display:none"><button class="btn s" onclick="openSubj(SUBJ)" style="margin:0 0 8px">← Quiz o repaso</button><h1 id="rttl"></h1><button class="btn" id="deepGo" onclick="openDeep()" style="width:100%;margin:0 0 12px;padding:14px">🔬 Repaso más profundo<br><small style="font-weight:400">Toda la materia ordenada · explícamelo más simple · ponte a prueba</small></button><select id="rf" onchange="revShow()"></select><div id="rc"></div></div>
 <div id="app" style="display:none"><button class="btn s" onclick="goHome()" style="margin:0 0 8px">← Materias</button>
 <h1 id="ttl">📚 Teoría Administrativa · PEP 1</h1>
@@ -190,7 +191,7 @@ window.addEventListener("error",function(e){
   if(!b){b=document.createElement("div");b.id="errb";b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99;background:#d64545;color:#fff;padding:8px 12px;font:13px system-ui;word-break:break-word";document.body.appendChild(b)}
   b.textContent="⚠️ Error: "+(e.message||"desconocido")+" — mándale una captura a quien hizo la app."}catch(_){}
 });
-function goHome(){["mode","rev","prof"].forEach(function(i){document.getElementById(i).style.display="none"});if(typeof ME!=="undefined"&&ME&&typeof leave==="function")leave();document.getElementById("app").style.display="none";document.getElementById("home").style.display="block"}
+function goHome(){if(typeof ME!=="undefined"&&ME&&!confirm("¿Salir de la sala?"))return;["mode","rev","prof","otm"].forEach(function(i){document.getElementById(i).style.display="none"});if(typeof ME!=="undefined"&&ME&&typeof leave==="function")leave();document.getElementById("app").style.display="none";document.getElementById("home").style.display="block"}
 const L={a:"Funciones y eficiencia",b:"Katz y tipos de administración",c:"Roles de Mintzberg",d:"Variables y orígenes",e:"Teoría de sistemas",f:"Componentes y organización como sistema",g:"Propiedades de los sistemas",h:"Oportunidades (Muñoz)",i:"Equipos emprendedores (Cooney y Bird)",j:"Modelo y propuesta de valor",k:"Bloques del Canvas",l:"Taylor",m:"Funciones de Fayol",n:"Principios de Fayol",o:"Taylor vs. Fayol"};
 const S={a:"Unidad I · Chiavenato cap. 1 y 8",b:"Unidad I · Chiavenato cap. 1 y 8",c:"Unidad I · Chiavenato cap. 1 y 8",d:"Unidad I · Chiavenato cap. 1 y 8",e:"Unidad I · Clase de Sistemas (TGS)",f:"Unidad I · Clase de Sistemas (TGS)",g:"Unidad I · Clase de Sistemas (TGS)",h:"Unidad II · Cooney y Muñoz",i:"Unidad II · Cooney y Muñoz",j:"Unidad II · Canvas y Propuesta de Valor",k:"Unidad II · Canvas y Propuesta de Valor",l:"Unidad III · Taylor",m:"Unidad III · Fayol",n:"Unidad III · Fayol",o:"Unidad III · Taylor vs. Fayol"};
 const raw=`a|Planeación|Etapa en que se define qué se quiere lograr (la meta) y qué pasos y recursos hacen falta para lograrlo|La jefa fija la meta de vender 100 panes y calcula qué ingredientes va a necesitar
@@ -593,6 +594,7 @@ F("M5","Excedente de mercado (Ayud. V)","Con las mismas demandas y P = 4, ¿cuá
 );
 (function(){var t=MB.map(function(x,i){return[x,i]});t.sort(function(a,b){return MK.indexOf(a[0].g)-MK.indexOf(b[0].g)||a[1]-b[1]});MB.length=0;t.forEach(function(p){MB.push(p[0])})})();
 /* ===== MODOS: QUIZ / REPASO ===== */
+if(!Array.prototype.flatMap)Array.prototype.flatMap=function(f){return[].concat.apply([],this.map(f))};
 const RES={
 alg:{entra:["Teorema de Rouché-Frobenius: decidir si un sistema tiene solución única, infinitas soluciones o ninguna (incluye sistemas con parámetro m).","Condiciones necesarias y suficientes para que una matriz tenga inversa, y cálculo de la inversa (incluye matrices con parámetro m).","Regla de Cramer para resolver sistemas.","La adjunta para obtener la inversa de una matriz.","En la ayudantía también aparecen propiedades de determinantes (por ejemplo det(A) a partir de C⁻¹ = 3A²Bᵗ)."],
  res:["<b>Rouché-Frobenius:</b> con n incógnitas, ρ(A)=ρ(A|B)=n → solución única; ρ(A)=ρ(A|B)<n → infinitas (n−ρ parámetros libres); ρ(A)≠ρ(A|B) → sin solución. Escalona (A|B) y cuenta filas no nulas.","<b>Inversa:</b> A cuadrada es invertible ⇔ det(A)≠0 ⇔ ρ(A)=n. Con parámetro m, resuelve det(A)=0 para hallar dónde NO es invertible. Gauss-Jordan: (A|I) → (I|A⁻¹). En 2×2: A⁻¹=(1/(ad−bc))·(d −b; −c a).","<b>Adjunta:</b> Adj(A)=Cᵗ (cofactores traspuestos), con Cᵢⱼ=(−1)ⁱ⁺ʲ·Mᵢⱼ. Luego A⁻¹=Adj(A)/det(A) y det(Adj A)=det(A)ⁿ⁻¹.","<b>Determinantes:</b> det(AB)=det A·det B; det(Aᵗ)=det A; det(A⁻¹)=1/det A; det(cA)=cⁿ·det A; intercambiar dos filas cambia el signo; filas iguales ⇒ 0; triangular ⇒ producto de la diagonal.","<b>Cramer:</b> xᵢ=det(Aᵢ)/det(A), donde Aᵢ es A con la columna i cambiada por B. Solo si A es cuadrada y det(A)≠0."]},
@@ -646,7 +648,7 @@ function revShow(){const v=$("rf").value,cs=revCards(),uno=v.indexOf(":")>0;let 
   ls.forEach(i=>{const c=cs[i];if(c.g!==last){last=c.g;h+=`${idhTitle(c.g)}<small>📖 ${esc(S[c.g])}</small><button class="btn s" onclick="quizTema('${c.g}')">🧠 Practicar este tema</button>${uno?"":idhBlock(c.g)}${SUBJ==="eng"?conH(c.g):""}${SUBJ==="teo"?"":`<details class="cfg"><summary>🧠 Guía del tema: paso a paso y errores típicos</summary>${guiaH(c.g)}</details>`}${uno?"":'<h3>📚 Concepto por concepto</h3>'}`}
     h+=`<div class="card"><b>${esc(c.t)}</b><div class="sec"><b>📘 Definición y regla</b><br>${esc(c.def)}</div><div class="sec">${c.body}</div>${window.mgHost?mgHost(c):""}</div>`});
   $("rc").innerHTML=h+resumen();idhInit($("rc"));if(window.mgInit)mgInit($("rc"));window.scrollTo(0,0)}
-const hide3=()=>{["home","mode","rev","app","prof"].forEach(i=>$(i).style.display="none");if($("pchip"))chipUpdate()};
+const hide3=()=>{["home","mode","rev","app","prof","otm"].forEach(i=>$(i).style.display="none");if($("pchip"))chipUpdate()};
 function openSubj(s){setSubj(s||"teo");hide3();$("mttl").textContent=$("ttl").textContent;$("mode").style.display="block"}
 function openQuiz(){if(typeof ME==="undefined"||!ME)start();hide3();$("app").style.display="block";AV=miAv();if(typeof ME!=="undefined"&&!ME&&typeof renderRoom==="function")renderRoom()}
 function openRev(v){revFill();hide3();$("rttl").textContent="📖 Repaso · "+$("ttl").textContent.replace(/^\S+\s/,"").replace(" · PEP 1","");$("rev").style.display="block";if(v)$("rf").value=v;revShow()}
@@ -1069,7 +1071,7 @@ function pzEval(){
 function bcast(){
   recompute();
   LIST=Object.entries(PLAYERS).map(([id,p])=>({id,name:p.name,av:p.av,score:p.score,answered:p.answered}));
-  pubAll({t:"list",l:LIST,cfg:{s:SEED,f:f.value,m:SUBJ,t:TEMAS}});
+  pubAll({t:"list",l:LIST,cfg:{s:SEED,f:f.value,m:SUBJ,t:TEMAS,v:bank(SUBJ).length}});
   PZ=pzEval();pubAll(PZ);if(window.pzApply)window.pzApply();
   renderRoom();
 }
@@ -1245,7 +1247,7 @@ window.addEventListener("online",resync);window.addEventListener("pageshow",resy
 window.addEventListener("pagehide",function(){if(ME&&!HUB&&NT.mq)NT.mq.pub(tp("h"),{id:NT.cid,cn:NT.cn,t:"bye"})});
 document.addEventListener("visibilitychange",function(){if(!document.hidden){resync();wake()}});
 var WL=null;
-function wake(){try{if(HUB&&navigator.wakeLock&&!document.hidden){navigator.wakeLock.request("screen").then(function(l){WL=l}).catch(function(){})}}catch(e){}}
+function wake(){try{if((HUB||ME)&&navigator.wakeLock&&!document.hidden){navigator.wakeLock.request("screen").then(function(l){WL=l}).catch(function(){})}}catch(e){}}
 function stopSearch(){clearTimeout(NT.ft);clearInterval(NT.jt);if(NT.mq){NT.mq.close();NT.mq=null}}
 function netFail(msg){stopSearch();BUSY="";RERR=msg;renderRoom()}
 
@@ -1325,9 +1327,10 @@ function hostIn(d){
 }
 
 /* ---- INVITADO ---- */
+function leeCodigo(v){v=String(v||"").trim();const m=v.match(/(?:sala=|c[oó]digo\s*:?\s*)([A-Za-z0-9]{5})(?![A-Za-z0-9])/i);return(m?m[1]:v.replace(/[^A-Za-z0-9]/g,"")).toUpperCase()}
 function joinRoom(){AV=miAv();
   const nm=nameOk();if(!nm){renderRoom();return}
-  const code=($("cd").value||"").replace(/[^A-Za-z0-9]/g,"").toUpperCase();
+  const code=leeCodigo($("cd").value);
   if(!code){RERR="Escribe el código de la sala.";renderRoom();return}
   if(!netOk()){renderRoom();return}
   stopSearch();
@@ -1348,7 +1351,7 @@ function findRoom(){
 function clientWire(mq){
   mq.onmsg=clientIn;mq.onup=sendJoin;
   BUSY="";ME=true;NT.got=false;NT.hb=0;NT.tk=Date.now();renderRoom();
-  mq.sub(tp("b"));mq.sub(tp("u/"+NT.cid));
+  mq.sub(tp("b"));mq.sub(tp("u/"+NT.cid));wake();
   sendJoin();
   let n=0;clearInterval(NT.jt);
   NT.jt=setInterval(()=>{
@@ -1367,7 +1370,7 @@ function clientIn(t,m){
   if(NT.hb)NT.hb=Date.now();
   if(d.t==="who"){sendJoin();return}
   if(d.t==="pos"){POS=+d.s||0}
-  else if(d.t==="list"){LIST=d.l;if(d.cfg&&SEED==null){SEED=d.cfg.s;if(d.cfg.m&&d.cfg.m!==SUBJ)setSubj(d.cfg.m);f.value=d.cfg.f;TEMAS=Array.isArray(d.cfg.t)&&d.cfg.t.length?d.cfg.t:null;pintaTemas();f.disabled=true;start();i=Math.min(POS,Q.length);show()}}
+  else if(d.t==="list"){const c=d.cfg;if(c&&c.v&&(["teo","alg","mic","mat","eng"].indexOf(c.m)<0||c.v!==bank(c.m).length)){leaveWith("Tu app y la del anfitrión son versiones distintas. Actualicen ambas y vuelvan a entrar.");return}LIST=d.l;if(d.cfg&&SEED==null){SEED=d.cfg.s;if(d.cfg.m&&d.cfg.m!==SUBJ)setSubj(d.cfg.m);f.value=d.cfg.f;TEMAS=Array.isArray(d.cfg.t)&&d.cfg.t.length?d.cfg.t:null;pintaTemas();f.disabled=true;start();i=Math.min(POS,Q.length);show()}}
   else if(d.t==="pz"){PZ={st:+d.st||0,pz:d.pz||[],rs:d.rs||[],n:+d.n||0};if(window.pzApply)window.pzApply()}
   else if(d.t==="full"){leaveWith("La sala está llena (12 de 12).");return}
   else if(d.t==="closed"){leaveWith("La sala se cerró.");return}
@@ -1410,7 +1413,7 @@ function buildForm(el){
   const c=mk("div",null,"card rm");AV=miAv();c.append(mk("b","🏆 Sala online"),mk("br"));
   const pi=mk("div",null,"pbig");pintaAv(pi);c.append(pi,mk("small","Tu ícono es el de tu perfil (se cambia en 👤 Mi perfil). Aquí solo puedes cambiar tu nombre para esta sala:"));
   const n=mk("input");n.id="nm";n.maxLength=16;n.setAttribute("autocomplete","off");n.placeholder="Tu nombre";n.value=v0||PROF.n||"";
-  const cd=mk("input");cd.id="cd";cd.maxLength=12;cd.setAttribute("autocapitalize","characters");cd.setAttribute("autocomplete","off");cd.setAttribute("autocorrect","off");cd.setAttribute("spellcheck","false");cd.placeholder="Código de sala (para unirte)";cd.value=v1;
+  const cd=mk("input");cd.id="cd";cd.maxLength=300;cd.setAttribute("autocapitalize","characters");cd.setAttribute("autocomplete","off");cd.setAttribute("autocorrect","off");cd.setAttribute("spellcheck","false");cd.placeholder="Código de sala (para unirte)";cd.value=v1;
   const b1=mk("button","Crear sala nueva","btn");b1.onclick=elegirTemas;
   const b2=mk("button","Unirme con código","btn s");b2.onclick=joinRoom;
   c.append(n,b1,cd,b2);
@@ -1437,7 +1440,7 @@ function buildRoom(el){
   el.append(c);
 }
 function invite(btn){
-  const u="https://francovinetfire-source.github.io/Repaso-para-las-pep-ingenieria-comercial-/#sala="+RCODE,t="Únete a mi sala de repaso. Código: "+RCODE;
+  const u=(location.protocol==="https:"?location.origin+location.pathname:"https://francovinetfire-source.github.io/Repaso-para-las-pep-ingenieria-comercial-/")+"#sala="+RCODE,t="Únete a mi sala de repaso. Código: "+RCODE;
   const copiar=()=>{if(navigator.clipboard)navigator.clipboard.writeText(t+" "+u).then(()=>{btn.textContent="✅ Invitación copiada"},()=>prompt("Copia este enlace:",u));else prompt("Copia este enlace:",u)};
   if(navigator.share)navigator.share({title:"Sala online",text:t,url:u}).catch(e=>{if(!e||e.name!=="AbortError")copiar()});else copiar();
 }
@@ -4026,5 +4029,89 @@ var a=$("pdfA");m.insertBefore(d,a);paintT();hubPaint()}
 badges();
 if(false){var h=$("home"),x=document.createElement("div");x.id="nov55";x.innerHTML="<b>✨ Versión 0.5.5</b><br>Más color por materia, repaso y gráficos mejorados, y nuevos métodos de estudio: repetición espaciada, Feynman, Pomodoro y más. Entra a cualquier materia.<br><button>Entendido</button>";x.querySelector("button").onclick=function(){x.remove();try{localStorage.setItem("pep1_nov","0.5.5")}catch(e){}};if(h)h.insertBefore(x,h.firstChild)}
 }catch(e){}})();
+</script>
+<style>
+#otm select{width:100%;font:inherit;padding:10px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);margin:0 0 12px}.mp{display:block;width:100%;text-align:left;font:inherit;color:var(--tx);background:var(--card);border:2px solid var(--bd);border-radius:12px;padding:11px;margin:0 0 8px;cursor:pointer}.mp.sel{border-color:var(--ac)}.mp.si{background:var(--ok);border-color:var(--okb)}.mp.no{background:var(--ko);border-color:var(--kob)}
+</style>
+<script>
+/* ===== OTROS MÉTODOS DE ESTUDIO ===== */
+const MET={tar:"🃏 Tarjetas",vf:"⚖️ Verdadero o falso",par:"🧩 Emparejar",esc:"✍️ Escribir de memoria"};
+let MT="tar",MQ_=[],MI=0,MOK=0,MBAD=[];
+/* convierte una pregunta de cualquier materia en {pregunta, respuesta, explicación} */
+function metCard(x){
+  if(SUBJ==="teo")return{g:x.g,q:x.d,a:x.n,ex:x.c?"Ejemplo: "+x.c.replace(/^~/,""):""};
+  const o=x.mk(),t=o.alg||o.en?esc:v=>v;
+  return{g:o.it.g,q:(o.en?"<small>"+esc(o.ins[1])+"</small><br>":"")+t(o.en?o.s:o.q),a:t(o.en||o.alg?o.ans:o.o.find(y=>y.ok).t),ex:t((o.en||o.alg?o.ex:o.exp)||""),rd:o.rd}
+}
+function openMet(m){
+  MT=m;hide3();$("otm").style.display="block";$("otmt").textContent=MET[m];
+  const ks=[...new Set(bank(SUBJ).map(x=>x.g))];
+  $("otmf").innerHTML='<option value="*">Todos los temas</option>'+ks.map(k=>`<option value="${k}">${esc(L[k])}</option>`).join("");
+  try{const t=localStorage.getItem("pep1_otm_"+SUBJ);if(ks.indexOf(t)>=0)$("otmf").value=t}catch(e){}
+  metStart();window.scrollTo(0,0)
+}
+function metStart(list){
+  const k=$("otmf").value;
+  try{localStorage.setItem("pep1_otm_"+SUBJ,k)}catch(e){}
+  MQ_=sh(list||bank(SUBJ).filter(x=>k==="*"||x.g===k).map(metCard));
+  MI=MOK=0;MBAD=[];metShow()
+}
+function metCuenta(c,ok){try{
+  if(window.__pepHook)window.__pepHook({it:{g:c.g}},ok);
+  const dia=d=>d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(),h=dia(new Date()),r=JSON.parse(localStorage.getItem("pep1_racha")||"null")||{n:0,d:""};
+  if(r.d!==h)localStorage.setItem("pep1_racha",JSON.stringify({n:r.d===dia(new Date(Date.now()-864e5))?r.n+1:1,d:h}))}catch(e){}}
+function metMark(good){metCuenta(MQ_[MI],good);if(good)MOK++;else MBAD.push(MQ_[MI])}
+function metNext(){MI+=MT==="par"?4:1;metShow();window.scrollTo(0,0)}
+function metHead(c){return`<span class="tag">${esc(L[c.g])}</span>${c.rd?`<details><summary>📄 Ver texto</summary><div class="sec">${RT}</div></details>`:""}<div class="q">${c.q}</div>`}
+const metWhy=c=>secB("Respuesta",c.a)+(c.ex?secB("Explicación",c.ex):"");
+function metBtn(id,t,fn,sec){const b=document.createElement("button");b.className="btn"+(sec?" s":"");b.textContent=t;b.onclick=fn;$(id).append(b);return b}
+function metShow(){
+  const el=$("otmc");
+  if(MI>=MQ_.length){
+    el.innerHTML=`<div class="card" id="mbox"><div class="big">${MOK}/${MOK+MBAD.length}</div><p style="text-align:center">${MBAD.length?"Repasa las que fallaste.":"¡Perfecto! 🎉"}</p></div>`;
+    const bad=MBAD.slice();
+    if(bad.length)metBtn("mbox","Repetir solo las falladas",()=>metStart(bad));
+    metBtn("mbox","Empezar de nuevo",()=>metStart(),true);return
+  }
+  if(MT==="par")return metPar();
+  const c=MQ_[MI];
+  el.innerHTML=`<small>${MI+1} de ${MQ_.length} · ✅ ${MOK} · ❌ ${MBAD.length}</small><div class="card">${metHead(c)}<div id="mz"></div><div id="ma"></div></div>`;
+  const self=()=>{$("ma").innerHTML="";metBtn("ma","✅ La sabía",()=>{metMark(true);metNext()});metBtn("ma","🔁 Todavía no",()=>{metMark(false);metNext()},true)};
+  if(MT==="tar")metBtn("ma","Voltear tarjeta",()=>{$("mz").innerHTML=`<div class="fb ok">${metWhy(c)}</div>`;self()});
+  else if(MT==="esc"){
+    $("mz").innerHTML='<textarea id="mta" class="ta" rows="3" placeholder="Escribe lo que recuerdes…"></textarea>';
+    metBtn("ma","Comparar mi respuesta",()=>{$("mta").readOnly=true;$("mz").insertAdjacentHTML("beforeend",`<div class="fb">${metWhy(c)}</div>`);self()})
+  }else{
+    const otras=bank(SUBJ).filter(x=>x.g===c.g).map(metCard).filter(x=>x.a!==c.a);
+    const real=!otras.length||Math.random()<.5,prop=real?c.a:sh(otras)[0].a;
+    $("mz").innerHTML=`<p><small>¿Es esta la respuesta?</small></p><div class="sec"><b>${prop}</b></div>`;
+    const resp=v=>{const good=v===real;metMark(good);$("ma").innerHTML="";$("mz").insertAdjacentHTML("beforeend",`<div class="fb ${good?"ok":"ko"}">${secB(good?"✅ ¡Correcto!":"❌ Incorrecto","Era "+(real?"verdadero":"falso")+".")+metWhy(c)}</div>`);metBtn("ma","Siguiente →",metNext)};
+    metBtn("ma","Verdadero",()=>resp(true));metBtn("ma","Falso",()=>resp(false),true)
+  }
+}
+/* emparejar: grupos de 4; se toca una pregunta y luego su respuesta */
+function metPar(){
+  const g=MQ_.slice(MI,MI+4),fail=new Set();let sel=null,done=0;
+  $("otmc").innerHTML=`<small>Toca una pregunta y después su respuesta · ${MI+g.length} de ${MQ_.length}</small><div class="card" id="mpq"></div><div class="card" id="mpa"></div><div id="ma"></div>`;
+  const mk=(box,c,html)=>{const b=document.createElement("button");b.className="mp";b.innerHTML=html;b.c=c;$(box).append(b);return b};
+  g.forEach(c=>{const b=mk("mpq",c,c.q);b.onclick=()=>{if(sel)sel.classList.remove("sel");sel=b;b.classList.add("sel")}});
+  sh(g).forEach(c=>{const b=mk("mpa",c,c.a);b.onclick=()=>{
+    if(!sel)return;
+    if(sel.c.a===c.a){[sel,b].forEach(x=>{x.disabled=true;x.classList.remove("sel","no");x.classList.add("si")});
+      metCuenta(sel.c,!fail.has(sel.c));if(fail.has(sel.c))MBAD.push(sel.c);else MOK++;
+      sel=null;if(++done===g.length)metBtn("ma","Siguiente →",metNext)}
+    else{fail.add(sel.c);b.classList.add("no");setTimeout(()=>b.classList.remove("no"),600)}
+  }})
+}
+</script>
+<style>
+.btn,.sub,.o,.mp,select{min-height:44px}#qol button{min-width:44px;min-height:44px}
+#arriba{position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:46px;height:46px;border-radius:50%;border:2px solid var(--ac);background:var(--card);color:var(--tx);font-size:20px;z-index:40;cursor:pointer}#arriba[hidden]{display:none}
+</style>
+<script>
+/* ===== VOLVER ARRIBA ===== */
+(function(){var b=document.createElement("button");b.id="arriba";b.type="button";b.textContent="↑";b.hidden=true;b.setAttribute("aria-label","Volver arriba");
+b.onclick=function(){window.scrollTo(0,0)};document.body.appendChild(b);
+window.addEventListener("scroll",function(){b.hidden=(window.pageYOffset||0)<600},{passive:true})})();
 </script>
 </body></html>
